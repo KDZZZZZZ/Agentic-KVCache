@@ -1,0 +1,205 @@
+{
+  "environment": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "quota": {
+      "cpu.max": "400000 100000",
+      "memory.max": "17179869184"
+    }
+  },
+  "pack": "test1",
+  "page_bytes": 1835008,
+  "results": [
+    {
+      "available_pages": 339,
+      "decisions": 69,
+      "issued_pages": 364,
+      "log": "64-Ours.jsonl.gz",
+      "policy": "Ours",
+      "sha256": "0ac315f2d7e9097dc7578f5f06640786e7ff81d686f47529ef33459a136aefa3",
+      "size": 64,
+      "verified_pages": 679
+    },
+    {
+      "available_pages": 339,
+      "decisions": 70,
+      "issued_pages": 364,
+      "log": "64-MDD.jsonl.gz",
+      "policy": "MDD",
+      "sha256": "217321c4bf4e972862610856d91b4a900887f31339c3f9e44daad615205c73aa",
+      "size": 64,
+      "verified_pages": 679
+    },
+    {
+      "available_pages": 339,
+      "decisions": 74,
+      "issued_pages": 344,
+      "log": "64-Native.jsonl.gz",
+      "policy": "Native",
+      "sha256": "4a14fccdcc48ac6ecb65c3f04bf6579b6259ca5d4a4910dc5222386897a968d8",
+      "size": 64,
+      "verified_pages": 679
+    },
+    {
+      "available_pages": 339,
+      "decisions": 79,
+      "issued_pages": 360,
+      "log": "64-TripleKV.jsonl.gz",
+      "policy": "TripleKV",
+      "sha256": "436728911fabb8aa76151ca59edeca95b8b7ad9df031b8d74acd5cfde2184a4a",
+      "size": 64,
+      "verified_pages": 679
+    },
+    {
+      "available_pages": 339,
+      "decisions": 69,
+      "issued_pages": 360,
+      "log": "64-CacheWise.jsonl.gz",
+      "policy": "CacheWise",
+      "sha256": "6289a7ae881eeb11d4ef6d9517edbbdab4e9041017b3a533a8e67e292f5e0d45",
+      "size": 64,
+      "verified_pages": 679
+    },
+    {
+      "available_pages": 633,
+      "decisions": 92,
+      "issued_pages": 661,
+      "log": "128-Ours.jsonl.gz",
+      "policy": "Ours",
+      "sha256": "8ed89ba3259d68f972e0d8f7b98dc543dc902c6c480b419d21cd673432e143f9",
+      "size": 128,
+      "verified_pages": 1266
+    },
+    {
+      "available_pages": 633,
+      "decisions": 92,
+      "issued_pages": 661,
+      "log": "128-MDD.jsonl.gz",
+      "policy": "MDD",
+      "sha256": "803d0e8bebf1cd28e2b36e85bc558639a3258d2686a070c1f59e7e199bceaf69",
+      "size": 128,
+      "verified_pages": 1266
+    },
+    {
+      "available_pages": 633,
+      "decisions": 99,
+      "issued_pages": 660,
+      "log": "128-Native.jsonl.gz",
+      "policy": "Native",
+      "sha256": "1690d2d82465511b67cbbbcec2a98e00d9cd7f388a7aa9d8b1b04e7503140f20",
+      "size": 128,
+      "verified_pages": 1266
+    },
+    {
+      "available_pages": 633,
+      "decisions": 108,
+      "issued_pages": 653,
+      "log": "128-TripleKV.jsonl.gz",
+      "policy": "TripleKV",
+      "sha256": "63b0f72cd757181803c086c048a4982061a1222cef6976726392408733c435b6",
+      "size": 128,
+      "verified_pages": 1266
+    },
+    {
+      "available_pages": 633,
+      "decisions": 92,
+      "issued_pages": 653,
+      "log": "128-CacheWise.jsonl.gz",
+      "policy": "CacheWise",
+      "sha256": "4c1ab08db1f640611a53d78a8010eb0a9447a13815de6f8cf8c78916eac0b14e",
+      "size": 128,
+      "verified_pages": 1266
+    },
+    {
+      "available_pages": 1186,
+      "decisions": 170,
+      "issued_pages": 1195,
+      "log": "256-Ours.jsonl.gz",
+      "policy": "Ours",
+      "sha256": "4c9a633ad35df2f80b4fa45e290b4d528454cb96b2a78612dec04a403fc6f168",
+      "size": 256,
+      "verified_pages": 2373
+    },
+    {
+      "available_pages": 1186,
+      "decisions": 170,
+      "issued_pages": 1195,
+      "log": "256-MDD.jsonl.gz",
+      "policy": "MDD",
+      "sha256": "da9b552d83b58c8cb9eec871470a44c3a3250cd647a03d84190a75ee24f4bf52",
+      "size": 256,
+      "verified_pages": 2373
+    },
+    {
+      "available_pages": 1186,
+      "decisions": 175,
+      "issued_pages": 1206,
+      "log": "256-Native.jsonl.gz",
+      "policy": "Native",
+      "sha256": "2b9a075a5b77fead7790664628df6b10c2068e577fdd58a7f12d2aca2686abce",
+      "size": 256,
+      "verified_pages": 2373
+    },
+    {
+      "available_pages": 1186,
+      "decisions": 197,
+      "issued_pages": 1207,
+      "log": "256-TripleKV.jsonl.gz",
+      "policy": "TripleKV",
+      "sha256": "effce73bc4b32bc1a913474d42a8f3243e9883d6feb6a047433d88f773398020",
+      "size": 256,
+      "verified_pages": 2373
+    },
+    {
+      "available_pages": 1186,
+      "decisions": 172,
+      "issued_pages": 1207,
+      "log": "256-CacheWise.jsonl.gz",
+      "policy": "CacheWise",
+      "sha256": "a6f0035fc864987f24368078566dbc0ac573b301a5747ce990237eb4c38d99dc",
+      "size": 256,
+      "verified_pages": 2373
+    }
+  ],
+  "runtime": {
+    "base": "762106ef6b19302d1a8f4ffc3321240e0ee5551c",
+    "patch": "f36e12075ec90e9b5de5d70092bd777ef9e458a36f84fe8215ae4e3997340929",
+    "runtime": "f6752fe6b4ae2a20d284f09b91d3de178f8f1fbabccdfaff24d2f62b10af0380"
+  },
+  "rust": {
+    "binary": "2be0808384f04ff2474b47081bfd29a16594c0066ed30f389b40cf778ca4f541",
+    "compiler": "rustc 1.89.0 (29483883e 2025-08-04)",
+    "source": "3cd962270b3a53266e54427fbc0ef884b4caf3dd08ef01c373478823d94eee57"
+  },
+  "sources": {
+    "experiments/lab/unified/__init__.py": "0d790112a1da0f0cb5c8a4ca50378c7b7e5065c93986cabf7c870ce128482131",
+    "experiments/lab/unified/audit/invariants.py": "9f6c096b6ac579b28668eb8821b1c22f0f7668e0870759c50ce2d292d6dcf607",
+    "experiments/lab/unified/backends/sglang/client.py": "2aed549b49d6da70f7d400fa191ad7a5dc8c2fa4c2013fcce9ee0e50acf6d38c",
+    "experiments/lab/unified/backends/sglang/host_check.py": "763e3770269a0e81424888f35e2dd9a6aa7928d208795f84024af7842e5138bd",
+    "experiments/lab/unified/backends/sglang/observation.py": "f88682a50eeabf6bc88797b0f123fe1785ba63aca99d27763316208602b50c8a",
+    "experiments/lab/unified/backends/sglang/owner.py": "a1dba430b4e24f89b73c4ee0c837b9d261075f4b6d04ac2052aa7a14cbddceff",
+    "experiments/lab/unified/backends/sglang/physical.py": "7ace788a9795011518e7f620570e58b24ffac7dbc1bfb050ddcab07681c20057",
+    "experiments/lab/unified/backends/sglang/prepare.py": "a36f0b91b3a324e6c9e2b1c5794f83bfe2bb7a067e37841d9f5c4da20f249561",
+    "experiments/lab/unified/backends/sglang/runtime.patch": "f36e12075ec90e9b5de5d70092bd777ef9e458a36f84fe8215ae4e3997340929",
+    "experiments/lab/unified/backends/simulator.py": "864168f5972844a5efc1a0aecd40f051850a4617866a165da22d74a642bdd2be",
+    "experiments/lab/unified/core/events.py": "22c6625312a931cf999f415ef5dec5f033ea672636e3b13c3c89724f1a2f545b",
+    "experiments/lab/unified/core/plan.py": "ec9c1a84b669accbcb260e6e0f295fe504151bb12a19985a049612187ff57427",
+    "experiments/lab/unified/core/policy.py": "815728e2c0b4101acde3d57eee2e569508a5cb3bbd4d5b22b294136881f3b367",
+    "experiments/lab/unified/core/state.py": "35508f4562370b4d48f93e22f391d2e1dc70c8e6c360d4043d26debd44e36fcd",
+    "experiments/lab/unified/executor/eviction.py": "94827bc6bf50ef30fb548df570a1d12cb87d0afd845e9ba79caf2b6c5075e327",
+    "experiments/lab/unified/executor/read_queue.py": "1b6295f9c4ab9acac15242344eb6d4819bf88eb2a78f97e850792fde0d01a8a7",
+    "experiments/lab/unified/executor/replay.py": "fb5d1f6a8d8c379aab26f6d67242a82267e8f31da567b7bc52dec0c91a6879f0",
+    "experiments/lab/unified/executor/residency.py": "507cc9e5da66c6bef823e30f24cfcc3a7e395aecc8d242210c04ee3eda1be0d6",
+    "experiments/lab/unified/executor/scheduler.py": "5f8e489cc3ab8bdc7355beb8d31f0795d0061e15d196190f372a8829db2d8e67",
+    "experiments/lab/unified/policies/fast.py": "a877217cac8570f42b1c00b4fd45ed69a5e1c0c2fd99f1ce3b33171a690079e7",
+    "experiments/lab/unified/policies/lab.py": "cbd709e51cef2846351e0ff7bc5edbbff75f43ee772a4d223d9162672376a779",
+    "experiments/lab/unified/policies/order.rs": "3cd962270b3a53266e54427fbc0ef884b4caf3dd08ef01c373478823d94eee57",
+    "experiments/lab/unified/policies/registry.py": "d9e206680c51c0f68ad4a47732f5720cc64ef4be1b5dafe57f55f5f586dd77b0",
+    "experiments/lab/unified/protocols/baseline.py": "302b750afc379d052525611be7f97994b1cb17aa97945606ddbafc952c3d4c82",
+    "experiments/lab/unified/protocols/copilot.py": "60eaf6ed257d1403d9c34761dcde1f622c33671072edaefc54f52585479d548a",
+    "experiments/lab/unified/protocols/lock.json": "081dd122281beb241290cb108935617fedb3375d2680a7fcc3fb2113b55f5cd4",
+    "experiments/lab/unified/protocols/trial.py": "2e2313e8a6a492a22f46eb1217441b93cf8b8023d3d91f78530077fa283555e8"
+  },
+  "torch": "2.9.1+cpu"
+}
