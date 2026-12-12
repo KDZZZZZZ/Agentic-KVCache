@@ -1,0 +1,21 @@
+{
+  "base": "eacfc52ea4b5947bc8f88d6fb406fea105f4a39e",
+  "python_files": 7248,
+  "python_tree_sha256": "1d3be2f8216ffdd30e71f31d3fcb394498c6c59cfeb89df72272d40367fe7fd3",
+  "sglang": "762106ef6b19302d1a8f4ffc3321240e0ee5551c",
+  "sources": {
+    "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+    "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+    "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+    "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+    "experiments/lab/datasets/holdout/copilot.json.gz": "112ee6f46aac3ca0cdbcc40203fb900e6ee13445da1d71b6cb03011dcda04ff7",
+    "experiments/lab/datasets/holdout/copilot.manifest.json": "ae054847e8531a10bd33b8cd0bd2476c9848db3873e79f009cda90dd0f162ab6",
+    "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+    "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+    "experiments/prefix-study/prefix_solver.py": "d8941556a447982752ef345fa4da0f205f60da492a916d923ef8e49ac565c7c5",
+    "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+    "experiments/redesign/cpu/scheduling_variants.py": "977ae1f13f52bf6254051ebe0ef55b21988681f41cf7dde8c1f4961588fd2760",
+    "experiments/redesign/gpu/target_gpu.json": "5edd2e2a9e67ef9ec209969699490e70c6faba8ab8213ecf76d6841a7f18939a",
+    "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166"
+  }
+}

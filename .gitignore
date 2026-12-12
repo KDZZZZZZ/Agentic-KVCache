@@ -92,3 +92,9 @@
 **/*.key
 **/*.log
 **/*.jsonl
+
+!/experiments/lab/unified/protocols/*.json
+!/experiments/lab/unified/policies/*.rs
+!/experiments/lab/unified/results/*.csv
+!/experiments/lab/unified/results/*.json
+/experiments/lab/unified/runs/
