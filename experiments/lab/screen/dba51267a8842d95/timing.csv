@@ -1,0 +1,4 @@
+data,n,cap_x,turn,method,repeat,ms,F_us,keep_mismatch,delay_nonzero
+copilot,128,0.5,6,Lazy-Prefix,1,31.6779,8652466199,0,0
+copilot,128,0.5,6,Lazy-Prefix,2,34.9426,8652466199,0,0
+copilot,128,0.5,6,Lazy-Prefix,3,26.2168,8652466199,0,0

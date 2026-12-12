@@ -1,0 +1,85 @@
+{
+  "spec": {
+    "method": "Endpoint-Path",
+    "planner": {
+      "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/planners/Endpoint-Path.py": "e57b3a5bd2f631a0d7a591ff55f3f6b18a54a648a79d0aad36426f3ba7fad764",
+      "experiments/prefix-study/prefix_solver.py": "d8941556a447982752ef345fa4da0f205f60da492a916d923ef8e49ac565c7c5",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "experiments/time-domain/read-order/endpoint_suffix.py": "4f3266073801186747db356b4679407d56fa43ef47a1b855381af4bae8135a31",
+      "experiments/time-domain/read-order/lazy_prefix.py": "610b5c4b852f8333425586d1ed8116d73202e9b83530b003b3998419b146d28d"
+    },
+    "baseline": {
+      "protocol.json": "59865a2fee51dcefcc2523b2c77ac850dcb1aa667cc4723be9e371b3ca5d0e49",
+      "timing.csv": "a6efc8d216e0a2bb1bbcd240b4ce820e267975d3c89a4d9ed5fee886076f5db4",
+      "calibration.csv": "d7d425f4489bd441f5c99731e7dd9144ceaa2a6137f59a9eba48bea037476ce0"
+    },
+    "inputs": {
+      "copilot": "732a0c1e20373a0c7c74c62aa3ed962c13e316b19d1c59e70b8e75e0d42638f8",
+      "freeinference_xl": "da8cbeef5d61db732df11df5977ea11052d79a78439566177ff7a3364c76b74f",
+      "tracelab_xl": "09c83c6c90336f8fc26aa7e00b96f3192145fe66873eff30a1a23112c79b1f75"
+    },
+    "fresh900": "4649f14d754e4dd81aaaba270c18e59447bd8a2bd83b862035ff4b92697e4126",
+    "code": {
+      "quick_eval.py": "dc8b650870ff28a93b44c46b04371ff8b98ba0cf6965fe3fe859a01988f20a5b",
+      "screen_static.py": "dcdabd799b898e8545e536dc4c12db3036fe0ecca6157d4ab185dc8209b497d7",
+      "select_main.py": "2ccf25d20e6221db9c9e6a15858a5f3570cca48835fb8e445bdfbc6685ac7f55",
+      "validation.py": "3cf7fabc06fbfde90a14fd158e82adb622756f6ea5e9a26afed9430e9d1fd1f5"
+    },
+    "protocol": "cal-3x2x3-paired-v1",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD"
+  },
+  "result": {
+    "static": {
+      "cases": 900,
+      "hits": 740,
+      "total_F": 149938,
+      "keep_mismatch": 0,
+      "delay_nonzero": 0,
+      "median_ms": 69.7707,
+      "F128_us": 8652466199,
+      "keep_mismatch128": 0
+    },
+    "macro_ratio": 0.8465553426777683,
+    "all": [
+      {
+        "data": "ALL",
+        "control": "Ours",
+        "conditions": 18,
+        "J_us": 3329331009,
+        "reference_us": 3328886905,
+        "saved_us": -444104,
+        "reduction_pct": -0.013340915827830813,
+        "wins": 0,
+        "ties": 17,
+        "losses": 1,
+        "worst_extra_us": 444104
+      },
+      {
+        "data": "ALL",
+        "control": "MDD-Base",
+        "conditions": 18,
+        "J_us": 3329331009,
+        "reference_us": 3886001334,
+        "saved_us": 556670325,
+        "reduction_pct": 14.325016312513705,
+        "wins": 13,
+        "ties": 5,
+        "losses": 0,
+        "worst_extra_us": 0
+      }
+    ]
+  },
+  "files": {
+    "closed.csv": "3014f9bbd15ceb5be31126eae95221b1058a99c77e8228c93338373b73489086",
+    "fresh.csv": "ef8130df8cc864e68f46dda8f87e89d4966a6105b3541159d5403c0b87f8b517",
+    "summary.csv": "34dc0468d0e8a96bc5c480c6edb1ebe22b85db4d2f73ba3ff9b43c45a51a05d4",
+    "timing.csv": "4ae4fefe37411404e0a1cd4894296a9388c87ab324b9e6c207bfa1384b5c15f0"
+  },
+  "checksum": "79a68f02b45c7d9e4c8a0d8a01af84c0d5e8af855fc65d0dd2ac84d4e823bdce"
+}

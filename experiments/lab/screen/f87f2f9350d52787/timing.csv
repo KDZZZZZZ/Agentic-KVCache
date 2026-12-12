@@ -1,0 +1,4 @@
+data,n,cap_x,turn,method,repeat,ms,F_us,keep_mismatch,delay_nonzero
+copilot,128,0.5,6,Endpoint-Path,1,97.7037,8652466199,0,0
+copilot,128,0.5,6,Endpoint-Path,2,96.9935,8652466199,0,0
+copilot,128,0.5,6,Endpoint-Path,3,103.7856,8652466199,0,0

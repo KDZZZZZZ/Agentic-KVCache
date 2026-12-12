@@ -26,7 +26,9 @@ def snapshots(count):
             size = rng.randint(1, cap)
             hot = rng.randint(0, min(spare, size))
             spare -= hot
-            jobs.append((size, hot, scale * rng.randrange(35), scale * rng.randrange(25)))
+            jobs.append(
+                (size, hot, scale * rng.randrange(35), scale * rng.randrange(25))
+            )
         rng.shuffle(jobs)
         yield tuple(jobs), cap, d
 

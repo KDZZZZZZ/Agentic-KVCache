@@ -196,6 +196,9 @@ $$L_{j,k}=\sum_{h=1}^{k}b_h+t_k+\sum_{h=k+1}^{N-1}\max(t_k,c_h)-\sum_i w_i\ \le\
 | 注册名 | 从原计划得到候选 | 保证与边界 | 命中 / 总 F |
 |---|---|---|---:|
 | `Lazy-Prefix` | [插件](experiments/lab/planners/Lazy-Prefix.py)只核验最早恢复和最早释放两项的保留端点。首次不能确认时重建完整前缀。 | 与 Ours 逐项同解，最坏有一次重建成本。 | 694 / 152270 |
+| `Endpoint-Front` | [插件](experiments/lab/planners/Endpoint-Front.py)在首个当前缺页位置检验正文式（18）的两个事件，用同一端点给前缀和后缀定价，保留原余序。 | 最多精算一条新序。每个恢复名次不晚，有序与即时总等待严格降且 $K$ 不降才更改。 | 694 / 152162 |
+| `Endpoint-Path` | [插件](experiments/lab/planners/Endpoint-Path.py)在所有双提名分歧处按双端点后缀界重排整条路径，最后与原计划比较。 | 只接受 $F$ 严格改善。更紧的下界不保证闭环更优。 | 740 / 149938 |
+| `Rank-Path` | [插件](experiments/lab/planners/Rank-Path.py)保留逐秩合并和首个释放下界，将双端点记录替换为一条乐观记录。 | 其余与 Endpoint-Path 相同，用于隔离保留端点的增益。 | 740 / 149938 |
 | `Keep-Due` | [插件](experiments/lab/planners/Keep-Due.py)按原保留截点算 $w_i+(n_i-k_i)\delta$，试稳定重排与仅提首项。 | 至多多算两序，严格降 $F$ 且保留总量 $K$ 不降才更新。 | 718 / 151805 |
 | `Head-Read` | [插件](experiments/lab/planners/Head-Read.py)把第二个或余下缺页最少者提到首个缺页者之前。 | 至多两序，要求 $F$ 与即时回放等待都严格降，$K$ 不降。 | 715 / 151925 |
 | `Pair-Read` | [插件](experiments/lab/planners/Pair-Read.py)只提第二个缺页者。 | 至多一序，$F$ 不升、$K$ 不降，双平局比较预计释放和页数。 | 716 / 151960 |
@@ -301,6 +304,9 @@ Relocate-1 合计少等 **225.054 秒，约 3.70%**。18,623 次规划额外精�
 | [Head-Read](experiments/lab/screen/c99a07c06bd2b2c8/summary.csv) | 715 | +0.0117% | 14.35% | 30.83 ms |
 | [Pair-Read](experiments/lab/screen/999bf7b1ff2750cc/summary.csv) | 716 | +0.0052% | 14.34% | 21.80 ms |
 | [Cut-Online](experiments/lab/screen/b9331a77034147ca/summary.csv) | 735 | +0.0385% | 14.37% | 22.29 ms |
+| [Endpoint-Front](experiments/lab/screen/e981e534f61644ad/summary.csv) | 694 | +0.0028% | 14.34% | 21.91 ms |
+| [Endpoint-Path](experiments/lab/screen/716014617698acba/summary.csv) | 740 | −0.0133% | 14.33% | 69.77 ms |
+| [Rank-Path](experiments/lab/screen/d5ce16502ea17195/summary.csv) | 740 | −0.0133% | 14.33% | 58.27 ms |
 
 前三者相对 Ours 都是 3 胜、13 平、2 负。两次退化都在 FreeInferenceXL、32 会话、0.5 和 0.75 倍容量。Area-Guard 为 2 胜、15 平、1 负，半容量仍多等 22.42 秒。§5.3 的旧实验与这里的来源、样本、资源组合不同，不能合并。计时只用一个快照，需在独占环境复核。
 

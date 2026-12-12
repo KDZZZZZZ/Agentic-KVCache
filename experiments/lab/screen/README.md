@@ -22,6 +22,9 @@
 | [Head-Read](c99a07c06bd2b2c8/summary.csv) | 715 | 151925 | 30.83 ms | 3328.497 | +0.0117% | 3 / 15 / 0 | 14.35% | 13 / 5 / 0 |
 | [Pair-Read](999bf7b1ff2750cc/summary.csv) | 716 | 151960 | 21.80 ms | 3328.713 | +0.0052% | 4 / 14 / 0 | 14.34% | 13 / 5 / 0 |
 | [Cut-Online](b9331a77034147ca/summary.csv) | 735 | 151509 | 22.29 ms | 3327.607 | +0.0385% | 3 / 15 / 0 | 14.37% | 13 / 5 / 0 |
+| [Endpoint-Front](e981e534f61644ad/summary.csv) | 694 | 152162 | 21.91 ms | 3328.795 | +0.0028% | 3 / 15 / 0 | 14.34% | 13 / 5 / 0 |
+| [Endpoint-Path](716014617698acba/summary.csv) | 740 | 149938 | 69.77 ms | 3329.331 | −0.0133% | 0 / 17 / 1 | 14.33% | 13 / 5 / 0 |
+| [Rank-Path](d5ce16502ea17195/summary.csv) | 740 | 149938 | 58.27 ms | 3329.331 | −0.0133% | 0 / 17 / 1 | 14.33% | 13 / 5 / 0 |
 
 ¹ Ours 的时间来自[已锁定的历史测量](../selection/timing.csv)。同一 Copilot 输入，单进程先热身一次再取三次中位数。新候选分别运行，机器有其他负载，不宜据此精确比较倍数。所有候选在该 128 请求快照的 F 均为 8,652,466,199 微秒，和 Ours 相同。100 ms 是本轮离线选型的参考预算。模拟等待不含规划墙钟。MDD-Base 的 18 条校准记录合计 3,886.001 秒。
 
@@ -29,9 +32,9 @@
 
 ### 负例定位
 
-新增五种候选在这批校准条件下均未落后。Cut-Online 的累计降幅最大，较 Ours 只少等 1.280296 秒。Lazy-Prefix 的 18 个等待总量逐项相同。规划计时来自各自运行，仅用于初筛。
+Lazy-Prefix、Keep-Due、Head-Read、Pair-Read 和 Cut-Online 在这批校准条件下均未落后。Cut-Online 的累计降幅最大，较 Ours 只少等 1.280296 秒。Lazy-Prefix 的 18 个等待总量逐项相同。Endpoint-Path 有一项多等 0.444104 秒。规划计时来自各自运行，仅用于初筛。
 
-下表给出候选相对 Ours 多等的秒数，负数为节省。首批退化都在 FreeInferenceXL 的 32 会话组。后续检查相同条件时保留其他来源和全部资源点。
+下表给出候选相对 Ours 多等的秒数，负数为节省。表中候选的退化都在 FreeInferenceXL 的 32 会话组。后续的 Endpoint-Path、Rank-Path 在 Copilot 32 会话、0.75 倍容量各退化 0.444104 秒。后续检查相同条件时保留其他来源和全部资源点。
 
 | 方法与逐条件数据 | 0.5 倍容量 | 0.75 倍容量 | Copilot 六条件合计 | TraceLabXL 六条件合计 |
 |---|---:|---:|---:|---:|
@@ -52,6 +55,7 @@
 python -B experiments/lab/quick_eval.py
 python -B experiments/lab/quick_eval.py Relocate-1 Chain-Read Read-Guard Area-Guard Read-only First-Read --dry-run
 python -B experiments/lab/quick_eval.py Relocate-1 Chain-Read Read-Guard Area-Guard Read-only First-Read
+python -B experiments/lab/quick_eval.py Lazy-Prefix Keep-Due Head-Read Pair-Read Cut-Online Endpoint-Front Endpoint-Path Rank-Path
 ```
 
 1. 在 [ALGORITHMS.md](../../../ALGORITHMS.md#maintain) 登记方法名、适用目标和实现。自定义选序器放在 [planners](../planners)，按[插件接口](../README.md)声明依赖。离线证明器、不同目标或特殊执行动作需各自的小型协议。仅有描述的构造先标未测。

@@ -20,12 +20,12 @@ def _finish(jobs, capacity, delta, order):
 
 
 def choose_order(jobs, capacity, delta):
-    order = []
+    order: list[int] = []
     remaining = [True] * len(jobs)
     indices = page._indices(jobs, delta)
     calendar = page._Slots(capacity, delta)
     low, ceiling = 0, capacity
-    state = (0, 0, 0, [])
+    state: tuple = (0, 0, 0, [])
     while len(order) < len(jobs):
         first = release = None
         for i, t, lane, slots in page._candidates(
@@ -38,6 +38,7 @@ def choose_order(jobs, capacity, delta):
             if release is None or (key[1], key) < (release[1], release):
                 release = key
 
+        assert first is not None and release is not None
         nominees = (first,) if first == release else (first, release)
         if low > ceiling or any(
             state[0] + key[4] - key[0] // delta > ceiling for key in nominees

@@ -133,10 +133,10 @@ def main():
             parser.error(f"{name!r} needs an indexed order planner or a dedicated protocol")
         path = registry[name]
         spec = spec_for(name, path)
-        folder = ROOT / e.digest(spec)[:16]
         if args.worker:
             evaluate(name, path, args.worker, spec)
             return
+        folder, spec = record_for(spec)
         if folder.exists():
             result = verified(folder, spec)
             print(name, "cached", folder)
@@ -154,9 +154,43 @@ def main():
                 except subprocess.TimeoutExpired:
                     print(f"{name} exceeded {args.seconds} s. Incomplete, no score.", flush=True)
                     continue
-                result = verified(stage, spec)
-                stage.rename(folder)
+                result = publish(stage, folder, spec)
         print(json.dumps(result, ensure_ascii=False), flush=True)
+
+
+def record_for(spec):
+    """Reuse 115d538 records only when the entire scoring implementation is unchanged."""
+    import hashlib
+
+    folder = ROOT / e.digest(spec)[:16]
+    if not folder.exists():
+        # The original driver fingerprint also included the CLI and directory rename.
+        core = Path(__file__).read_bytes().partition(b"def main():")[0]
+        if hashlib.sha256(core).hexdigest() == "42c19f6286adc459f8c1efe90d6d51b7a3c32b0304f5813e11a7b2a571399004":
+            old = "1deea6f0405e0ff3d283cb90c13311b861453949820f989e63e59c3ba0baa830"
+            previous = dict(spec, code={**spec["code"], "quick_eval.py": old})
+            archived = ROOT / e.digest(previous)[:16]
+            if archived.exists():
+                return archived, previous
+    return folder, spec
+
+
+def publish(stage, folder, spec):
+    """Let the first complete, valid result win a race between identical runs."""
+    import errno
+
+    result = verified(stage, spec)
+    try:
+        stage.rename(folder)
+    except OSError as exc:
+        if exc.errno not in (errno.EEXIST, errno.ENOTEMPTY) or not folder.is_dir():
+            raise
+        winner = verified(folder, spec)
+        for name in ("fresh.csv", "closed.csv", "summary.csv"):
+            if e.sha(stage / name) != e.sha(folder / name):
+                raise ValueError(f"Concurrent runs disagree: {folder / name}") from exc
+        return winner
+    return result
 
 
 if __name__ == "__main__":

@@ -1,0 +1,4 @@
+data,n,cap_x,turn,method,repeat,ms,F_us,keep_mismatch,delay_nonzero
+copilot,128,0.5,6,Keep-Due,1,23.7923,8652466199,0,0
+copilot,128,0.5,6,Keep-Due,2,23.0952,8652466199,0,0
+copilot,128,0.5,6,Keep-Due,3,23.1809,8652466199,0,0

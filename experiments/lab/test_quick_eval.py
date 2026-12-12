@@ -1,5 +1,6 @@
 """Check that the inexpensive screen is confined to calibration and can be reused."""
 from importlib.machinery import PathFinder
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -21,6 +22,23 @@ class QuickScreen(unittest.TestCase):
         self.assertNotIn("TripleKV-Oracle", registry)
         self.assertEqual(len(q.references()), 36)
 
+    def test_concurrent_publication_rejects_distinct_scores(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, stage = Path(tmp) / "published", Path(tmp) / "pending"
+            spec = {"method": "test"}
+            for path, cost in [(folder, 5), (stage, 7)]:
+                path.mkdir()
+                files = {}
+                for name in ("timing.csv", "closed.csv", "fresh.csv", "summary.csv"):
+                    (path / name).write_text(str(cost) if name == "closed.csv" else "same")
+                    files[name] = q.e.sha(path / name)
+                result = {"cost": cost}
+                q.matrix.dump(path / "manifest.json", dict(spec=spec, result=result, files=files,
+                              checksum=q.e.digest([spec, result, files])))
+            with self.assertRaisesRegex(ValueError, "disagree"):
+                q.publish(stage, folder, spec)
+            self.assertEqual(q.verified(folder, spec), {"cost": 5})
+
     def test_main_matches_all_locked_control_scores(self):
         spec = q.spec_for("Ours", None)
         with patch.object(q.e, "run", wraps=q.e.run) as run:
@@ -35,7 +53,8 @@ class QuickScreen(unittest.TestCase):
 
     def test_incomplete_and_tampered_records(self):
         with tempfile.TemporaryDirectory() as tmp:
-            directory = Path(tmp)
+            directory = Path(tmp) / "published"
+            directory.mkdir()
             files = {}
             for name in ("timing.csv", "closed.csv", "fresh.csv", "summary.csv"):
                 path = directory / name
@@ -46,6 +65,15 @@ class QuickScreen(unittest.TestCase):
             q.matrix.dump(directory / "manifest.json", dict(spec=spec, result=result, files=files,
                           checksum=q.e.digest([spec, result, files])))
             self.assertEqual(q.verified(directory, spec), result)
+            # A second process finished the same experiment before publication.
+            staged = Path(tmp) / "staged"
+            staged.mkdir()
+            for name in (*files, "manifest.json"):
+                shutil.copyfile(directory / name, staged / name)
+            self.assertEqual(q.publish(staged, directory, spec), result)
+            self.assertTrue(staged.is_dir())
             (directory / "closed.csv").write_text("changed\n")
             with self.assertRaises(ValueError):
                 q.verified(directory, spec)
+            with self.assertRaises(ValueError):
+                q.publish(staged, directory, spec)
