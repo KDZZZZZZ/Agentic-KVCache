@@ -1,0 +1,16 @@
+gpu: NVIDIA GeForce RTX 4070 Ti SUPER
+engine: SGLang
+model: Qwen/Qwen2.5-1.5B-Instruct
+model_revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+tensor_parallel_size: 1
+kv_dtype_bytes: 2
+page_tokens: 64
+l1_target_tokens: 32768
+resource_batch_pages: 16
+calibration_batch_pages: [1, 4, 16, 64]
+smoke_model: Qwen/Qwen2.5-0.5B-Instruct
+smoke_agents: 2
+pilot_agents: 12
+pilot_policies: [A, TripleKV-Oracle, CacheWise, RR-Evict, MDD-Exact, Ours]
+pilot_packs: [test1, test2]
+storage_placement: Samsung SSD 990 PRO 2TB, E drive exposed to WSL

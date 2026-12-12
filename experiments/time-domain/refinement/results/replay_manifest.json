@@ -1,0 +1,60 @@
+{
+  "frozen": {
+    "lmcache": {
+      "input_sha256": "cc2df03beea4d11493d0d2456a4e6b23ce2b35279964b960448fbd979efd61d6",
+      "runs_sha256": "4b9f583f09148500e0bf97cfab2c030d1bb29254fc82c4b64b82908954234bb4"
+    },
+    "freeinference": {
+      "input_sha256": "e456550cfc064d171b0bb994a26b166194d45027d30565e493dbe8793f01d186",
+      "runs_sha256": "719cdd0c18098d906becabb52da5d608eea8fffcfc0908d44a6e1e66cec79a35"
+    },
+    "tracelab": {
+      "input_sha256": "9a83d0233b0e474a79bb741bf760de8072bb6159fa5f46d7eebfe6b5d8cda3e1",
+      "runs_sha256": "0b2dd27a0b3c8b9a28771e9838f0dc177e3390d4726ac67d1e923191970f780a"
+    }
+  },
+  "frozen_source_sha256": {
+    "run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+    "fixed_order.py": "cd460c938fa3df6b3cc1066f256c9a5537f91633c0f8b2dc84d3eab566af8538",
+    "scheduling_variants.py": "977ae1f13f52bf6254051ebe0ef55b21988681f41cf7dde8c1f4961588fd2760",
+    "prefix_solver.py": "d3a78dffd770765f7b1b8a6c8947b5dfc944ba5eaa951eae22b857e774da7bbd",
+    "simulator.py": "4865d8e1d5927a5d60357527fcdbb1cae0a2f6fb9ce67bf007d2dc2741ca5357",
+    "policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+    "paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+    "page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f"
+  },
+  "source_sha256": {
+    "refinement/replay.py": "81b42eea84d014e59897509dd26e76dab888b65f1c8410276915200a9ef8623c",
+    "refinement/search.py": "930c2b9280846eb9f40aea0879d210e3cd1899897933332088d4b3729238a722",
+    "time_solver.py": "319569d949a826f9b9a931129780ba47d774fd468109c1ac51d51651b2e517ae",
+    "replay_trials.py": "f237ce564668267fc57a348f97ff12933063347c6203fa10497daa93d938d9cb",
+    "results/replay_cells.csv": "f16d99bb171e1760809500e0ea2b453c62bb733fabfa83aeefc7baaca28d6b35"
+  },
+  "python": "3.12.3",
+  "comparator": "Return-2",
+  "executor": {
+    "policy": "Ours",
+    "batch": 16,
+    "mode": "soft",
+    "profile": "paired"
+  },
+  "confirmed": [
+    "Ours",
+    "Full-2",
+    "Return-2"
+  ],
+  "cells": 122,
+  "workers": 3,
+  "methods": [
+    "Ours",
+    "Full-2",
+    "Return-2",
+    "Full-W3",
+    "Return-W3",
+    "Beam-2",
+    "HotBeam-2",
+    "HotBeam-W3",
+    "Head-W3"
+  ],
+  "simulations": 1098
+}

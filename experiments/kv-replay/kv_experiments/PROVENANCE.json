@@ -1,0 +1,187 @@
+{
+  "as_of": "2026-12-10",
+  "host": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.18.64",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "cpu": "AMD EPYC 9V74",
+    "cpu_max": "400000 100000",
+    "memory_max_bytes": 17179869184,
+    "cuda": false,
+    "filesystem": "overlay",
+    "physical_drive_model": null
+  },
+  "packages": {
+    "torch": "2.9.1+cpu",
+    "tokenizers": "0.23.3",
+    "pyarrow": "23.0.1",
+    "jinja2": "3.1.6",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8",
+    "aiohttp": "3.14.5",
+    "psutil": "7.2.2",
+    "msgspec": "0.23.0",
+    "pybase64": "1.5.2"
+  },
+  "rustc": "rustc 1.89.0 (29483883e 2025-08-04)",
+  "primary_data": {
+    "dataset": "sammshen/lmcache-agentic-traces",
+    "dataset_sha": "6e043b9e89865df3aec19fd5679286b683bfd70e",
+    "license": "CC-BY-4.0",
+    "tokenizer": "Qwen/Qwen2.5-1.5B-Instruct",
+    "tokenizer_sha": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "model_license": "Apache-2.0",
+    "page_tokens": 64,
+    "seed": 20261210,
+    "pre_gap_unit": "seconds",
+    "max_gap_s": 60,
+    "source_hashes": {
+      "train-00000-of-00005.parquet": "7d8fde279e899c0cd97e1b4b73dd2a0d76132c533e77ac1cdd310494710d7447",
+      "train-00001-of-00005.parquet": "594c934498c9d099e75f9d3332feaaed3587b8b0b8eeb5063e79514cc2aedc8f",
+      "train-00002-of-00005.parquet": "476b661879f28732bf5c56af4887666194b4f489a1128af59e58bdbfdf6d1ccc",
+      "train-00003-of-00005.parquet": "ca61176d73e4de62e273983a44531ceeacb251405f8db3b92a791d9343e2c66f",
+      "train-00004-of-00005.parquet": "a59fe71cf84ae0beb460cabb4edfd3e04f7da945c5d6777ae5df18716eceab71",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670"
+    },
+    "selection": {
+      "rows": 24880,
+      "qualified_resumes": 3823,
+      "sessions": 767,
+      "seven_turn_candidates": 200
+    },
+    "checked": 84,
+    "rejected": {
+      "first_window_over_context": 4
+    },
+    "sessions_per_pack": 20,
+    "formal_per_pack": 12,
+    "file_hashes": {
+      "cal.json.gz": "3ba1c287545444af90c913a738fa5ac00d111d3a4353a15b6a4607ea24b18120",
+      "test1.json.gz": "2eaaf92e2d8c61b61e542d51731923ada57faff7322dd8f9ed8a6b4eaa9aeb2b",
+      "test2.json.gz": "cd81e0db589c28d1fcc6da1cff47591358bb6ee7a2ab109fedf509edf9e0121c",
+      "test3.json.gz": "49976368e126d008c6d6ee13186673aa95d30432fe661aba3fb4349e057ef514"
+    }
+  },
+  "secondary_data": {
+    "dataset": "harvardMadsys/freeinference_agentic_trace",
+    "url": "https://huggingface.co/datasets/harvardMadsys/freeinference_agentic_trace/resolve/1c66ec06dbe6c25e0810be1ae620cf591a5d21e0/release/2026-05-17_2026-05-23/processed/requests.parquet",
+    "revision": "1c66ec06dbe6c25e0810be1ae620cf591a5d21e0",
+    "source_sha256": "6772d28dee9df407dac2064cf5758a481baf1b8576600965a8cbf47266844d90",
+    "week": "2026-05-17_2026-05-23",
+    "license": "CC-BY-4.0",
+    "rows": 10738,
+    "sessions": 125,
+    "eligible": 87,
+    "sessions_per_pack": 12,
+    "depth": 6,
+    "estimate_us": 6903500,
+    "unit": "one 16-token tiktoken chain block",
+    "use_proxy": "request end_ms - start_ms"
+  },
+  "code_sources": {
+    "engine": {
+      "url": "https://github.com/sgl-project/sglang/pull/54180",
+      "revision": "762106ef6b19302d1a8f4ffc3321240e0ee5551c"
+    },
+    "router": {
+      "url": "https://github.com/sgl-project/sglang/pull/54181",
+      "revision": "b884894f98de70022b28165832ea1fdb9cd64b1f"
+    },
+    "legacy": {
+      "url": "https://github.com/sgl-project/sglang/pull/54685",
+      "revision": "910b16f0152f5a7f74034f4add66998cb7f130d7"
+    },
+    "MORI": {
+      "url": "https://github.com/cblmemo/mori",
+      "revision": "b4f6a1d50fe50a09b522f85333fa432871533690"
+    },
+    "TokenCake": {
+      "url": "https://github.com/pku-lemonade/TokenCake",
+      "revision": "1901ebf31fdf63590148e61d5c2f65e9fb7ec010"
+    },
+    "Continuum": {
+      "url": "https://github.com/Hanchenli/vllm-continuum",
+      "revision": "316a58794a6ff86b216e579b74fd56ed0c5a911f"
+    }
+  },
+  "papers": {
+    "TripleKV": {
+      "url": "https://arxiv.org/abs/2611.25112",
+      "source_pdf_sha256": "e2c0913c1f72f1ea38e83c862c11300546b7617013e9fbbea132ec1b4602a22b"
+    },
+    "Nalar": {
+      "url": "https://arxiv.org/abs/2601.05109",
+      "source_pdf_sha256": "9de66a22c66b406c38361d4d776b7bdf8cbd061dc1a7dc3624021e6c3a623ae1"
+    },
+    "Continuum": {
+      "url": "https://arxiv.org/abs/2511.02230",
+      "source_pdf_sha256": "d4f34502b4578310f905a521d2b0577d4c332a3f677355079a3d74b4eb6aeeae"
+    },
+    "TokenCake": {
+      "url": "https://arxiv.org/abs/2510.18586",
+      "source_pdf_sha256": "fcf5549669b956a15c87bdc1ae90b3013e9535517a6f8de3e25abd797c67d4d5"
+    },
+    "CacheWise": {
+      "url": "https://arxiv.org/abs/2606.16824",
+      "source_pdf_sha256": "8787570ba7d61444aced8378af2069796d7e801920bc6b7476afabcc347aed3c"
+    },
+    "RREvict": {
+      "url": "https://arxiv.org/abs/2609.32278",
+      "source_pdf_sha256": "a6904c6c634e90725dacc157f050511a421fe97c30c787165e7534400586d511"
+    },
+    "MORI": {
+      "url": "https://arxiv.org/abs/2606.00866",
+      "source_pdf_sha256": "3dae785dfb386fa80e35b8f60622cca6dcc1b798c13c7cced64e57253237a365"
+    },
+    "UNISON": {
+      "url": "https://arxiv.org/abs/2609.09643",
+      "source_pdf_sha256": "7806057eda2854b6084f1b0021892bba918c6b484f7bfad703c5bb1abb23bdb0"
+    },
+    "Pythia": {
+      "url": "https://arxiv.org/abs/2604.25899",
+      "source_pdf_sha256": "7283a8f87a00338d64c315312d8f487a21876f462902020a4b3cfbb525d2ba89"
+    },
+    "MIA": {
+      "url": "https://openreview.net/forum?id=hwCYOrWDHy",
+      "formula_source": "user-supplied text; direct PDF/API unavailable during this experiment"
+    },
+    "EAGER-LFD": {
+      "doi": "10.1007/s10951-012-0301-1",
+      "implementation": "common cold single-use aligned-window specialization"
+    },
+    "MDD": {
+      "doi": "10.1016/0272-6963(82)90020-1"
+    }
+  },
+  "initial_user_input_sha256": {
+    "KV_SGLang_experiment_plan.md": "30fca2803c4118e3a32922905842eee79289698321509ce08d01a66c99735382",
+    "kv_page_proof.md": "7f2e93dcfa495b41008df86cb54ad43a4c60455145fce665dc055fda6ae015bf",
+    "kv_page_scheduler (1).zip": "f9187a9979b0a8cda6e81e5bed7999dc3053737a23787322dfdbd53a055b7c67"
+  },
+  "integrity": {
+    "pristine_engine_files": {
+      "python/sglang/srt/mem_cache/unified_cache/control_protection.py": "b60e9ae3f449ae2226d58ede5ffba778ec2c0c0c270bbc6e3c4bcff713bc62f4",
+      "python/sglang/srt/managers/kv_control/service.py": "5081504509e44fad3b9a9ea96b9cc695a2cb0b5c8813b254c919e5d9c190318e",
+      "python/sglang/srt/mem_cache/unified_cache/control_storage_reads.py": "6a11ae0023e33f53682a47b331cc95110af9e7a639ceeae85a6565ccb08cdb61",
+      "python/sglang/srt/mem_cache/hicache_storage.py": "5b921fc7678d1bef06beaf2ea82f6c148e3b6030bd27bf97ff9c6fa8e9c96808",
+      "python/sglang/srt/mem_cache/allocation.py": "dc7feacc86217c998ede181ff5eb892f0d22949e7cdf5d154ba9a3479f55b6a1",
+      "python/sglang/srt/mem_cache/common.py": "72e97426ca5a366fb3db0e2729475e1740536fafc06821305c573377cd2b40ba"
+    },
+    "patched_engine_files": {
+      "python/sglang/srt/mem_cache/unified_cache/control_protection.py": "ed28f84fcf5a341984d7925381a2fd19faf8602678c25d4d73ddd7fead226998",
+      "python/sglang/srt/managers/kv_control/service.py": "a60ed5c5cca9c7fab1b018a47f994f7dee1f17fd0df9e5b030e8cc61d1162fb3",
+      "python/sglang/srt/mem_cache/unified_cache/control_storage_reads.py": "25e9f80f67dae6ddb7317e0d139a40c6a63bbdffed65855991f2f8af45952032",
+      "python/sglang/srt/mem_cache/hicache_storage.py": "0c5eccacc7703b3ff73fd6df2db71d7ab2ec7b6a00454fa92bee1b238206edd1",
+      "python/sglang/srt/mem_cache/experiment_io.py": "1f325a24c0d1888b24edc9a0a601b7afdf096c9e4da604805fd98f8a272e0a72",
+      "python/sglang/srt/mem_cache/allocation.py": "da227b6a20a16801bf778f895565e63dd177573dc62aaad808eaf2b7615ddc15",
+      "python/sglang/srt/mem_cache/common.py": "ddb7c6dbe6b3756abf75a90f605d50583c1b176a25bd32be5a5cd443513540b7"
+    },
+    "engine_patch_forward_reverse_verified": true,
+    "router_patch_applies_to_pinned_source": true,
+    "unmodified_legacy_rust_sha256": "8855d80c160b7468f861d57e4d32be7932db26a1670970bb74a47a21c9ea9c0b"
+  }
+}

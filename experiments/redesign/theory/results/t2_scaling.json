@@ -1,0 +1,272 @@
+{
+  "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "seeds": [
+    2851,
+    5843,
+    8597
+  ],
+  "retention_vector_budget": 40000,
+  "all_K_budget_in_request_steps": 1000000,
+  "fresh_path_max_n": 128,
+  "metric": "median of three per-input wall-time medians, ms",
+  "warmup": "one untimed complete call per method and input after equality checks",
+  "repetitions": "3 per input for N<=128, 1 per input for larger N; method order rotated",
+  "rows": [
+    {
+      "panel": "small_vector_control",
+      "n": 3,
+      "pages": 16,
+      "wall_ms": {
+        "all_K": 0.0187,
+        "all_keep_vectors": 0.0178,
+        "archived_complete": 0.0707,
+        "batch_path_FT": 0.0551,
+        "batch_round_FT": 0.0092,
+        "endpoints": 0.0166,
+        "final_complete": 0.092,
+        "fresh_path_FT": 0.0607,
+        "fresh_round_FT": 0.0243
+      },
+      "zero_shortcuts": 0
+    },
+    {
+      "panel": "small_vector_control",
+      "n": 5,
+      "pages": 16,
+      "wall_ms": {
+        "all_K": 0.0502,
+        "all_keep_vectors": 0.082,
+        "archived_complete": 0.1899,
+        "batch_path_FT": 0.1256,
+        "batch_round_FT": 0.0157,
+        "endpoints": 0.0332,
+        "final_complete": 0.2427,
+        "fresh_path_FT": 0.2377,
+        "fresh_round_FT": 0.0621
+      },
+      "zero_shortcuts": 0
+    },
+    {
+      "panel": "small_vector_control",
+      "n": 8,
+      "pages": 16,
+      "wall_ms": {
+        "all_K": 0.1634,
+        "all_keep_vectors": 3.39,
+        "archived_complete": 0.3785,
+        "batch_path_FT": 0.2358,
+        "batch_round_FT": 0.0292,
+        "endpoints": 0.0551,
+        "final_complete": 0.486,
+        "fresh_path_FT": 0.7885,
+        "fresh_round_FT": 0.1217
+      },
+      "zero_shortcuts": 0
+    },
+    {
+      "panel": "fixed_N",
+      "n": 32,
+      "pages": 16,
+      "wall_ms": {
+        "all_K": 3.3379,
+        "archived_complete": 2.923,
+        "batch_path_FT": 2.1866,
+        "batch_round_FT": 0.0725,
+        "endpoints": 0.2071,
+        "final_complete": 4.5634,
+        "fresh_path_FT": 39.8672,
+        "fresh_round_FT": 2.2423
+      },
+      "zero_shortcuts": 0
+    },
+    {
+      "panel": "fixed_N",
+      "n": 32,
+      "pages": 64,
+      "wall_ms": {
+        "all_K": 13.5429,
+        "archived_complete": 2.9998,
+        "batch_path_FT": 2.1491,
+        "batch_round_FT": 0.0543,
+        "endpoints": 0.129,
+        "final_complete": 4.28,
+        "fresh_path_FT": 37.4537,
+        "fresh_round_FT": 1.4295
+      },
+      "zero_shortcuts": 0
+    },
+    {
+      "panel": "fixed_N",
+      "n": 32,
+      "pages": 256,
+      "wall_ms": {
+        "all_K": 61.0371,
+        "archived_complete": 3.0459,
+        "batch_path_FT": 2.218,
+        "batch_round_FT": 0.0568,
+        "endpoints": 0.1369,
+        "final_complete": 3.9891,
+        "fresh_path_FT": 37.547,
+        "fresh_round_FT": 1.1198
+      },
+      "zero_shortcuts": 0
+    },
+    {
+      "panel": "fixed_N",
+      "n": 32,
+      "pages": 1024,
+      "wall_ms": {
+        "all_K": 234.6942,
+        "archived_complete": 2.7632,
+        "batch_path_FT": 2.0735,
+        "batch_round_FT": 0.0462,
+        "endpoints": 0.1385,
+        "final_complete": 3.7623,
+        "fresh_path_FT": 36.3904,
+        "fresh_round_FT": 1.0448
+      },
+      "zero_shortcuts": 0
+    },
+    {
+      "panel": "fixed_N",
+      "n": 32,
+      "pages": 4096,
+      "wall_ms": {
+        "all_K": 903.5748,
+        "archived_complete": 3.0251,
+        "batch_path_FT": 2.0866,
+        "batch_round_FT": 0.0592,
+        "endpoints": 0.1474,
+        "final_complete": 3.7484,
+        "fresh_path_FT": 39.3217,
+        "fresh_round_FT": 1.2674
+      },
+      "zero_shortcuts": 0
+    },
+    {
+      "panel": "fixed_pages",
+      "n": 8,
+      "pages": 64,
+      "wall_ms": {
+        "all_K": 0.6189,
+        "archived_complete": 0.2646,
+        "batch_path_FT": 0.1745,
+        "batch_round_FT": 0.0119,
+        "endpoints": 0.0345,
+        "final_complete": 0.3478,
+        "fresh_path_FT": 0.4907,
+        "fresh_round_FT": 0.0811
+      },
+      "zero_shortcuts": 0
+    },
+    {
+      "panel": "fixed_pages",
+      "n": 16,
+      "pages": 64,
+      "wall_ms": {
+        "all_K": 2.488,
+        "archived_complete": 0.753,
+        "batch_path_FT": 0.5135,
+        "batch_round_FT": 0.0206,
+        "endpoints": 0.0623,
+        "final_complete": 0.9461,
+        "fresh_path_FT": 3.0171,
+        "fresh_round_FT": 0.2746
+      },
+      "zero_shortcuts": 0
+    },
+    {
+      "panel": "fixed_pages",
+      "n": 32,
+      "pages": 64,
+      "wall_ms": {
+        "all_K": 12.7014,
+        "archived_complete": 2.6933,
+        "batch_path_FT": 2.007,
+        "batch_round_FT": 0.0605,
+        "endpoints": 0.1266,
+        "final_complete": 3.5849,
+        "fresh_path_FT": 35.1287,
+        "fresh_round_FT": 1.419
+      },
+      "zero_shortcuts": 0
+    },
+    {
+      "panel": "fixed_pages",
+      "n": 64,
+      "pages": 64,
+      "wall_ms": {
+        "all_K": 49.7912,
+        "archived_complete": 10.2579,
+        "batch_path_FT": 6.9085,
+        "batch_round_FT": 0.0675,
+        "endpoints": 0.2532,
+        "final_complete": 13.6973,
+        "fresh_path_FT": 225.4401,
+        "fresh_round_FT": 3.8591
+      },
+      "zero_shortcuts": 0
+    },
+    {
+      "panel": "fixed_pages",
+      "n": 128,
+      "pages": 64,
+      "wall_ms": {
+        "all_K": 233.3714,
+        "archived_complete": 38.755,
+        "batch_path_FT": 27.464,
+        "batch_round_FT": 0.1353,
+        "endpoints": 0.5133,
+        "final_complete": 53.3573,
+        "fresh_path_FT": 1819.5625,
+        "fresh_round_FT": 15.9141
+      },
+      "zero_shortcuts": 0
+    },
+    {
+      "panel": "fixed_pages",
+      "n": 256,
+      "pages": 64,
+      "wall_ms": {
+        "all_K": 885.0704,
+        "archived_complete": 164.3045,
+        "batch_path_FT": 96.0224,
+        "batch_round_FT": 0.2354,
+        "endpoints": 1.0161,
+        "final_complete": 214.5287,
+        "fresh_round_FT": 63.5056
+      },
+      "zero_shortcuts": 0
+    },
+    {
+      "panel": "fixed_pages",
+      "n": 512,
+      "pages": 64,
+      "wall_ms": {
+        "archived_complete": 668.8271,
+        "batch_path_FT": 371.7331,
+        "batch_round_FT": 0.479,
+        "endpoints": 2.0949,
+        "final_complete": 891.9746,
+        "fresh_round_FT": 257.8384
+      },
+      "zero_shortcuts": 0
+    },
+    {
+      "panel": "fixed_pages",
+      "n": 1024,
+      "pages": 64,
+      "wall_ms": {
+        "archived_complete": 2652.5364,
+        "batch_path_FT": 1559.9367,
+        "batch_round_FT": 0.9981,
+        "endpoints": 4.5857,
+        "final_complete": 3709.4452,
+        "fresh_round_FT": 1142.87
+      },
+      "zero_shortcuts": 0
+    }
+  ]
+}

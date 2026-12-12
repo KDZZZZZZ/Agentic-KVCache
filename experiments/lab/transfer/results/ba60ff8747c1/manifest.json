@@ -1,0 +1,184 @@
+{
+  "id": "ba60ff8747c111b1ff8cc9bc2c1d5fad4ea61a1d05b4aa749c6f486e3573831f",
+  "selection": "ee341893b3127ec8d6165c2afba3f8599f08b7be5b9811f736823103d05095a3",
+  "reporting": "8f42624b7930957a46ab6bc3e6f42cecc8551088c83789ea54370e5c2ec938ed",
+  "profile": "paired-soft native",
+  "rows": 30861,
+  "driver": "1b8c9b2e586e4c9b11e24e0451272b6981b1c3ce9b6bd353be5af4d4d5ec48ee",
+  "stages": {
+    "closed": "six recorded hold durations",
+    "immediate": "one independently warmed turn, estimated hold as in e2.one_snapshot"
+  },
+  "skips": 0,
+  "inputs": {
+    "experiments/lab/datasets/holdout/copilot.json.gz": "112ee6f46aac3ca0cdbcc40203fb900e6ee13445da1d71b6cb03011dcda04ff7",
+    "experiments/lab/datasets/holdout/freeinference.json.gz": "b265342062e9dde7de7eb35100dac578108342f47f7b471d44642329dbd89fb5",
+    "experiments/lab/datasets/holdout/tracelab.json.gz": "9f4964627e8c012d2b34e1bd5d5ab188b870d28d784f3e03cb7a6265ccfc4236"
+  },
+  "sources": {
+    "A": {
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+      "experiments/kv-replay/kv_experiments/e2.py": "c53cd70be663a80e6e03f919a52ab28d82d336ca10c610061d587fcb1984bbc7"
+    },
+    "MDD-Base": {
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+      "experiments/kv-replay/kv_experiments/e2.py": "c53cd70be663a80e6e03f919a52ab28d82d336ca10c610061d587fcb1984bbc7"
+    },
+    "TripleKV-Oracle": {
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+      "experiments/kv-replay/kv_experiments/e2.py": "c53cd70be663a80e6e03f919a52ab28d82d336ca10c610061d587fcb1984bbc7"
+    },
+    "Nalar": {
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+      "experiments/kv-replay/kv_experiments/e2.py": "c53cd70be663a80e6e03f919a52ab28d82d336ca10c610061d587fcb1984bbc7"
+    },
+    "CacheWise": {
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+      "experiments/kv-replay/kv_experiments/e2.py": "c53cd70be663a80e6e03f919a52ab28d82d336ca10c610061d587fcb1984bbc7"
+    },
+    "RR-Evict": {
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+      "experiments/kv-replay/kv_experiments/e2.py": "c53cd70be663a80e6e03f919a52ab28d82d336ca10c610061d587fcb1984bbc7"
+    },
+    "TokenCake": {
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+      "experiments/kv-replay/kv_experiments/e2.py": "c53cd70be663a80e6e03f919a52ab28d82d336ca10c610061d587fcb1984bbc7"
+    },
+    "Continuum": {
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+      "experiments/kv-replay/kv_experiments/e2.py": "c53cd70be663a80e6e03f919a52ab28d82d336ca10c610061d587fcb1984bbc7"
+    },
+    "MIA-style": {
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+      "experiments/kv-replay/kv_experiments/e2.py": "c53cd70be663a80e6e03f919a52ab28d82d336ca10c610061d587fcb1984bbc7"
+    },
+    "Ours": {
+      "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/prefix-study/prefix_solver.py": "d8941556a447982752ef345fa4da0f205f60da492a916d923ef8e49ac565c7c5",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "experiments/redesign/cpu/scheduling_variants.py": "977ae1f13f52bf6254051ebe0ef55b21988681f41cf7dde8c1f4961588fd2760",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+      "experiments/kv-replay/kv_experiments/e2.py": "c53cd70be663a80e6e03f919a52ab28d82d336ca10c610061d587fcb1984bbc7"
+    },
+    "MDD-Exact": {
+      "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+      "experiments/kv-replay/kv_experiments/e2.py": "c53cd70be663a80e6e03f919a52ab28d82d336ca10c610061d587fcb1984bbc7"
+    },
+    "Marginal": {
+      "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/prefix-study/prefix_solver.py": "d8941556a447982752ef345fa4da0f205f60da492a916d923ef8e49ac565c7c5",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "experiments/redesign/cpu/scheduling_variants.py": "977ae1f13f52bf6254051ebe0ef55b21988681f41cf7dde8c1f4961588fd2760",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+      "experiments/kv-replay/kv_experiments/e2.py": "c53cd70be663a80e6e03f919a52ab28d82d336ca10c610061d587fcb1984bbc7"
+    },
+    "E": {
+      "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+      "experiments/kv-replay/kv_experiments/e2.py": "c53cd70be663a80e6e03f919a52ab28d82d336ca10c610061d587fcb1984bbc7"
+    },
+    "B": {
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+      "experiments/kv-replay/kv_experiments/e2.py": "c53cd70be663a80e6e03f919a52ab28d82d336ca10c610061d587fcb1984bbc7"
+    },
+    "D": {
+      "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+      "experiments/kv-replay/kv_experiments/e2.py": "c53cd70be663a80e6e03f919a52ab28d82d336ca10c610061d587fcb1984bbc7"
+    }
+  },
+  "files": {
+    "runs.csv": "54f001c371cb0f51091b8803ac53be9e9611af7bdbe80d9f42fc4eeb14412dd8",
+    "summary.csv": "1b41298ee4cb34bad3f6eb60050c41fdabbaa6d6d201955f8d4b323c15b57f5e",
+    "skipped.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

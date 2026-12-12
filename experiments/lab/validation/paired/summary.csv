@@ -1,0 +1,7 @@
+method,hits,sum_F,ours_wins,ties,ours_losses
+Ours,694,152270,0,900,0
+MDD-Exact,261,205181,608,284,8
+EDD-Exact,252,207252,613,287,0
+Marginal+guard,578,159502,223,627,50
+E+guard,694,152270,0,900,0
+NoReturnGuard,664,153968,50,850,0

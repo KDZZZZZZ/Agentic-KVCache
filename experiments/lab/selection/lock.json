@@ -1,0 +1,31 @@
+{
+  "main": "Ours",
+  "median_ms": {
+    "Ours": 49.3281,
+    "MDD-Guard": 35.3122,
+    "Return-Guide": 788.1581,
+    "Return-W3": 780.7306,
+    "HotBeam-W3": 873.0893
+  },
+  "source_ratios": {
+    "Ours": [
+      0.835035557305752,
+      0.8018699879463171,
+      0.9025272690535217
+    ],
+    "MDD-Guard": [
+      0.8358344349987685,
+      0.8018699879463171,
+      0.9025272690535217
+    ]
+  },
+  "macro_ratio": {
+    "Ours": 0.8464776047685303,
+    "MDD-Guard": 0.8467438973328691
+  },
+  "checksums": {
+    "protocol.json": "59865a2fee51dcefcc2523b2c77ac850dcb1aa667cc4723be9e371b3ca5d0e49",
+    "timing.csv": "a6efc8d216e0a2bb1bbcd240b4ce820e267975d3c89a4d9ed5fee886076f5db4",
+    "calibration.csv": "d7d425f4489bd441f5c99731e7dd9144ceaa2a6137f59a9eba48bea037476ce0"
+  }
+}

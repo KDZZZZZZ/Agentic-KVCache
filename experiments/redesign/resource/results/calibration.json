@@ -1,0 +1,418 @@
+{
+  "backend": "SGLang HiCacheFile / RealDriver",
+  "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu130",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "model_config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+  "page_tokens": 64,
+  "page_bytes": 1835008,
+  "storage": "Samsung SSD 990 PRO 2TB, E drive exposed to WSL",
+  "scratch": "/mnt/e/brief2great/.cache/kv-resource-redesign",
+  "cache_note": "DONTNEED is a guest hint. Kernel read_bytes is reported separately; host cache is uncontrolled.",
+  "estimate": "median submit-to-visible duration per page in a drop-hinted batch",
+  "anchor_batch": 16,
+  "baseline_page_us": 8796,
+  "samples": [
+    {
+      "mode": "warm",
+      "rep": 0,
+      "pages": 16,
+      "queue_us": 43.556,
+      "get_us": 126649.93,
+      "delivery_us": 12643.043000000005,
+      "effective_us": 139336.529,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 0,
+      "pages": 64,
+      "queue_us": 64.622,
+      "get_us": 513633.711,
+      "delivery_us": 52942.74300000002,
+      "effective_us": 566641.076,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 0,
+      "pages": 1,
+      "queue_us": 35.092,
+      "get_us": 8123.78,
+      "delivery_us": 800.7769999999991,
+      "effective_us": 8959.649,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 0,
+      "pages": 1,
+      "queue_us": 62.197,
+      "get_us": 8322.474,
+      "delivery_us": 1101.5439999999999,
+      "effective_us": 9486.215,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 0,
+      "pages": 4,
+      "queue_us": 33.383,
+      "get_us": 30751.991,
+      "delivery_us": 3303.600999999995,
+      "effective_us": 34088.975,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 0,
+      "pages": 64,
+      "queue_us": 54.163,
+      "get_us": 516395.514,
+      "delivery_us": 51434.70100000006,
+      "effective_us": 567884.378,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 0,
+      "pages": 4,
+      "queue_us": 55.741,
+      "get_us": 32209.619000000002,
+      "delivery_us": 3543.6149999999943,
+      "effective_us": 35808.975,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 0,
+      "pages": 16,
+      "queue_us": 65.894,
+      "get_us": 127774.786,
+      "delivery_us": 12893.583000000013,
+      "effective_us": 140734.263,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 1,
+      "pages": 1,
+      "queue_us": 62.364,
+      "get_us": 8135.875,
+      "delivery_us": 826.9449999999997,
+      "effective_us": 9025.184,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 1,
+      "pages": 4,
+      "queue_us": 61.471,
+      "get_us": 30989.471999999998,
+      "delivery_us": 3545.1450000000077,
+      "effective_us": 34596.088,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 1,
+      "pages": 4,
+      "queue_us": 52.556,
+      "get_us": 31156.216,
+      "delivery_us": 3147.319000000003,
+      "effective_us": 34356.091,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 1,
+      "pages": 16,
+      "queue_us": 44.565,
+      "get_us": 125687.718,
+      "delivery_us": 13086.773000000016,
+      "effective_us": 138819.056,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 1,
+      "pages": 64,
+      "queue_us": 48.24,
+      "get_us": 518618.37200000003,
+      "delivery_us": 51786.96000000002,
+      "effective_us": 570453.572,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 1,
+      "pages": 64,
+      "queue_us": 73.339,
+      "get_us": 548638.058,
+      "delivery_us": 52773.36300000001,
+      "effective_us": 601484.76,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 1,
+      "pages": 1,
+      "queue_us": 66.692,
+      "get_us": 8919.778,
+      "delivery_us": 884.4480000000003,
+      "effective_us": 9870.918,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 1,
+      "pages": 16,
+      "queue_us": 107.237,
+      "get_us": 134064.856,
+      "delivery_us": 12761.763000000006,
+      "effective_us": 146933.856,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 2,
+      "pages": 4,
+      "queue_us": 43.899,
+      "get_us": 32205.147,
+      "delivery_us": 3165.9980000000032,
+      "effective_us": 35415.044,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 2,
+      "pages": 1,
+      "queue_us": 83.777,
+      "get_us": 8204.741,
+      "delivery_us": 968.8279999999995,
+      "effective_us": 9257.346,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 2,
+      "pages": 64,
+      "queue_us": 55.61,
+      "get_us": 515859.719,
+      "delivery_us": 50980.68400000007,
+      "effective_us": 566896.013,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 2,
+      "pages": 16,
+      "queue_us": 47.735,
+      "get_us": 123610.293,
+      "delivery_us": 12696.095000000001,
+      "effective_us": 136354.123,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 2,
+      "pages": 1,
+      "queue_us": 35.587,
+      "get_us": 7316.932,
+      "delivery_us": 792.9399999999996,
+      "effective_us": 8145.459,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 2,
+      "pages": 16,
+      "queue_us": 79.4,
+      "get_us": 124513.328,
+      "delivery_us": 13404.684000000023,
+      "effective_us": 137997.412,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 2,
+      "pages": 64,
+      "queue_us": 66.716,
+      "get_us": 510323.336,
+      "delivery_us": 51169.150999999954,
+      "effective_us": 561559.203,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 2,
+      "pages": 4,
+      "queue_us": 63.631,
+      "get_us": 31931.564,
+      "delivery_us": 3173.839,
+      "effective_us": 35169.034,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 3,
+      "pages": 64,
+      "queue_us": 61.978,
+      "get_us": 517634.784,
+      "delivery_us": 50268.69000000006,
+      "effective_us": 567965.452,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 3,
+      "pages": 1,
+      "queue_us": 40.02,
+      "get_us": 8280.103,
+      "delivery_us": 837.009,
+      "effective_us": 9157.132,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 3,
+      "pages": 1,
+      "queue_us": 61.361,
+      "get_us": 8008.524,
+      "delivery_us": 943.5449999999992,
+      "effective_us": 9013.43,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 3,
+      "pages": 4,
+      "queue_us": 70.599,
+      "get_us": 33297.282,
+      "delivery_us": 3219.9059999999954,
+      "effective_us": 36587.787,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 3,
+      "pages": 16,
+      "queue_us": 64.337,
+      "get_us": 131186.069,
+      "delivery_us": 12820.189000000013,
+      "effective_us": 144070.595,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 3,
+      "pages": 16,
+      "queue_us": 47.255,
+      "get_us": 126291.689,
+      "delivery_us": 12955.730999999985,
+      "effective_us": 139294.675,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 3,
+      "pages": 64,
+      "queue_us": 49.609,
+      "get_us": 518485.461,
+      "delivery_us": 52558.49399999995,
+      "effective_us": 571093.564,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 3,
+      "pages": 4,
+      "queue_us": 46.388,
+      "get_us": 31199.614,
+      "delivery_us": 3097.510000000002,
+      "effective_us": 34343.512,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 4,
+      "pages": 4,
+      "queue_us": 79.735,
+      "get_us": 30607.018,
+      "delivery_us": 3140.9529999999977,
+      "effective_us": 33827.706,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 4,
+      "pages": 4,
+      "queue_us": 34.415,
+      "get_us": 31020.866,
+      "delivery_us": 3414.584999999999,
+      "effective_us": 34469.866,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 4,
+      "pages": 16,
+      "queue_us": 64.261,
+      "get_us": 127348.331,
+      "delivery_us": 12638.323000000004,
+      "effective_us": 140050.915,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 4,
+      "pages": 64,
+      "queue_us": 45.431,
+      "get_us": 498053.416,
+      "delivery_us": 51578.82500000001,
+      "effective_us": 549677.672,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 4,
+      "pages": 64,
+      "queue_us": 61.917,
+      "get_us": 514316.855,
+      "delivery_us": 50943.24100000004,
+      "effective_us": 565322.013,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "drop_hint",
+      "rep": 4,
+      "pages": 1,
+      "queue_us": 67.783,
+      "get_us": 8356.222,
+      "delivery_us": 940.7250000000004,
+      "effective_us": 9364.73,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 4,
+      "pages": 16,
+      "queue_us": 66.727,
+      "get_us": 124237.593,
+      "delivery_us": 12655.753999999986,
+      "effective_us": 136960.074,
+      "process_read_bytes": 0
+    },
+    {
+      "mode": "warm",
+      "rep": 4,
+      "pages": 1,
+      "queue_us": 36.951,
+      "get_us": 7787.357,
+      "delivery_us": 793.2750000000015,
+      "effective_us": 8617.583,
+      "process_read_bytes": 0
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+--- a/sgl-router/sgl-kv-orchestrator/src/policy/reconcile.rs
++++ b/sgl-router/sgl-kv-orchestrator/src/policy/reconcile.rs
+@@ -191,12 +191,11 @@
+                     continue;
+                 };
+                 let elapsed_ms = now.saturating_duration_since(started_at).as_millis() as u64;
+-                let wait_ms = ctl.tools.predict_remaining_ms(
+-                    b.tool_name.as_deref(),
+-                    expected_wait_ms,
+-                    elapsed_ms,
+-                    pressure,
+-                );
++                let wait_ms = if let Some(exact_ms) = expected_wait_ms {
++                    exact_ms.saturating_sub(elapsed_ms)
++                } else {
++                    ctl.tools.predict_remaining_ms(b.tool_name.as_deref(), None, elapsed_ms, pressure)
++                };
+                 let demoting = b
+                     .transfer
+                     .as_ref()

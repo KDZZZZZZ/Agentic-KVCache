@@ -1,0 +1,155 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>P3 · 高并发缓存恢复对照</title><style>
+*{box-sizing:border-box}body{background:#f3f5f8;color:#182e43;margin:0;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1220px;margin:auto;padding:40px 24px}h1,h2{margin:0;letter-spacing:-.025em;line-height:1.4}
+h1{font-size:clamp(26px,3vw,38px)}h2{font-size:23px}p{color:#526678;max-width:1010px;margin:10px 0}
+.eyebrow{font-size:13px;font-weight:750;color:#187569;letter-spacing:.09em;margin:0 0 7px}
+section{background:white;border:1px solid #dce3ea;border-radius:14px;margin:18px 0;padding:22px 24px;break-inside:avoid}
+header,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.count{margin-left:auto;color:#254865}
+small,.muted{color:#64798b;font-size:13px}.legend{font-size:13px;color:#526678;margin-top:18px}
+.legend span{display:flex;align-items:center;gap:6px}.legend i,.legend b{height:10px;width:14px;border-radius:2px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:14px;white-space:nowrap}
+td,th{padding:12px 10px;border-top:1px solid #e5ecf1;text-align:right;font-size:14px}
+th:first-child{text-align:left}thead th{font-size:13px;color:#587184;font-weight:550}
+thead th:nth-child(2){text-align:center}td[colspan]{text-align:left}tr.ours{background:#eef9f6}
+td:last-child span.warn{display:inline-block;max-width:170px;white-space:normal}
+.track{display:flex;height:13px;min-width:150px;border-radius:3px;overflow:hidden;background:#e9eff4}
+i{background:#e0a446}b{background:#426c97}.ours b,.legend .own{background:#0b8072}
+.warn{color:#aa4b25;font-weight:650}.ok{color:#087261;font-weight:650}
+details{margin-top:18px;border-top:1px solid #e5ecf1;padding-top:14px}summary{font-weight:650;cursor:pointer}
+details p{font-size:13px}
+aside{margin:12px 0 28px;border-left:3px solid #87a2b7;padding-left:15px;color:#53697c;font-size:14px}
+footer{font-size:13px;color:#63778a}a{color:#195d78;margin-right:15px;text-underline-offset:3px}
+@media(max-width:700px){main{padding:22px 10px}section{padding:16px 10px}.count{margin-left:0}small{overflow-wrap:anywhere}}
+@media print{body{background:white}main{padding:0}td,th{font-size:10px;padding:6px 4px}.track{min-width:70px}*{print-color-adjust:exact}}
+</style><main>
+    <div class="eyebrow">P3b　/　SGLang × HiCache　/　单卡单波</div>
+    <h1>从应返回到首个 token，整包等了多久？</h1>
+    <p>每个会话恢复一次，累计所有会话的耗时。横条越短越好，各组独立定标。
+    Copilot 调用间隔驱动构造的私有前缀，预热后同步挂起、错峰返回。会话数是受控负载，不能推断生产并发。</p>
+    <div class="legend"><span><i></i>等候客户端提交</span><span><b></b>提交至首个 token</span>
+    <span><b class="own"></b>Ours 提交至首个 token</span>两段之和为累计秒数</div>
+    <section><header><h2>128 会话 · L3 齐备</h2><small>copilot-test1-128-b66962b5d3e5 · 6bfe89187a48</small>
+      <strong class="count">4 / 4 组完成</strong></header>
+      <div class="scroll"><table><thead><tr><th>策略</th><th>应返回至首 token</th>
+      <th>累计秒数 ↓</th><th>其中等候提交</th><th>多缺页观测</th>
+      <th>多缺页规划</th><th>控制错误 / 查询失败</th><th>与 Ours 核对</th></tr></thead>
+      <tbody><tr class=""><th>Native</th>
+          <td><div class="track" aria-hidden="true"><i style="width:0.02354%"></i>
+          <b style="width:89.52555%"></b></div></td>
+          <td><strong>385.069</strong></td><td>0.101</td>
+          <td>762/1487</td><td>仅观测</td><td class="warn">0 / 1</td><td><span class="warn">输出不同 5/128</span></td></tr><tr class=""><th>TripleKV-Oracle</th>
+          <td><div class="track" aria-hidden="true"><i style="width:0.02292%"></i>
+          <b style="width:99.97708%"></b></div></td>
+          <td><strong>430.009</strong></td><td>0.099</td>
+          <td>688/1404</td><td>688/1404</td><td class="">0 / 0</td><td><span class="warn">输出不同 6/128</span></td></tr><tr class=""><th>MDD-Base</th>
+          <td><div class="track" aria-hidden="true"><i style="width:0.02093%"></i>
+          <b style="width:85.97697%"></b></div></td>
+          <td><strong>369.799</strong></td><td>0.090</td>
+          <td>6/1379</td><td>6/1379</td><td class="">0 / 0</td><td><span class="warn">输出不同 5/128</span></td></tr><tr class="ours"><th>Ours</th>
+          <td><div class="track" aria-hidden="true"><i style="width:0.02197%"></i>
+          <b style="width:95.01957%"></b></div></td>
+          <td><strong>408.687</strong></td><td>0.094</td>
+          <td>5/1153</td><td>5/1153</td><td class="warn">2 / 0</td><td>配对参照</td></tr></tbody></table></div><details open><summary>首轮调度与预取时机</summary>
+      <p>首次预取和第二次观测均从统一挂起时刻开始计时，单位为毫秒。首次决策只计求解时长。
+      保护请求逐项提交。已到期数按首次提交主动预取的时刻统计，包含当时已完成的会话。</p>
+      <div class="scroll"><table><thead><tr><th>策略</th><th>初始待恢复 / 缺页</th>
+      <th>首次决策耗时</th><th>预取前保护数</th><th>首次预取时刻</th><th>当时已到期</th>
+      <th>第二次观测时刻</th><th>当时缺页</th></tr></thead>
+      <tbody><tr class=""><th>Native</th>
+          <td>93 / 61</td><td>—</td>
+          <td>—</td><td>—</td>
+          <td>—</td><td>8,326.32</td>
+          <td>8</td></tr><tr class=""><th>TripleKV-Oracle</th>
+          <td>93 / 61</td><td>0.54</td>
+          <td>0</td><td>3.64</td>
+          <td>0</td><td>10,258.16</td>
+          <td>6</td></tr><tr class=""><th>MDD-Base</th>
+          <td>93 / 61</td><td>1.30</td>
+          <td>0</td><td>3.89</td>
+          <td>0</td><td>9,199.86</td>
+          <td>7</td></tr><tr class="ours"><th>Ours</th>
+          <td>93 / 61</td><td>15.06</td>
+          <td>10</td><td>3,057.91</td>
+          <td>96</td><td>11,290.99</td>
+          <td>5</td></tr></tbody></table></div></details></section><section><header><h2>128 会话 · 直接轮询，仅诊断</h2><small>copilot-test1-128-b66962b5d3e5 · 1d874551dfc8</small>
+      <strong class="count">4 / 4 组完成</strong></header>
+      <div class="scroll"><table><thead><tr><th>策略</th><th>应返回至首 token</th>
+      <th>累计秒数 ↓</th><th>其中等候提交</th><th>多缺页观测</th>
+      <th>多缺页规划</th><th>控制错误 / 查询失败</th><th>与 Ours 核对</th></tr></thead>
+      <tbody><tr class=""><th>Native</th>
+          <td><div class="track" aria-hidden="true"><i style="width:0.01567%"></i>
+          <b style="width:99.98433%"></b></div></td>
+          <td><strong>617.406</strong></td><td>0.097</td>
+          <td>619/1342</td><td>仅观测</td><td class="">0 / 0</td><td><span class="warn">文件数不同 · 输出不同 1/128</span></td></tr><tr class=""><th>TripleKV-Oracle</th>
+          <td><div class="track" aria-hidden="true"><i style="width:0.01654%"></i>
+          <b style="width:95.13450%"></b></div></td>
+          <td><strong>587.469</strong></td><td>0.102</td>
+          <td>649/1389</td><td>649/1389</td><td class="">0 / 0</td><td><span class="warn">文件数不同 · 输出不同 7/128</span></td></tr><tr class=""><th>MDD-Base</th>
+          <td><div class="track" aria-hidden="true"><i style="width:0.01549%"></i>
+          <b style="width:79.94313%"></b></div></td>
+          <td><strong>493.670</strong></td><td>0.096</td>
+          <td>5/1379</td><td>5/1379</td><td class="warn">0 / 1</td><td><span class="warn">文件数不同 · 输出不同 3/128</span></td></tr><tr class="ours"><th>Ours</th>
+          <td><div class="track" aria-hidden="true"><i style="width:0.02378%"></i>
+          <b style="width:73.98991%"></b></div></td>
+          <td><strong>456.965</strong></td><td>0.147</td>
+          <td>5/1214</td><td>5/1214</td><td class="warn">1 / 1</td><td>配对参照</td></tr></tbody></table></div></section><section><header><h2>64 会话 · L3 齐备</h2><small>copilot-test1-64-067cedb6efea · 36a2387b3417</small>
+      <strong class="count">4 / 4 组完成</strong></header>
+      <div class="scroll"><table><thead><tr><th>策略</th><th>应返回至首 token</th>
+      <th>累计秒数 ↓</th><th>其中等候提交</th><th>多缺页观测</th>
+      <th>多缺页规划</th><th>控制错误 / 查询失败</th><th>与 Ours 核对</th></tr></thead>
+      <tbody><tr class=""><th>Native</th>
+          <td><div class="track" aria-hidden="true"><i style="width:0.06644%"></i>
+          <b style="width:99.93356%"></b></div></td>
+          <td><strong>81.337</strong></td><td>0.054</td>
+          <td>329/956</td><td>仅观测</td><td class="">0 / 0</td><td><span class="ok">一致</span></td></tr><tr class=""><th>TripleKV-Oracle</th>
+          <td><div class="track" aria-hidden="true"><i style="width:0.06798%"></i>
+          <b style="width:81.34269%"></b></div></td>
+          <td><strong>66.217</strong></td><td>0.055</td>
+          <td>335/947</td><td>335/947</td><td class="">0 / 0</td><td><span class="warn">输出不同 3/64</span></td></tr><tr class=""><th>MDD-Base</th>
+          <td><div class="track" aria-hidden="true"><i style="width:0.07706%"></i>
+          <b style="width:95.90519%"></b></div></td>
+          <td><strong>78.069</strong></td><td>0.063</td>
+          <td>5/930</td><td>5/929</td><td class="warn">0 / 2</td><td><span class="warn">输出不同 1/64</span></td></tr><tr class="ours"><th>Ours</th>
+          <td><div class="track" aria-hidden="true"><i style="width:0.06194%"></i>
+          <b style="width:77.12979%"></b></div></td>
+          <td><strong>62.786</strong></td><td>0.050</td>
+          <td>6/825</td><td>6/825</td><td class="">0 / 0</td><td>配对参照</td></tr></tbody></table></div><details open><summary>首轮调度与预取时机</summary>
+      <p>首次预取和第二次观测均从统一挂起时刻开始计时，单位为毫秒。首次决策只计求解时长。
+      保护请求逐项提交。已到期数按首次提交主动预取的时刻统计，包含当时已完成的会话。</p>
+      <div class="scroll"><table><thead><tr><th>策略</th><th>初始待恢复 / 缺页</th>
+      <th>首次决策耗时</th><th>预取前保护数</th><th>首次预取时刻</th><th>当时已到期</th>
+      <th>第二次观测时刻</th><th>当时缺页</th></tr></thead>
+      <tbody><tr class=""><th>Native</th>
+          <td>49 / 32</td><td>—</td>
+          <td>—</td><td>—</td>
+          <td>—</td><td>6,493.82</td>
+          <td>5</td></tr><tr class=""><th>TripleKV-Oracle</th>
+          <td>49 / 32</td><td>0.38</td>
+          <td>0</td><td>2.18</td>
+          <td>0</td><td>5,667.54</td>
+          <td>6</td></tr><tr class=""><th>MDD-Base</th>
+          <td>49 / 32</td><td>0.52</td>
+          <td>0</td><td>2.10</td>
+          <td>0</td><td>6,480.23</td>
+          <td>5</td></tr><tr class="ours"><th>Ours</th>
+          <td>49 / 32</td><td>6.62</td>
+          <td>12</td><td>283.62</td>
+          <td>7</td><td>5,146.35</td>
+          <td>6</td></tr></tbody></table></div></details></section>
+    <aside>多缺页栏给出至少两个会话同时缺页的次数与总次数之比。Native 只观测，不调用外部规划器。
+    各策略的观测时机可能不同。控制错误与驻留查询暂不可用的响应数分别列出。
+    配对核对预热、输入输出长度、公共前缀、缓存池、文件数和输出哈希。出现差异时，耗时差不能单独归因于调度。
+    单波计时包含客户端提交和引擎排队，不代表六轮闭环结果。</aside>
+    <section><div class="eyebrow">P3a　/　HiCacheFile</div>
+    <h2>文件回放 · 整包累计额外等待</h2>
+    <p>页数和时间按 1/128 缩放。每个条件重复三次，下表取整包等待的三轮均值，单位为秒。
+    降幅按三轮总量计算，正值表示 Ours 少等。文件读取受系统缓存影响，不能当作物理 SSD 流量或推理耗时。</p>
+    <div class="scroll"><table><thead><tr><th>会话数</th><th>初始缺页会话</th><th>按需读取 A</th>
+    <th>MDD-Base</th><th>Ours</th><th>相对 A 降幅</th><th>相对 MDD 降幅</th></tr></thead>
+    <tbody><tr><th>12</th><td>10</td><td>4.506</td><td>3.614</td><td>3.655</td><td class="ok">+18.89%</td><td class="warn">-1.15%</td></tr><tr><th>32</th><td>16</td><td>11.672</td><td>7.140</td><td>6.965</td><td class="ok">+40.33%</td><td class="ok">+2.45%</td></tr><tr><th>64</th><td>32</td><td>45.364</td><td>21.541</td><td>23.382</td><td class="ok">+48.46%</td><td class="warn">-8.55%</td></tr><tr><th>128</th><td>60</td><td>120.189</td><td>67.820</td><td>73.948</td><td class="ok">+38.47%</td><td class="warn">-9.04%</td></tr></tbody></table></div></section>
+    <footer>核查口径与原始汇总　<a href="README.md">单波协议</a><a href="summary.csv">单卡数据</a>
+    <a href="pairs.csv">配对检查</a><a href="attempts.csv">运行状态</a>
+    <a href="../p3a_scale/README.md">文件协议</a><a href="../p3a_scale/results/e77b0d9308ae/summary.csv">文件数据</a>
+    </footer></main></html>

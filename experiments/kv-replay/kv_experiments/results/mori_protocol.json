@@ -1,0 +1,8 @@
+{
+  "commit": "b4f6a1d50fe50a09b522f85333fa432871533690",
+  "actual": "upstream ThunderAgent HTTP server",
+  "backend": "protocol fixture, no inference",
+  "requests": 2,
+  "token_lengths_checked": true,
+  "program_released": true
+}

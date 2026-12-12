@@ -1,0 +1,159 @@
+{
+  "id": "829fce5b07b9c0b0499a08d695e6a51fef3e31ea289f18f6b1a7c974485024ed",
+  "metric": "J_us",
+  "rows": 567,
+  "skipped": 0,
+  "files": {
+    "runs.csv": "83c0a574c53abfd2637a909d82445252d45f3e236586528583d44e39c128bb3e",
+    "summary.csv": "e57aeb29c268469121d6a26e8472331e25ad5bbb92bf630178abbe6e6fa0c4fa",
+    "skipped.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "data": {
+    "experiments/lab/datasets/holdout/copilot.json.gz": "112ee6f46aac3ca0cdbcc40203fb900e6ee13445da1d71b6cb03011dcda04ff7",
+    "experiments/lab/datasets/holdout/freeinference.json.gz": "b265342062e9dde7de7eb35100dac578108342f47f7b471d44642329dbd89fb5",
+    "experiments/lab/datasets/holdout/tracelab.json.gz": "9f4964627e8c012d2b34e1bd5d5ab188b870d28d784f3e03cb7a6265ccfc4236"
+  },
+  "sources": {
+    "MDD-Base": {
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166"
+    },
+    "Ours": {
+      "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/prefix-study/prefix_solver.py": "d8941556a447982752ef345fa4da0f205f60da492a916d923ef8e49ac565c7c5",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "experiments/redesign/cpu/scheduling_variants.py": "977ae1f13f52bf6254051ebe0ef55b21988681f41cf7dde8c1f4961588fd2760",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166"
+    },
+    "MDD-Guard": {
+      "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/prefix-study/prefix_solver.py": "d8941556a447982752ef345fa4da0f205f60da492a916d923ef8e49ac565c7c5",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "experiments/redesign/cpu/scheduling_variants.py": "977ae1f13f52bf6254051ebe0ef55b21988681f41cf7dde8c1f4961588fd2760",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166"
+    },
+    "Return-2": {
+      "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/prefix-study/prefix_solver.py": "d8941556a447982752ef345fa4da0f205f60da492a916d923ef8e49ac565c7c5",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "experiments/time-domain/time_solver.py": "319569d949a826f9b9a931129780ba47d774fd468109c1ac51d51651b2e517ae",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166"
+    },
+    "Return-Guide": {
+      "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/prefix-study/prefix_solver.py": "d8941556a447982752ef345fa4da0f205f60da492a916d923ef8e49ac565c7c5",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "experiments/time-domain/time_solver.py": "319569d949a826f9b9a931129780ba47d774fd468109c1ac51d51651b2e517ae",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166"
+    },
+    "Return-W3": {
+      "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/prefix-study/prefix_solver.py": "d8941556a447982752ef345fa4da0f205f60da492a916d923ef8e49ac565c7c5",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "experiments/time-domain/refinement/search.py": "930c2b9280846eb9f40aea0879d210e3cd1899897933332088d4b3729238a722",
+      "experiments/time-domain/time_solver.py": "319569d949a826f9b9a931129780ba47d774fd468109c1ac51d51651b2e517ae",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166"
+    },
+    "HotBeam-W3": {
+      "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/prefix-study/prefix_solver.py": "d8941556a447982752ef345fa4da0f205f60da492a916d923ef8e49ac565c7c5",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "experiments/time-domain/refinement/search.py": "930c2b9280846eb9f40aea0879d210e3cd1899897933332088d4b3729238a722",
+      "experiments/time-domain/time_solver.py": "319569d949a826f9b9a931129780ba47d774fd468109c1ac51d51651b2e517ae",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166"
+    }
+  },
+  "execution": {
+    "MDD-Base": {
+      "mode": "paired-soft",
+      "turn": "see runs.csv",
+      "batch": 16,
+      "policy": "MDD-Base",
+      "refresh_on_return": false,
+      "respect_order": false
+    },
+    "Ours": {
+      "mode": "paired-soft",
+      "turn": "see runs.csv",
+      "batch": 16,
+      "policy": "Ours",
+      "refresh_on_return": true,
+      "respect_order": true
+    },
+    "MDD-Guard": {
+      "mode": "paired-soft",
+      "turn": "see runs.csv",
+      "batch": 16,
+      "policy": "Ours",
+      "refresh_on_return": true,
+      "respect_order": true
+    },
+    "Return-2": {
+      "mode": "paired-soft",
+      "turn": "see runs.csv",
+      "batch": 16,
+      "policy": "Ours",
+      "refresh_on_return": true,
+      "respect_order": true
+    },
+    "Return-Guide": {
+      "mode": "paired-soft",
+      "turn": "see runs.csv",
+      "batch": 16,
+      "policy": "Ours",
+      "refresh_on_return": true,
+      "respect_order": true
+    },
+    "Return-W3": {
+      "mode": "paired-soft",
+      "turn": "see runs.csv",
+      "batch": 16,
+      "policy": "Ours",
+      "refresh_on_return": true,
+      "respect_order": true
+    },
+    "HotBeam-W3": {
+      "mode": "paired-soft",
+      "turn": "see runs.csv",
+      "batch": 16,
+      "policy": "Ours",
+      "refresh_on_return": true,
+      "respect_order": true
+    }
+  }
+}

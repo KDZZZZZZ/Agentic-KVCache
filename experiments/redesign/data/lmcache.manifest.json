@@ -1,0 +1,60 @@
+{
+  "dataset": "LMCache",
+  "unit": "Qwen 64-token KV page",
+  "page_tokens": 64,
+  "baseline_page_us": 8796,
+  "anchor": "local HiCacheFile 16-page submit-to-visible median per page",
+  "source": "sammshen/lmcache-agentic-traces",
+  "revision": "6e043b9e89865df3aec19fd5679286b683bfd70e",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "hashes": {
+    "train-00000-of-00005.parquet": "7d8fde279e899c0cd97e1b4b73dd2a0d76132c533e77ac1cdd310494710d7447",
+    "train-00001-of-00005.parquet": "594c934498c9d099e75f9d3332feaaed3587b8b0b8eeb5063e79514cc2aedc8f",
+    "train-00002-of-00005.parquet": "476b661879f28732bf5c56af4887666194b4f489a1128af59e58bdbfdf6d1ccc",
+    "train-00003-of-00005.parquet": "ca61176d73e4de62e273983a44531ceeacb251405f8db3b92a791d9343e2c66f",
+    "train-00004-of-00005.parquet": "a59fe71cf84ae0beb460cabb4edfd3e04f7da945c5d6777ae5df18716eceab71",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670"
+  },
+  "selection": {
+    "rows": 24880,
+    "qualified_resumes": 3823,
+    "sessions": 767,
+    "seven_turn_candidates": 200
+  },
+  "excluded_old_ids": 80,
+  "depth": 6,
+  "eligible_by_depth": {
+    "6": 109
+  },
+  "rejected": {
+    "context_limit": 11
+  },
+  "pages": "full previous Qwen input pages, individually verified with next token prefix and matching tool call IDs",
+  "gap": "trace pre_gap in seconds, capped by selection at 60s; includes any inter-request overhead",
+  "use": "1ms + 1ms per current prescribed output token, a scenario proxy",
+  "basis": "new",
+  "split_seed": "kv-replay/redesign/2026-12-11/v1",
+  "eligible": 109,
+  "split_counts": {
+    "cal": 37,
+    "test1": 36,
+    "test2": 36
+  },
+  "unused_eligible": 0,
+  "calibration": "cal-only median holding proxy by previous pages <=96, <=192, >192; empty bin uses pooled cal median",
+  "u_hat_by_bucket": {
+    "0": 101000,
+    "1": 110500,
+    "2": 132000
+  },
+  "old_session_overlap": 0,
+  "sessions_shared_between_splits": 0,
+  "file_sha256": "cc2df03beea4d11493d0d2456a4e6b23ce2b35279964b960448fbd979efd61d6",
+  "gpu_sha256": {
+    "cal": "439d3d9cba0ef36339a237398f80cbc28c6f8d17e7fcc73c771b06fc81186a40",
+    "test1": "844d5d5082bc61bd6fd1c6f29628aeae8977a47989501bc58c4323e179d21a06",
+    "test2": "a38e1729a65d5013751903f1d54e3d25cdb6d59e0df925cb992f5b4d88ed672e"
+  }
+}

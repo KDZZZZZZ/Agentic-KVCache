@@ -1,0 +1,4 @@
+data,n,cap_x,turn,method,repeat,ms,F_us,keep_mismatch,delay_nonzero
+copilot,128,0.5,6,Relocate-1,1,98.3995,8652466199,0,0
+copilot,128,0.5,6,Relocate-1,2,96.8537,8652466199,0,0
+copilot,128,0.5,6,Relocate-1,3,96.5687,8652466199,0,0

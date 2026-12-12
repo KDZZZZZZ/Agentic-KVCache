@@ -1,0 +1,715 @@
+method,other,field,win,tie,loss,shared_zero_excluded
+MDD-Base,MDD-Base,J_us,0,30,0,92
+MDD-Base,MDD-Base,p99_us,0,30,0,92
+MDD-Base,A,J_us,26,0,4,92
+MDD-Base,A,p99_us,24,0,6,92
+MDD-Base,TripleKV-Oracle,J_us,23,0,7,92
+MDD-Base,TripleKV-Oracle,p99_us,17,0,13,92
+MDD-Base,Nalar,J_us,22,0,8,92
+MDD-Base,Nalar,p99_us,17,0,13,92
+MDD-Base,CacheWise,J_us,22,0,8,92
+MDD-Base,CacheWise,p99_us,11,0,19,92
+MDD-Base,RR-Evict,J_us,24,0,6,92
+MDD-Base,RR-Evict,p99_us,16,0,14,92
+MDD-Base,TokenCake,J_us,25,0,5,92
+MDD-Base,TokenCake,p99_us,20,0,10,92
+MDD-Base,Continuum,J_us,26,0,4,92
+MDD-Base,Continuum,p99_us,19,0,11,92
+MDD-Base,MIA-style,J_us,22,0,8,92
+MDD-Base,MIA-style,p99_us,17,0,13,92
+MDD-Base,MDD-Exact,J_us,6,0,24,92
+MDD-Base,MDD-Exact,p99_us,12,0,18,92
+MDD-Base,best_external_per_cell,J_us,0,21,9,92
+A,MDD-Base,J_us,4,0,26,92
+A,MDD-Base,p99_us,6,0,24,92
+A,A,J_us,0,30,0,92
+A,A,p99_us,0,30,0,92
+A,TripleKV-Oracle,J_us,18,0,12,92
+A,TripleKV-Oracle,p99_us,15,0,15,92
+A,Nalar,J_us,21,0,9,92
+A,Nalar,p99_us,16,0,14,92
+A,CacheWise,J_us,20,0,10,92
+A,CacheWise,p99_us,3,0,27,92
+A,RR-Evict,J_us,21,0,9,92
+A,RR-Evict,p99_us,12,0,18,92
+A,TokenCake,J_us,25,0,5,92
+A,TokenCake,p99_us,17,0,13,92
+A,Continuum,J_us,21,3,6,92
+A,Continuum,p99_us,13,4,13,92
+A,MIA-style,J_us,20,0,10,92
+A,MIA-style,p99_us,17,0,13,92
+A,MDD-Exact,J_us,1,0,29,92
+A,MDD-Exact,p99_us,6,0,24,92
+A,best_external_per_cell,J_us,0,0,30,92
+TripleKV-Oracle,MDD-Base,J_us,7,0,23,92
+TripleKV-Oracle,MDD-Base,p99_us,13,0,17,92
+TripleKV-Oracle,A,J_us,12,0,18,92
+TripleKV-Oracle,A,p99_us,15,0,15,92
+TripleKV-Oracle,TripleKV-Oracle,J_us,0,30,0,92
+TripleKV-Oracle,TripleKV-Oracle,p99_us,0,30,0,92
+TripleKV-Oracle,Nalar,J_us,12,0,18,92
+TripleKV-Oracle,Nalar,p99_us,17,0,13,92
+TripleKV-Oracle,CacheWise,J_us,5,0,25,92
+TripleKV-Oracle,CacheWise,p99_us,3,0,27,92
+TripleKV-Oracle,RR-Evict,J_us,13,0,17,92
+TripleKV-Oracle,RR-Evict,p99_us,9,1,20,92
+TripleKV-Oracle,TokenCake,J_us,21,0,9,92
+TripleKV-Oracle,TokenCake,p99_us,18,1,11,92
+TripleKV-Oracle,Continuum,J_us,19,0,11,92
+TripleKV-Oracle,Continuum,p99_us,16,0,14,92
+TripleKV-Oracle,MIA-style,J_us,15,0,15,92
+TripleKV-Oracle,MIA-style,p99_us,15,0,15,92
+TripleKV-Oracle,MDD-Exact,J_us,7,0,23,92
+TripleKV-Oracle,MDD-Exact,p99_us,12,0,18,92
+TripleKV-Oracle,best_external_per_cell,J_us,0,2,28,92
+Nalar,MDD-Base,J_us,8,0,22,92
+Nalar,MDD-Base,p99_us,13,0,17,92
+Nalar,A,J_us,9,0,21,92
+Nalar,A,p99_us,14,0,16,92
+Nalar,TripleKV-Oracle,J_us,18,0,12,92
+Nalar,TripleKV-Oracle,p99_us,13,0,17,92
+Nalar,Nalar,J_us,0,30,0,92
+Nalar,Nalar,p99_us,0,30,0,92
+Nalar,CacheWise,J_us,2,3,25,92
+Nalar,CacheWise,p99_us,6,4,20,92
+Nalar,RR-Evict,J_us,9,0,21,92
+Nalar,RR-Evict,p99_us,9,0,21,92
+Nalar,TokenCake,J_us,26,2,2,92
+Nalar,TokenCake,p99_us,16,5,9,92
+Nalar,Continuum,J_us,12,4,14,92
+Nalar,Continuum,p99_us,10,7,13,92
+Nalar,MIA-style,J_us,11,1,18,92
+Nalar,MIA-style,p99_us,9,8,13,92
+Nalar,MDD-Exact,J_us,6,0,24,92
+Nalar,MDD-Exact,p99_us,11,0,19,92
+Nalar,best_external_per_cell,J_us,0,3,27,92
+CacheWise,MDD-Base,J_us,8,0,22,92
+CacheWise,MDD-Base,p99_us,19,0,11,92
+CacheWise,A,J_us,10,0,20,92
+CacheWise,A,p99_us,27,0,3,92
+CacheWise,TripleKV-Oracle,J_us,25,0,5,92
+CacheWise,TripleKV-Oracle,p99_us,27,0,3,92
+CacheWise,Nalar,J_us,25,3,2,92
+CacheWise,Nalar,p99_us,20,4,6,92
+CacheWise,CacheWise,J_us,0,30,0,92
+CacheWise,CacheWise,p99_us,0,30,0,92
+CacheWise,RR-Evict,J_us,29,0,1,92
+CacheWise,RR-Evict,p99_us,26,0,4,92
+CacheWise,TokenCake,J_us,29,0,1,92
+CacheWise,TokenCake,p99_us,24,0,6,92
+CacheWise,Continuum,J_us,28,0,2,92
+CacheWise,Continuum,p99_us,24,0,6,92
+CacheWise,MIA-style,J_us,27,0,3,92
+CacheWise,MIA-style,p99_us,20,0,10,92
+CacheWise,MDD-Exact,J_us,7,0,23,92
+CacheWise,MDD-Exact,p99_us,20,0,10,92
+CacheWise,best_external_per_cell,J_us,0,5,25,92
+RR-Evict,MDD-Base,J_us,6,0,24,92
+RR-Evict,MDD-Base,p99_us,14,0,16,92
+RR-Evict,A,J_us,9,0,21,92
+RR-Evict,A,p99_us,18,0,12,92
+RR-Evict,TripleKV-Oracle,J_us,17,0,13,92
+RR-Evict,TripleKV-Oracle,p99_us,20,1,9,92
+RR-Evict,Nalar,J_us,21,0,9,92
+RR-Evict,Nalar,p99_us,21,0,9,92
+RR-Evict,CacheWise,J_us,1,0,29,92
+RR-Evict,CacheWise,p99_us,4,0,26,92
+RR-Evict,RR-Evict,J_us,0,30,0,92
+RR-Evict,RR-Evict,p99_us,0,30,0,92
+RR-Evict,TokenCake,J_us,27,0,3,92
+RR-Evict,TokenCake,p99_us,23,0,7,92
+RR-Evict,Continuum,J_us,24,0,6,92
+RR-Evict,Continuum,p99_us,24,0,6,92
+RR-Evict,MIA-style,J_us,22,0,8,92
+RR-Evict,MIA-style,p99_us,21,0,9,92
+RR-Evict,MDD-Exact,J_us,6,0,24,92
+RR-Evict,MDD-Exact,p99_us,12,0,18,92
+RR-Evict,best_external_per_cell,J_us,0,0,30,92
+TokenCake,MDD-Base,J_us,5,0,25,92
+TokenCake,MDD-Base,p99_us,10,0,20,92
+TokenCake,A,J_us,5,0,25,92
+TokenCake,A,p99_us,13,0,17,92
+TokenCake,TripleKV-Oracle,J_us,9,0,21,92
+TokenCake,TripleKV-Oracle,p99_us,11,1,18,92
+TokenCake,Nalar,J_us,2,2,26,92
+TokenCake,Nalar,p99_us,9,5,16,92
+TokenCake,CacheWise,J_us,1,0,29,92
+TokenCake,CacheWise,p99_us,6,0,24,92
+TokenCake,RR-Evict,J_us,3,0,27,92
+TokenCake,RR-Evict,p99_us,7,0,23,92
+TokenCake,TokenCake,J_us,0,30,0,92
+TokenCake,TokenCake,p99_us,0,30,0,92
+TokenCake,Continuum,J_us,7,2,21,92
+TokenCake,Continuum,p99_us,8,7,15,92
+TokenCake,MIA-style,J_us,4,1,25,92
+TokenCake,MIA-style,p99_us,9,3,18,92
+TokenCake,MDD-Exact,J_us,1,0,29,92
+TokenCake,MDD-Exact,p99_us,11,0,19,92
+TokenCake,best_external_per_cell,J_us,0,0,30,92
+Continuum,MDD-Base,J_us,4,0,26,92
+Continuum,MDD-Base,p99_us,11,0,19,92
+Continuum,A,J_us,6,3,21,92
+Continuum,A,p99_us,13,4,13,92
+Continuum,TripleKV-Oracle,J_us,11,0,19,92
+Continuum,TripleKV-Oracle,p99_us,14,0,16,92
+Continuum,Nalar,J_us,14,4,12,92
+Continuum,Nalar,p99_us,13,7,10,92
+Continuum,CacheWise,J_us,2,0,28,92
+Continuum,CacheWise,p99_us,6,0,24,92
+Continuum,RR-Evict,J_us,6,0,24,92
+Continuum,RR-Evict,p99_us,6,0,24,92
+Continuum,TokenCake,J_us,21,2,7,92
+Continuum,TokenCake,p99_us,15,7,8,92
+Continuum,Continuum,J_us,0,30,0,92
+Continuum,Continuum,p99_us,0,30,0,92
+Continuum,MIA-style,J_us,8,1,21,92
+Continuum,MIA-style,p99_us,13,6,11,92
+Continuum,MDD-Exact,J_us,1,0,29,92
+Continuum,MDD-Exact,p99_us,10,0,20,92
+Continuum,best_external_per_cell,J_us,0,0,30,92
+MIA-style,MDD-Base,J_us,8,0,22,92
+MIA-style,MDD-Base,p99_us,13,0,17,92
+MIA-style,A,J_us,10,0,20,92
+MIA-style,A,p99_us,13,0,17,92
+MIA-style,TripleKV-Oracle,J_us,15,0,15,92
+MIA-style,TripleKV-Oracle,p99_us,15,0,15,92
+MIA-style,Nalar,J_us,18,1,11,92
+MIA-style,Nalar,p99_us,13,8,9,92
+MIA-style,CacheWise,J_us,3,0,27,92
+MIA-style,CacheWise,p99_us,10,0,20,92
+MIA-style,RR-Evict,J_us,8,0,22,92
+MIA-style,RR-Evict,p99_us,9,0,21,92
+MIA-style,TokenCake,J_us,25,1,4,92
+MIA-style,TokenCake,p99_us,18,3,9,92
+MIA-style,Continuum,J_us,21,1,8,92
+MIA-style,Continuum,p99_us,11,6,13,92
+MIA-style,MIA-style,J_us,0,30,0,92
+MIA-style,MIA-style,p99_us,0,30,0,92
+MIA-style,MDD-Exact,J_us,6,0,24,92
+MIA-style,MDD-Exact,p99_us,10,0,20,92
+MIA-style,best_external_per_cell,J_us,0,1,29,92
+MDD-Exact,MDD-Base,J_us,24,0,6,92
+MDD-Exact,MDD-Base,p99_us,18,0,12,92
+MDD-Exact,A,J_us,29,0,1,92
+MDD-Exact,A,p99_us,24,0,6,92
+MDD-Exact,TripleKV-Oracle,J_us,23,0,7,92
+MDD-Exact,TripleKV-Oracle,p99_us,18,0,12,92
+MDD-Exact,Nalar,J_us,24,0,6,92
+MDD-Exact,Nalar,p99_us,19,0,11,92
+MDD-Exact,CacheWise,J_us,23,0,7,92
+MDD-Exact,CacheWise,p99_us,10,0,20,92
+MDD-Exact,RR-Evict,J_us,24,0,6,92
+MDD-Exact,RR-Evict,p99_us,18,0,12,92
+MDD-Exact,TokenCake,J_us,29,0,1,92
+MDD-Exact,TokenCake,p99_us,19,0,11,92
+MDD-Exact,Continuum,J_us,29,0,1,92
+MDD-Exact,Continuum,p99_us,20,0,10,92
+MDD-Exact,MIA-style,J_us,24,0,6,92
+MDD-Exact,MIA-style,p99_us,20,0,10,92
+MDD-Exact,MDD-Exact,J_us,0,30,0,92
+MDD-Exact,MDD-Exact,p99_us,0,30,0,92
+MDD-Exact,best_external_per_cell,J_us,16,0,14,92
+EDD-Exact,MDD-Base,J_us,8,0,22,92
+EDD-Exact,MDD-Base,p99_us,10,0,20,92
+EDD-Exact,A,J_us,18,0,12,92
+EDD-Exact,A,p99_us,15,0,15,92
+EDD-Exact,TripleKV-Oracle,J_us,23,0,7,92
+EDD-Exact,TripleKV-Oracle,p99_us,15,0,15,92
+EDD-Exact,Nalar,J_us,24,0,6,92
+EDD-Exact,Nalar,p99_us,16,0,14,92
+EDD-Exact,CacheWise,J_us,22,0,8,92
+EDD-Exact,CacheWise,p99_us,3,0,27,92
+EDD-Exact,RR-Evict,J_us,24,0,6,92
+EDD-Exact,RR-Evict,p99_us,12,1,17,92
+EDD-Exact,TokenCake,J_us,29,0,1,92
+EDD-Exact,TokenCake,p99_us,16,0,14,92
+EDD-Exact,Continuum,J_us,29,0,1,92
+EDD-Exact,Continuum,p99_us,16,0,14,92
+EDD-Exact,MIA-style,J_us,24,0,6,92
+EDD-Exact,MIA-style,p99_us,15,0,15,92
+EDD-Exact,MDD-Exact,J_us,3,3,24,92
+EDD-Exact,MDD-Exact,p99_us,7,3,20,92
+EDD-Exact,best_external_per_cell,J_us,1,0,29,92
+E,MDD-Base,J_us,25,0,5,92
+E,MDD-Base,p99_us,21,0,9,92
+E,A,J_us,30,0,0,92
+E,A,p99_us,25,0,5,92
+E,TripleKV-Oracle,J_us,24,0,6,92
+E,TripleKV-Oracle,p99_us,18,0,12,92
+E,Nalar,J_us,24,0,6,92
+E,Nalar,p99_us,19,0,11,92
+E,CacheWise,J_us,24,0,6,92
+E,CacheWise,p99_us,10,0,20,92
+E,RR-Evict,J_us,24,0,6,92
+E,RR-Evict,p99_us,18,0,12,92
+E,TokenCake,J_us,30,0,0,92
+E,TokenCake,p99_us,20,0,10,92
+E,Continuum,J_us,30,0,0,92
+E,Continuum,p99_us,20,0,10,92
+E,MIA-style,J_us,24,0,6,92
+E,MIA-style,p99_us,20,0,10,92
+E,MDD-Exact,J_us,9,10,11,92
+E,MDD-Exact,p99_us,12,13,5,92
+E,best_external_per_cell,J_us,19,0,11,92
+Marginal,MDD-Base,J_us,25,0,5,92
+Marginal,MDD-Base,p99_us,20,0,10,92
+Marginal,A,J_us,30,0,0,92
+Marginal,A,p99_us,25,0,5,92
+Marginal,TripleKV-Oracle,J_us,24,0,6,92
+Marginal,TripleKV-Oracle,p99_us,19,0,11,92
+Marginal,Nalar,J_us,24,0,6,92
+Marginal,Nalar,p99_us,19,0,11,92
+Marginal,CacheWise,J_us,24,0,6,92
+Marginal,CacheWise,p99_us,10,0,20,92
+Marginal,RR-Evict,J_us,24,0,6,92
+Marginal,RR-Evict,p99_us,18,0,12,92
+Marginal,TokenCake,J_us,30,0,0,92
+Marginal,TokenCake,p99_us,20,0,10,92
+Marginal,Continuum,J_us,30,0,0,92
+Marginal,Continuum,p99_us,20,0,10,92
+Marginal,MIA-style,J_us,23,0,7,92
+Marginal,MIA-style,p99_us,19,0,11,92
+Marginal,MDD-Exact,J_us,10,7,13,92
+Marginal,MDD-Exact,p99_us,12,12,6,92
+Marginal,best_external_per_cell,J_us,18,0,12,92
+Ours,MDD-Base,J_us,25,0,5,92
+Ours,MDD-Base,p99_us,21,0,9,92
+Ours,A,J_us,30,0,0,92
+Ours,A,p99_us,25,0,5,92
+Ours,TripleKV-Oracle,J_us,24,0,6,92
+Ours,TripleKV-Oracle,p99_us,18,0,12,92
+Ours,Nalar,J_us,24,0,6,92
+Ours,Nalar,p99_us,19,0,11,92
+Ours,CacheWise,J_us,24,0,6,92
+Ours,CacheWise,p99_us,10,0,20,92
+Ours,RR-Evict,J_us,24,0,6,92
+Ours,RR-Evict,p99_us,18,0,12,92
+Ours,TokenCake,J_us,30,0,0,92
+Ours,TokenCake,p99_us,20,0,10,92
+Ours,Continuum,J_us,30,0,0,92
+Ours,Continuum,p99_us,20,0,10,92
+Ours,MIA-style,J_us,24,0,6,92
+Ours,MIA-style,p99_us,20,0,10,92
+Ours,MDD-Exact,J_us,9,10,11,92
+Ours,MDD-Exact,p99_us,12,13,5,92
+Ours,best_external_per_cell,J_us,19,0,11,92
+Old-2,MDD-Base,J_us,24,0,6,92
+Old-2,MDD-Base,p99_us,21,0,9,92
+Old-2,A,J_us,30,0,0,92
+Old-2,A,p99_us,25,0,5,92
+Old-2,TripleKV-Oracle,J_us,24,0,6,92
+Old-2,TripleKV-Oracle,p99_us,18,0,12,92
+Old-2,Nalar,J_us,24,0,6,92
+Old-2,Nalar,p99_us,19,0,11,92
+Old-2,CacheWise,J_us,24,0,6,92
+Old-2,CacheWise,p99_us,10,0,20,92
+Old-2,RR-Evict,J_us,24,0,6,92
+Old-2,RR-Evict,p99_us,18,0,12,92
+Old-2,TokenCake,J_us,30,0,0,92
+Old-2,TokenCake,p99_us,20,0,10,92
+Old-2,Continuum,J_us,30,0,0,92
+Old-2,Continuum,p99_us,20,0,10,92
+Old-2,MIA-style,J_us,24,0,6,92
+Old-2,MIA-style,p99_us,20,0,10,92
+Old-2,MDD-Exact,J_us,9,10,11,92
+Old-2,MDD-Exact,p99_us,13,13,4,92
+Old-2,best_external_per_cell,J_us,18,0,12,92
+Fusion,MDD-Base,J_us,25,0,5,92
+Fusion,MDD-Base,p99_us,20,0,10,92
+Fusion,A,J_us,30,0,0,92
+Fusion,A,p99_us,25,0,5,92
+Fusion,TripleKV-Oracle,J_us,24,0,6,92
+Fusion,TripleKV-Oracle,p99_us,19,0,11,92
+Fusion,Nalar,J_us,24,0,6,92
+Fusion,Nalar,p99_us,19,0,11,92
+Fusion,CacheWise,J_us,24,0,6,92
+Fusion,CacheWise,p99_us,10,0,20,92
+Fusion,RR-Evict,J_us,24,0,6,92
+Fusion,RR-Evict,p99_us,19,0,11,92
+Fusion,TokenCake,J_us,30,0,0,92
+Fusion,TokenCake,p99_us,20,0,10,92
+Fusion,Continuum,J_us,30,0,0,92
+Fusion,Continuum,p99_us,20,0,10,92
+Fusion,MIA-style,J_us,24,0,6,92
+Fusion,MIA-style,p99_us,20,0,10,92
+Fusion,MDD-Exact,J_us,9,10,11,92
+Fusion,MDD-Exact,p99_us,12,13,5,92
+Fusion,best_external_per_cell,J_us,19,0,11,92
+Time-Linear,MDD-Base,J_us,24,0,6,92
+Time-Linear,MDD-Base,p99_us,20,0,10,92
+Time-Linear,A,J_us,30,0,0,92
+Time-Linear,A,p99_us,25,0,5,92
+Time-Linear,TripleKV-Oracle,J_us,24,0,6,92
+Time-Linear,TripleKV-Oracle,p99_us,19,0,11,92
+Time-Linear,Nalar,J_us,24,0,6,92
+Time-Linear,Nalar,p99_us,19,0,11,92
+Time-Linear,CacheWise,J_us,24,0,6,92
+Time-Linear,CacheWise,p99_us,10,0,20,92
+Time-Linear,RR-Evict,J_us,24,0,6,92
+Time-Linear,RR-Evict,p99_us,19,0,11,92
+Time-Linear,TokenCake,J_us,30,0,0,92
+Time-Linear,TokenCake,p99_us,20,0,10,92
+Time-Linear,Continuum,J_us,30,0,0,92
+Time-Linear,Continuum,p99_us,20,0,10,92
+Time-Linear,MIA-style,J_us,24,0,6,92
+Time-Linear,MIA-style,p99_us,20,0,10,92
+Time-Linear,MDD-Exact,J_us,9,10,11,92
+Time-Linear,MDD-Exact,p99_us,11,13,6,92
+Time-Linear,best_external_per_cell,J_us,18,0,12,92
+Time-Full,MDD-Base,J_us,25,0,5,92
+Time-Full,MDD-Base,p99_us,20,0,10,92
+Time-Full,A,J_us,30,0,0,92
+Time-Full,A,p99_us,25,0,5,92
+Time-Full,TripleKV-Oracle,J_us,24,0,6,92
+Time-Full,TripleKV-Oracle,p99_us,19,0,11,92
+Time-Full,Nalar,J_us,24,0,6,92
+Time-Full,Nalar,p99_us,19,0,11,92
+Time-Full,CacheWise,J_us,24,0,6,92
+Time-Full,CacheWise,p99_us,10,0,20,92
+Time-Full,RR-Evict,J_us,24,0,6,92
+Time-Full,RR-Evict,p99_us,19,0,11,92
+Time-Full,TokenCake,J_us,30,0,0,92
+Time-Full,TokenCake,p99_us,20,0,10,92
+Time-Full,Continuum,J_us,30,0,0,92
+Time-Full,Continuum,p99_us,20,0,10,92
+Time-Full,MIA-style,J_us,24,0,6,92
+Time-Full,MIA-style,p99_us,20,0,10,92
+Time-Full,MDD-Exact,J_us,9,10,11,92
+Time-Full,MDD-Exact,p99_us,11,13,6,92
+Time-Full,best_external_per_cell,J_us,19,0,11,92
+Linear-2,MDD-Base,J_us,24,0,6,92
+Linear-2,MDD-Base,p99_us,20,0,10,92
+Linear-2,A,J_us,30,0,0,92
+Linear-2,A,p99_us,25,0,5,92
+Linear-2,TripleKV-Oracle,J_us,24,0,6,92
+Linear-2,TripleKV-Oracle,p99_us,19,0,11,92
+Linear-2,Nalar,J_us,24,0,6,92
+Linear-2,Nalar,p99_us,19,0,11,92
+Linear-2,CacheWise,J_us,24,0,6,92
+Linear-2,CacheWise,p99_us,10,0,20,92
+Linear-2,RR-Evict,J_us,24,0,6,92
+Linear-2,RR-Evict,p99_us,19,0,11,92
+Linear-2,TokenCake,J_us,30,0,0,92
+Linear-2,TokenCake,p99_us,20,0,10,92
+Linear-2,Continuum,J_us,30,0,0,92
+Linear-2,Continuum,p99_us,20,0,10,92
+Linear-2,MIA-style,J_us,24,0,6,92
+Linear-2,MIA-style,p99_us,20,0,10,92
+Linear-2,MDD-Exact,J_us,8,10,12,92
+Linear-2,MDD-Exact,p99_us,12,13,5,92
+Linear-2,best_external_per_cell,J_us,18,0,12,92
+Full-2,MDD-Base,J_us,25,0,5,92
+Full-2,MDD-Base,p99_us,20,0,10,92
+Full-2,A,J_us,30,0,0,92
+Full-2,A,p99_us,25,0,5,92
+Full-2,TripleKV-Oracle,J_us,24,0,6,92
+Full-2,TripleKV-Oracle,p99_us,18,0,12,92
+Full-2,Nalar,J_us,24,0,6,92
+Full-2,Nalar,p99_us,19,0,11,92
+Full-2,CacheWise,J_us,24,0,6,92
+Full-2,CacheWise,p99_us,10,0,20,92
+Full-2,RR-Evict,J_us,24,0,6,92
+Full-2,RR-Evict,p99_us,18,0,12,92
+Full-2,TokenCake,J_us,30,0,0,92
+Full-2,TokenCake,p99_us,20,0,10,92
+Full-2,Continuum,J_us,30,0,0,92
+Full-2,Continuum,p99_us,20,0,10,92
+Full-2,MIA-style,J_us,24,0,6,92
+Full-2,MIA-style,p99_us,20,0,10,92
+Full-2,MDD-Exact,J_us,10,10,10,92
+Full-2,MDD-Exact,p99_us,12,13,5,92
+Full-2,best_external_per_cell,J_us,19,0,11,92
+Return-2,MDD-Base,J_us,26,0,4,92
+Return-2,MDD-Base,p99_us,17,0,13,92
+Return-2,A,J_us,30,0,0,92
+Return-2,A,p99_us,24,0,6,92
+Return-2,TripleKV-Oracle,J_us,24,0,6,92
+Return-2,TripleKV-Oracle,p99_us,18,0,12,92
+Return-2,Nalar,J_us,24,0,6,92
+Return-2,Nalar,p99_us,18,0,12,92
+Return-2,CacheWise,J_us,24,0,6,92
+Return-2,CacheWise,p99_us,10,0,20,92
+Return-2,RR-Evict,J_us,24,0,6,92
+Return-2,RR-Evict,p99_us,18,0,12,92
+Return-2,TokenCake,J_us,30,0,0,92
+Return-2,TokenCake,p99_us,20,0,10,92
+Return-2,Continuum,J_us,30,0,0,92
+Return-2,Continuum,p99_us,19,0,11,92
+Return-2,MIA-style,J_us,24,0,6,92
+Return-2,MIA-style,p99_us,19,0,11,92
+Return-2,MDD-Exact,J_us,12,7,11,92
+Return-2,MDD-Exact,p99_us,12,11,7,92
+Return-2,best_external_per_cell,J_us,20,0,10,92
+Return-Guide,MDD-Base,J_us,27,0,3,92
+Return-Guide,MDD-Base,p99_us,17,0,13,92
+Return-Guide,A,J_us,30,0,0,92
+Return-Guide,A,p99_us,24,0,6,92
+Return-Guide,TripleKV-Oracle,J_us,24,0,6,92
+Return-Guide,TripleKV-Oracle,p99_us,18,0,12,92
+Return-Guide,Nalar,J_us,24,0,6,92
+Return-Guide,Nalar,p99_us,18,0,12,92
+Return-Guide,CacheWise,J_us,24,0,6,92
+Return-Guide,CacheWise,p99_us,10,0,20,92
+Return-Guide,RR-Evict,J_us,24,0,6,92
+Return-Guide,RR-Evict,p99_us,18,0,12,92
+Return-Guide,TokenCake,J_us,30,0,0,92
+Return-Guide,TokenCake,p99_us,20,0,10,92
+Return-Guide,Continuum,J_us,30,0,0,92
+Return-Guide,Continuum,p99_us,19,0,11,92
+Return-Guide,MIA-style,J_us,24,0,6,92
+Return-Guide,MIA-style,p99_us,19,0,11,92
+Return-Guide,MDD-Exact,J_us,12,7,11,92
+Return-Guide,MDD-Exact,p99_us,12,11,7,92
+Return-Guide,best_external_per_cell,J_us,21,0,9,92
+Return-Roll,MDD-Base,J_us,21,0,9,92
+Return-Roll,MDD-Base,p99_us,20,0,10,92
+Return-Roll,A,J_us,30,0,0,92
+Return-Roll,A,p99_us,24,0,6,92
+Return-Roll,TripleKV-Oracle,J_us,23,0,7,92
+Return-Roll,TripleKV-Oracle,p99_us,18,0,12,92
+Return-Roll,Nalar,J_us,24,0,6,92
+Return-Roll,Nalar,p99_us,18,0,12,92
+Return-Roll,CacheWise,J_us,24,0,6,92
+Return-Roll,CacheWise,p99_us,10,0,20,92
+Return-Roll,RR-Evict,J_us,24,0,6,92
+Return-Roll,RR-Evict,p99_us,18,0,12,92
+Return-Roll,TokenCake,J_us,30,0,0,92
+Return-Roll,TokenCake,p99_us,19,0,11,92
+Return-Roll,Continuum,J_us,30,0,0,92
+Return-Roll,Continuum,p99_us,19,0,11,92
+Return-Roll,MIA-style,J_us,24,0,6,92
+Return-Roll,MIA-style,p99_us,19,0,11,92
+Return-Roll,MDD-Exact,J_us,7,5,18,92
+Return-Roll,MDD-Exact,p99_us,14,7,9,92
+Return-Roll,best_external_per_cell,J_us,14,0,16,92
+Head-W3,MDD-Base,J_us,26,0,4,92
+Head-W3,MDD-Base,p99_us,17,0,13,92
+Head-W3,A,J_us,30,0,0,92
+Head-W3,A,p99_us,24,0,6,92
+Head-W3,TripleKV-Oracle,J_us,24,0,6,92
+Head-W3,TripleKV-Oracle,p99_us,18,0,12,92
+Head-W3,Nalar,J_us,24,0,6,92
+Head-W3,Nalar,p99_us,18,0,12,92
+Head-W3,CacheWise,J_us,24,0,6,92
+Head-W3,CacheWise,p99_us,10,0,20,92
+Head-W3,RR-Evict,J_us,24,0,6,92
+Head-W3,RR-Evict,p99_us,18,0,12,92
+Head-W3,TokenCake,J_us,29,0,1,92
+Head-W3,TokenCake,p99_us,20,0,10,92
+Head-W3,Continuum,J_us,30,0,0,92
+Head-W3,Continuum,p99_us,19,0,11,92
+Head-W3,MIA-style,J_us,24,0,6,92
+Head-W3,MIA-style,p99_us,19,0,11,92
+Head-W3,MDD-Exact,J_us,12,7,11,92
+Head-W3,MDD-Exact,p99_us,11,11,8,92
+Head-W3,best_external_per_cell,J_us,20,0,10,92
+Full-W3,MDD-Base,J_us,25,0,5,92
+Full-W3,MDD-Base,p99_us,17,0,13,92
+Full-W3,A,J_us,30,0,0,92
+Full-W3,A,p99_us,24,0,6,92
+Full-W3,TripleKV-Oracle,J_us,24,0,6,92
+Full-W3,TripleKV-Oracle,p99_us,19,0,11,92
+Full-W3,Nalar,J_us,23,0,7,92
+Full-W3,Nalar,p99_us,17,0,13,92
+Full-W3,CacheWise,J_us,23,0,7,92
+Full-W3,CacheWise,p99_us,9,0,21,92
+Full-W3,RR-Evict,J_us,24,0,6,92
+Full-W3,RR-Evict,p99_us,18,0,12,92
+Full-W3,TokenCake,J_us,29,0,1,92
+Full-W3,TokenCake,p99_us,20,0,10,92
+Full-W3,Continuum,J_us,30,0,0,92
+Full-W3,Continuum,p99_us,19,0,11,92
+Full-W3,MIA-style,J_us,23,0,7,92
+Full-W3,MIA-style,p99_us,18,0,12,92
+Full-W3,MDD-Exact,J_us,10,10,10,92
+Full-W3,MDD-Exact,p99_us,9,12,9,92
+Full-W3,best_external_per_cell,J_us,18,0,12,92
+Return-W3,MDD-Base,J_us,27,0,3,92
+Return-W3,MDD-Base,p99_us,16,0,14,92
+Return-W3,A,J_us,30,0,0,92
+Return-W3,A,p99_us,24,0,6,92
+Return-W3,TripleKV-Oracle,J_us,24,0,6,92
+Return-W3,TripleKV-Oracle,p99_us,19,0,11,92
+Return-W3,Nalar,J_us,23,0,7,92
+Return-W3,Nalar,p99_us,17,0,13,92
+Return-W3,CacheWise,J_us,23,0,7,92
+Return-W3,CacheWise,p99_us,9,0,21,92
+Return-W3,RR-Evict,J_us,24,0,6,92
+Return-W3,RR-Evict,p99_us,18,0,12,92
+Return-W3,TokenCake,J_us,29,0,1,92
+Return-W3,TokenCake,p99_us,20,0,10,92
+Return-W3,Continuum,J_us,30,0,0,92
+Return-W3,Continuum,p99_us,20,0,10,92
+Return-W3,MIA-style,J_us,23,0,7,92
+Return-W3,MIA-style,p99_us,18,0,12,92
+Return-W3,MDD-Exact,J_us,12,8,10,92
+Return-W3,MDD-Exact,p99_us,9,11,10,92
+Return-W3,best_external_per_cell,J_us,20,0,10,92
+Beam-2,MDD-Base,J_us,26,0,4,92
+Beam-2,MDD-Base,p99_us,16,0,14,92
+Beam-2,A,J_us,30,0,0,92
+Beam-2,A,p99_us,23,0,7,92
+Beam-2,TripleKV-Oracle,J_us,24,0,6,92
+Beam-2,TripleKV-Oracle,p99_us,19,0,11,92
+Beam-2,Nalar,J_us,24,0,6,92
+Beam-2,Nalar,p99_us,19,0,11,92
+Beam-2,CacheWise,J_us,24,0,6,92
+Beam-2,CacheWise,p99_us,10,0,20,92
+Beam-2,RR-Evict,J_us,24,0,6,92
+Beam-2,RR-Evict,p99_us,18,0,12,92
+Beam-2,TokenCake,J_us,30,0,0,92
+Beam-2,TokenCake,p99_us,20,0,10,92
+Beam-2,Continuum,J_us,30,0,0,92
+Beam-2,Continuum,p99_us,20,0,10,92
+Beam-2,MIA-style,J_us,24,0,6,92
+Beam-2,MIA-style,p99_us,20,0,10,92
+Beam-2,MDD-Exact,J_us,10,10,10,92
+Beam-2,MDD-Exact,p99_us,9,13,8,92
+Beam-2,best_external_per_cell,J_us,20,0,10,92
+HotBeam-2,MDD-Base,J_us,24,0,6,92
+HotBeam-2,MDD-Base,p99_us,16,0,14,92
+HotBeam-2,A,J_us,30,0,0,92
+HotBeam-2,A,p99_us,23,0,7,92
+HotBeam-2,TripleKV-Oracle,J_us,24,0,6,92
+HotBeam-2,TripleKV-Oracle,p99_us,18,0,12,92
+HotBeam-2,Nalar,J_us,24,0,6,92
+HotBeam-2,Nalar,p99_us,19,0,11,92
+HotBeam-2,CacheWise,J_us,24,0,6,92
+HotBeam-2,CacheWise,p99_us,10,0,20,92
+HotBeam-2,RR-Evict,J_us,24,0,6,92
+HotBeam-2,RR-Evict,p99_us,17,0,13,92
+HotBeam-2,TokenCake,J_us,30,0,0,92
+HotBeam-2,TokenCake,p99_us,20,0,10,92
+HotBeam-2,Continuum,J_us,30,0,0,92
+HotBeam-2,Continuum,p99_us,20,0,10,92
+HotBeam-2,MIA-style,J_us,24,0,6,92
+HotBeam-2,MIA-style,p99_us,20,0,10,92
+HotBeam-2,MDD-Exact,J_us,11,10,9,92
+HotBeam-2,MDD-Exact,p99_us,8,12,10,92
+HotBeam-2,best_external_per_cell,J_us,18,0,12,92
+HotBeam-W3,MDD-Base,J_us,26,0,4,92
+HotBeam-W3,MDD-Base,p99_us,15,0,15,92
+HotBeam-W3,A,J_us,30,0,0,92
+HotBeam-W3,A,p99_us,23,0,7,92
+HotBeam-W3,TripleKV-Oracle,J_us,24,0,6,92
+HotBeam-W3,TripleKV-Oracle,p99_us,19,0,11,92
+HotBeam-W3,Nalar,J_us,23,0,7,92
+HotBeam-W3,Nalar,p99_us,18,0,12,92
+HotBeam-W3,CacheWise,J_us,23,0,7,92
+HotBeam-W3,CacheWise,p99_us,9,0,21,92
+HotBeam-W3,RR-Evict,J_us,24,0,6,92
+HotBeam-W3,RR-Evict,p99_us,17,0,13,92
+HotBeam-W3,TokenCake,J_us,29,0,1,92
+HotBeam-W3,TokenCake,p99_us,20,0,10,92
+HotBeam-W3,Continuum,J_us,30,0,0,92
+HotBeam-W3,Continuum,p99_us,20,0,10,92
+HotBeam-W3,MIA-style,J_us,23,0,7,92
+HotBeam-W3,MIA-style,p99_us,19,0,11,92
+HotBeam-W3,MDD-Exact,J_us,11,10,9,92
+HotBeam-W3,MDD-Exact,p99_us,8,12,10,92
+HotBeam-W3,best_external_per_cell,J_us,19,0,11,92
+Ours + Head,MDD-Base,J_us,24,0,6,92
+Ours + Head,MDD-Base,p99_us,19,0,11,92
+Ours + Head,A,J_us,30,0,0,92
+Ours + Head,A,p99_us,24,0,6,92
+Ours + Head,TripleKV-Oracle,J_us,24,0,6,92
+Ours + Head,TripleKV-Oracle,p99_us,18,0,12,92
+Ours + Head,Nalar,J_us,24,0,6,92
+Ours + Head,Nalar,p99_us,19,0,11,92
+Ours + Head,CacheWise,J_us,24,0,6,92
+Ours + Head,CacheWise,p99_us,10,0,20,92
+Ours + Head,RR-Evict,J_us,24,0,6,92
+Ours + Head,RR-Evict,p99_us,18,0,12,92
+Ours + Head,TokenCake,J_us,29,0,1,92
+Ours + Head,TokenCake,p99_us,20,0,10,92
+Ours + Head,Continuum,J_us,30,0,0,92
+Ours + Head,Continuum,p99_us,20,0,10,92
+Ours + Head,MIA-style,J_us,24,0,6,92
+Ours + Head,MIA-style,p99_us,20,0,10,92
+Ours + Head,MDD-Exact,J_us,10,10,10,92
+Ours + Head,MDD-Exact,p99_us,10,13,7,92
+Ours + Head,best_external_per_cell,J_us,18,0,12,92
+Return-2 / Linear,MDD-Base,J_us,26,0,4,92
+Return-2 / Linear,MDD-Base,p99_us,17,0,13,92
+Return-2 / Linear,A,J_us,30,0,0,92
+Return-2 / Linear,A,p99_us,24,0,6,92
+Return-2 / Linear,TripleKV-Oracle,J_us,24,0,6,92
+Return-2 / Linear,TripleKV-Oracle,p99_us,18,0,12,92
+Return-2 / Linear,Nalar,J_us,24,0,6,92
+Return-2 / Linear,Nalar,p99_us,18,0,12,92
+Return-2 / Linear,CacheWise,J_us,24,0,6,92
+Return-2 / Linear,CacheWise,p99_us,10,0,20,92
+Return-2 / Linear,RR-Evict,J_us,24,0,6,92
+Return-2 / Linear,RR-Evict,p99_us,17,0,13,92
+Return-2 / Linear,TokenCake,J_us,30,0,0,92
+Return-2 / Linear,TokenCake,p99_us,19,0,11,92
+Return-2 / Linear,Continuum,J_us,30,0,0,92
+Return-2 / Linear,Continuum,p99_us,19,0,11,92
+Return-2 / Linear,MIA-style,J_us,24,0,6,92
+Return-2 / Linear,MIA-style,p99_us,19,0,11,92
+Return-2 / Linear,MDD-Exact,J_us,12,7,11,92
+Return-2 / Linear,MDD-Exact,p99_us,12,11,7,92
+Return-2 / Linear,best_external_per_cell,J_us,20,0,10,92
+Head-W3 / Linear,MDD-Base,J_us,26,0,4,92
+Head-W3 / Linear,MDD-Base,p99_us,17,0,13,92
+Head-W3 / Linear,A,J_us,30,0,0,92
+Head-W3 / Linear,A,p99_us,24,0,6,92
+Head-W3 / Linear,TripleKV-Oracle,J_us,24,0,6,92
+Head-W3 / Linear,TripleKV-Oracle,p99_us,17,0,13,92
+Head-W3 / Linear,Nalar,J_us,24,0,6,92
+Head-W3 / Linear,Nalar,p99_us,18,0,12,92
+Head-W3 / Linear,CacheWise,J_us,24,0,6,92
+Head-W3 / Linear,CacheWise,p99_us,10,0,20,92
+Head-W3 / Linear,RR-Evict,J_us,24,0,6,92
+Head-W3 / Linear,RR-Evict,p99_us,17,0,13,92
+Head-W3 / Linear,TokenCake,J_us,29,0,1,92
+Head-W3 / Linear,TokenCake,p99_us,19,0,11,92
+Head-W3 / Linear,Continuum,J_us,30,0,0,92
+Head-W3 / Linear,Continuum,p99_us,18,0,12,92
+Head-W3 / Linear,MIA-style,J_us,24,0,6,92
+Head-W3 / Linear,MIA-style,p99_us,18,0,12,92
+Head-W3 / Linear,MDD-Exact,J_us,12,7,11,92
+Head-W3 / Linear,MDD-Exact,p99_us,10,11,9,92
+Head-W3 / Linear,best_external_per_cell,J_us,20,0,10,92
+Ours + JIT0,MDD-Base,J_us,25,0,5,92
+Ours + JIT0,MDD-Base,p99_us,22,0,8,92
+Ours + JIT0,A,J_us,30,0,0,92
+Ours + JIT0,A,p99_us,26,0,4,92
+Ours + JIT0,TripleKV-Oracle,J_us,27,0,3,92
+Ours + JIT0,TripleKV-Oracle,p99_us,21,0,9,92
+Ours + JIT0,Nalar,J_us,24,1,5,92
+Ours + JIT0,Nalar,p99_us,19,1,10,92
+Ours + JIT0,CacheWise,J_us,25,0,5,92
+Ours + JIT0,CacheWise,p99_us,11,0,19,92
+Ours + JIT0,RR-Evict,J_us,27,0,3,92
+Ours + JIT0,RR-Evict,p99_us,20,0,10,92
+Ours + JIT0,TokenCake,J_us,30,0,0,92
+Ours + JIT0,TokenCake,p99_us,22,0,8,92
+Ours + JIT0,Continuum,J_us,30,0,0,92
+Ours + JIT0,Continuum,p99_us,21,0,9,92
+Ours + JIT0,MIA-style,J_us,27,0,3,92
+Ours + JIT0,MIA-style,p99_us,21,0,9,92
+Ours + JIT0,MDD-Exact,J_us,13,6,11,92
+Ours + JIT0,MDD-Exact,p99_us,15,10,5,92
+Ours + JIT0,best_external_per_cell,J_us,19,1,10,92
+Return-Guide + JIT0,MDD-Base,J_us,27,0,3,92
+Return-Guide + JIT0,MDD-Base,p99_us,18,0,12,92
+Return-Guide + JIT0,A,J_us,30,0,0,92
+Return-Guide + JIT0,A,p99_us,25,0,5,92
+Return-Guide + JIT0,TripleKV-Oracle,J_us,27,0,3,92
+Return-Guide + JIT0,TripleKV-Oracle,p99_us,21,0,9,92
+Return-Guide + JIT0,Nalar,J_us,24,1,5,92
+Return-Guide + JIT0,Nalar,p99_us,18,1,11,92
+Return-Guide + JIT0,CacheWise,J_us,25,0,5,92
+Return-Guide + JIT0,CacheWise,p99_us,11,0,19,92
+Return-Guide + JIT0,RR-Evict,J_us,27,0,3,92
+Return-Guide + JIT0,RR-Evict,p99_us,20,0,10,92
+Return-Guide + JIT0,TokenCake,J_us,30,0,0,92
+Return-Guide + JIT0,TokenCake,p99_us,22,0,8,92
+Return-Guide + JIT0,Continuum,J_us,30,0,0,92
+Return-Guide + JIT0,Continuum,p99_us,20,0,10,92
+Return-Guide + JIT0,MIA-style,J_us,27,0,3,92
+Return-Guide + JIT0,MIA-style,p99_us,20,0,10,92
+Return-Guide + JIT0,MDD-Exact,J_us,16,3,11,92
+Return-Guide + JIT0,MDD-Exact,p99_us,15,8,7,92
+Return-Guide + JIT0,best_external_per_cell,J_us,21,1,8,92

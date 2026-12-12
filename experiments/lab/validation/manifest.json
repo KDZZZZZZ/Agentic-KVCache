@@ -1,0 +1,56 @@
+{
+  "python": "3.12.3",
+  "seeds": [
+    20261212,
+    20261213,
+    20261214,
+    20261215,
+    20261216
+  ],
+  "cases": 900,
+  "methods": [
+    "MDD-Guard",
+    "Ours",
+    "MDD-Exact",
+    "E",
+    "Return-Guide",
+    "Return-W3",
+    "HotBeam-W3"
+  ],
+  "objective": "Static sum of ordered start times minus tool returns, integer ticks. No closed-loop replay.",
+  "oracle": "Recomputed every OPT with check_policy.slow_child over all orders and retention totals.",
+  "normalized_gap": "(ordered_J - OPT) / max(1, OPT). Positive-OPT relative mean excludes OPT=0.",
+  "guard": "Minimum of current Ours and MDD-Exact, ties favor Ours. Full plans verified on every case.",
+  "guard_improvements_over_ours": 8,
+  "frozen_reference": "figures/comparison/data/snapshots.csv, matched by case, seed, n, method and OPT.",
+  "frozen_source_drift": {
+    "prefix-study/prefix_solver.py": {
+      "expected": "d3a78dffd770765f7b1b8a6c8947b5dfc944ba5eaa951eae22b857e774da7bbd",
+      "actual": "d8941556a447982752ef345fa4da0f205f60da492a916d923ef8e49ac565c7c5"
+    }
+  },
+  "input_sha256": {
+    "experiments/kv-replay/kv_experiments/benchmark.py": "db8f2b94301566b26c271c0e6af8c5574111ddce62638d1cb7976fb7f6cd7ec2",
+    "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+    "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+    "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+    "experiments/lab/validation.py": "3cf7fabc06fbfde90a14fd158e82adb622756f6ea5e9a26afed9430e9d1fd1f5",
+    "experiments/prefix-study/check_policy.py": "35655e467057b5341d66c86d7246a9c3b704a67d3291009aeb5832f4edd844b4",
+    "experiments/prefix-study/prefix_solver.py": "d8941556a447982752ef345fa4da0f205f60da492a916d923ef8e49ac565c7c5",
+    "experiments/redesign/cpu/scheduling_variants.py": "977ae1f13f52bf6254051ebe0ef55b21988681f41cf7dde8c1f4961588fd2760",
+    "experiments/time-domain/refinement/results/fresh.csv": "4649f14d754e4dd81aaaba270c18e59447bd8a2bd83b862035ff4b92697e4126",
+    "experiments/time-domain/refinement/results/snapshot_manifest.json": "82c056af0e6f8628c8c92ba73f6bff89f8a1cdbe309d7b7c149a265d420aa8fd",
+    "experiments/time-domain/refinement/search.py": "930c2b9280846eb9f40aea0879d210e3cd1899897933332088d4b3729238a722",
+    "experiments/time-domain/refinement/snapshots.py": "1f698ae31aab7e4c867000a12e06ee6d13ec1c7cdc8766042c4e6fb98f5812d0",
+    "experiments/time-domain/results/instances.csv": "cca7eeed522f20fd7fcc64cc8905e8c40626793ea26216b0ff9250e378b7b893",
+    "experiments/time-domain/results/plans.csv": "74c0dad37fadbc2b6e3fafa16497a2688503ef3f6a43b0084632465ad4afce23",
+    "experiments/time-domain/time_solver.py": "319569d949a826f9b9a931129780ba47d774fd468109c1ac51d51651b2e517ae",
+    "experiments/time-domain/timetable.py": "ff588a71e13ab84d1b9d93d64987acd685d201047a7063df07e607ed960ede87",
+    "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166",
+    "figures/comparison/data/snapshots.csv": "6ad6b53aa606dace8d1b0c82d69dfe5e0f97b0a483d75c6cb54423cad719313c"
+  },
+  "output_sha256": {
+    "cases.csv": "116f43c7b797dd2f46737bc03dfc2c07704c7958842cead01c75a491bc453b1e",
+    "summary.csv": "36b640e249efa29d107498bd54f04b55f72a8a7726740c1c4dde5db9c7d00bb5"
+  }
+}

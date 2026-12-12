@@ -1,0 +1,49 @@
+{
+  "inputs": {
+    "generator": "35655e467057b5341d66c86d7246a9c3b704a67d3291009aeb5832f4edd844b4",
+    "driver": "6cc6d69eb4469eb5dd8059cd9d532670561c5bbcdc6d692306964b0a4bb54a98",
+    "archive": "7db74bdffba3dc977cdec0da26ce76bc84afb04b92b332eaf0f9c4dbfa7894df",
+    "ours": {
+      "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/methods.py": "f2c17d6f3c392f5710114c6f22a284381b54bb744ba8f1befb3bd8736c3119f2",
+      "experiments/prefix-study/prefix_solver.py": "d8941556a447982752ef345fa4da0f205f60da492a916d923ef8e49ac565c7c5",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "experiments/redesign/cpu/scheduling_variants.py": "977ae1f13f52bf6254051ebe0ef55b21988681f41cf7dde8c1f4961588fd2760",
+      "figures/comparison/catalog.py": "fa207c32faf913491022cc27bcb99ce8f8de0a1032721d72c8e766c2ccd0f166"
+    },
+    "old": {
+      "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/planners/E+guard.py": "f24024b3e539849d4bda6e30d6bd2d6ac9ba76a1ab84903814cb9b58f38cfc70",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f"
+    }
+  },
+  "summaries": {
+    "random": {
+      "cases": 10000,
+      "orders_changed": 0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 10000,
+      "ours_ticks": 2120728,
+      "E_ticks": 2120728
+    },
+    "boundary": {
+      "cases": 30000,
+      "orders_changed": 329,
+      "wins": 225,
+      "losses": 5,
+      "ties": 29770,
+      "ours_ticks": 688331,
+      "E_ticks": 688739
+    }
+  },
+  "table": "47d34e9d926d0b5849c1d0048111aab11e12c56c0b7c8086349de3f45f27c4fb"
+}

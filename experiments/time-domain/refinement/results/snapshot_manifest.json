@@ -1,0 +1,23 @@
+{
+  "seeds": [
+    20261212,
+    20261213,
+    20261214,
+    20261215,
+    20261216
+  ],
+  "plans": 23680,
+  "comparator": "Return-2",
+  "sha256": {
+    "time-domain/refinement/search.py": "930c2b9280846eb9f40aea0879d210e3cd1899897933332088d4b3729238a722",
+    "time-domain/refinement/snapshots.py": "1f698ae31aab7e4c867000a12e06ee6d13ec1c7cdc8766042c4e6fb98f5812d0",
+    "time-domain/time_solver.py": "319569d949a826f9b9a931129780ba47d774fd468109c1ac51d51651b2e517ae",
+    "time-domain/timetable.py": "ff588a71e13ab84d1b9d93d64987acd685d201047a7063df07e607ed960ede87",
+    "time-domain/results/plans.csv": "74c0dad37fadbc2b6e3fafa16497a2688503ef3f6a43b0084632465ad4afce23",
+    "time-domain/results/instances.csv": "cca7eeed522f20fd7fcc64cc8905e8c40626793ea26216b0ff9250e378b7b893",
+    "prefix-study/check_policy.py": "35655e467057b5341d66c86d7246a9c3b704a67d3291009aeb5832f4edd844b4",
+    "prefix-study/prefix_solver.py": "d3a78dffd770765f7b1b8a6c8947b5dfc944ba5eaa951eae22b857e774da7bbd",
+    "kv-replay/kv_experiments/benchmark.py": "db8f2b94301566b26c271c0e6af8c5574111ddce62638d1cb7976fb7f6cd7ec2",
+    "kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f"
+  }
+}

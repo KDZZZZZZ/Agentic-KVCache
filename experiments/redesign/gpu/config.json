@@ -1,0 +1,12 @@
+{
+  "l1_tokens": 32768,
+  "context_length": 32768,
+  "capacity": {"debug": 160, "placement": 68, "pair": 98, "loose": 1431, "tight": 629},
+  "service_us_by_bucket": [125000, 122500, 129000],
+  "page_us": 1032,
+  "batch": 16,
+  "matrix_seed": 407012,
+  "attention_backend": "torch_native",
+  "disable_overlap_schedule": true,
+  "timing_calibration": "Archive pilot values, superseded by a local pilot config for formal runs."
+}

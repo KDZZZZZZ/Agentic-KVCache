@@ -1,0 +1,4 @@
+data,n,cap_x,turn,method,repeat,ms,F_us,keep_mismatch,delay_nonzero
+copilot,128,0.5,6,Area-Guard,1,127.2815,8652466199,0,0
+copilot,128,0.5,6,Area-Guard,2,135.9456,8652466199,0,0
+copilot,128,0.5,6,Area-Guard,3,121.363,8652466199,0,0

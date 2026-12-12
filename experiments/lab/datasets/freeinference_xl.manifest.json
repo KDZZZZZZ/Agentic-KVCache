@@ -1,0 +1,52 @@
+{
+  "dataset": "FreeInferenceXL",
+  "unit": "16-token tiktoken chained block",
+  "page_tokens": 16,
+  "baseline_page_us": 500,
+  "anchor": "declared native-block transfer-cost scenario",
+  "source": "harvardMadsys/freeinference_agentic_trace",
+  "revision": "1c66ec06dbe6c25e0810be1ae620cf591a5d21e0",
+  "weeks": [
+    "2026-05-24_2026-05-30",
+    "2026-05-31_2026-06-06",
+    "2026-06-07_2026-06-13",
+    "2026-06-14_2026-06-20"
+  ],
+  "hashes": {
+    "free-2026-05-24_2026-05-30.parquet": "a045b793e1de0aed6e877f59e1699b6b496a55b9a522465eacfb9b8d7ad6e4d7",
+    "free-2026-05-31_2026-06-06.parquet": "bfb76d58fc23d5afe92bdb3f9503cf0c19cb983586744706f47b5f94bd0f2d69",
+    "free-2026-06-07_2026-06-13.parquet": "81c8642eed8141a6911d9321be96454d1620acf4d4e36faa50a80c8c59ca80c5",
+    "free-2026-06-14_2026-06-20.parquet": "1e3ee32ffe76fce288ea4b71c79fd6af34c97c7dc9bef3050269276ae370576f"
+  },
+  "rows": 62669,
+  "sessions_after_exclusion": 805,
+  "excluded_old_ids": 48,
+  "depth": 6,
+  "eligible_by_depth": {
+    "6": 676
+  },
+  "qualified_transitions": 57289,
+  "pages": "previous block chain minus final possibly partial block; corroborated against next hash chain",
+  "gap": "next request start minus previous request end, conditional on tool trigger, [0,60s]",
+  "use": "current request end minus start, service-duration proxy for page holding",
+  "basis": "expanded",
+  "parent_sha256": "e456550cfc064d171b0bb994a26b166194d45027d30565e493dbe8793f01d186",
+  "original_test_sessions_reused": 128,
+  "split_seed": "kv-replay/redesign/2026-12-11/v1",
+  "test_order_salt": "freeinference/xl",
+  "eligible": 676,
+  "split_counts": {
+    "cal": 64,
+    "test1": 612
+  },
+  "unused_eligible": 0,
+  "calibration": "cal-only median holding proxy by previous pages <=96, <=192, >192; empty bin uses pooled cal median",
+  "u_hat_by_bucket": {
+    "0": 1169000,
+    "1": 544000,
+    "2": 5459000
+  },
+  "old_session_overlap": 0,
+  "sessions_shared_between_splits": 0,
+  "file_sha256": "da8cbeef5d61db732df11df5977ea11052d79a78439566177ff7a3364c76b74f"
+}

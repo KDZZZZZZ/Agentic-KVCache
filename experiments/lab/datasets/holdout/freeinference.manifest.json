@@ -1,0 +1,44 @@
+{
+  "dataset": "FreeInferenceXL",
+  "source": "harvardMadsys/freeinference_agentic_trace",
+  "revision": "1c66ec06dbe6c25e0810be1ae620cf591a5d21e0",
+  "hashes": {
+    "free-2026-05-24_2026-05-30.parquet": "a045b793e1de0aed6e877f59e1699b6b496a55b9a522465eacfb9b8d7ad6e4d7",
+    "free-2026-05-31_2026-06-06.parquet": "bfb76d58fc23d5afe92bdb3f9503cf0c19cb983586744706f47b5f94bd0f2d69",
+    "free-2026-06-07_2026-06-13.parquet": "81c8642eed8141a6911d9321be96454d1620acf4d4e36faa50a80c8c59ca80c5",
+    "free-2026-06-14_2026-06-20.parquet": "1e3ee32ffe76fce288ea4b71c79fd6af34c97c7dc9bef3050269276ae370576f"
+  },
+  "unit": "16-token tiktoken chained block",
+  "page_tokens": 16,
+  "baseline_page_us": 500,
+  "anchor": "declared native-block transfer-cost scenario",
+  "depth": 6,
+  "pages": "previous block chain minus final possibly partial block; corroborated against next hash chain",
+  "gap": "next request start minus previous request end, conditional on tool trigger, [0,60s]",
+  "use": "current request end minus start, service-duration proxy for page holding",
+  "calibration": "cal-only median holding proxy by previous pages <=96, <=192, >192; empty bin uses pooled cal median",
+  "u_hat_by_bucket": {
+    "0": 1169000,
+    "1": 544000,
+    "2": 5459000
+  },
+  "split_seed": "kv-replay/redesign/2026-12-11/v1",
+  "original_sha256": "e456550cfc064d171b0bb994a26b166194d45027d30565e493dbe8793f01d186",
+  "test_order_salt": "freeinference/xl",
+  "old_test_sessions": 128,
+  "pilot_closed_sessions": 128,
+  "old_and_pilot_overlap": 29,
+  "excluded_union": 227,
+  "source_pool": 612,
+  "scope": "Unseen in closed-loop comparison only. XL previously used for ordered snapshots.",
+  "basis": "holdout",
+  "parent_sha256": "da8cbeef5d61db732df11df5977ea11052d79a78439566177ff7a3364c76b74f",
+  "split_counts": {
+    "cal": 64,
+    "test1": 128,
+    "test2": 128,
+    "test3": 129
+  },
+  "sessions_shared_between_splits": 0,
+  "file_sha256": "b265342062e9dde7de7eb35100dac578108342f47f7b471d44642329dbd89fb5"
+}

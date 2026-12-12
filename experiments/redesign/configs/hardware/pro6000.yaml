@@ -1,0 +1,24 @@
+gpu: RTX PRO 6000
+stage: planned high-concurrency inference
+control_profile: local_4070tis.yaml
+control_model: Qwen/Qwen2.5-1.5B-Instruct
+control_model_revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+control_page_tokens: 64
+control_tensor_parallel_size: 1
+control_l1_target_tokens: 32768
+control_requirement: match measured effective L1 and L2 capacities as well as trace and policy versions
+recalibrate: [delivered_page_latency, gpu_residency, host_reclaimability, engine_event_clock]
+scale_model: Qwen/Qwen3-30B-A3B
+scale_model_dtype: bfloat16
+# Client sessions per run. The in-engine request limit is calibrated separately.
+# Planning metadata only. The 12-session historical runner does not consume this file.
+pilot_concurrency: [32, 64, 128, 256]
+scale_concurrency: [64, 128, 256]
+stress_concurrency: [512, 1024]
+# Same planners as P1. All four run on one SGLang / HiCache configuration.
+scale_policies: [A, TripleKV-Oracle, MDD-Base, Ours]
+optional_controls: [MDD-Exact]
+scale_packs: [test1, test2]
+scale_tiers: [tight, loose]
+scale_repetitions: 3
+recoveries_per_session: 6

@@ -1,0 +1,212 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib commit: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+lake build KVCache
+Exit code: 0
+⚠ [1794/1902] Replayed KVCache.Capacity
+warning: KVCache\Capacity.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: KVCache\Capacity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1795/1902] Ran KVCache.Capacity:irArts
+warning: KVCache\Capacity.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: KVCache\Capacity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1888/1902] Replayed KVCache.FixedOrder
+warning: KVCache\FixedOrder.lean: imports `Mathlib.Algebra.Order.Archimedean.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: KVCache\FixedOrder.lean: imports `Mathlib.Algebra.Order.Floor.Semiring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: KVCache\FixedOrder.lean: imports `Mathlib.Data.Nat.Find` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: KVCache\FixedOrder.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1889/1902] Ran KVCache.FixedOrder:irArts
+warning: KVCache\FixedOrder.lean: imports `Mathlib.Algebra.Order.Archimedean.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: KVCache\FixedOrder.lean: imports `Mathlib.Algebra.Order.Floor.Semiring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: KVCache\FixedOrder.lean: imports `Mathlib.Data.Nat.Find` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: KVCache\FixedOrder.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1892/1902] Built KVCache.Endpoints (6.4s)
+✔ [1894/1902] Built KVCache.TimelineBridge (22s)
+✔ [1896/1902] Built KVCache.PrefixCandidates (22s)
+✔ [1898/1902] Built KVCache.ZeroWait (6.2s)
+✔ [1900/1902] Built KVCache (5.7s)
+Build completed successfully (1902 jobs).
+
+lake env lean Audit.lean
+Exit code: 0
+structure KVCache.Snapshot : Type
+number of parameters: 0
+fields:
+  KVCache.Snapshot.count : ℕ
+  KVCache.Snapshot.memory : ℕ
+  KVCache.Snapshot.pageTime : ℝ
+  KVCache.Snapshot.job : ℕ → KVCache.Request
+  KVCache.Snapshot.pageTime_pos : 0 < self.pageTime
+  KVCache.Snapshot.pages_fit : ∀ i < self.count, (self.job i).pages ≤ self.memory
+  KVCache.Snapshot.initially_fits : KVCache.Retention.prefixSum (fun i => (self.job i).resident) self.count ≤
+      self.memory
+constructor:
+  KVCache.Snapshot.mk (count memory : ℕ) (pageTime : ℝ) (job : ℕ → KVCache.Request) (pageTime_pos : 0 < pageTime)
+    (pages_fit : ∀ i < count, (job i).pages ≤ memory)
+    (initially_fits : KVCache.Retention.prefixSum (fun i => (job i).resident) count ≤ memory) : KVCache.Snapshot
+def KVCache.capacityFits : ℕ → ℝ → List ℝ → ℕ → ℝ → Prop :=
+fun M δ events z t => ∀ h < z - M, h + 1 ≤ KVCache.releasedBy events (t - ↑(z - M - h) * δ)
+structure KVCache.Snapshot.PrefixFeasible (s : KVCache.Snapshot) (K : ℕ) (a : ℕ → ℝ) : Prop
+number of parameters: 3
+fields:
+  KVCache.Snapshot.PrefixFeasible.retained_le : K ≤ s.warm s.count
+  KVCache.Snapshot.PrefixFeasible.zero : a 0 = 0
+  KVCache.Snapshot.PrefixFeasible.monotone : Monotone a
+  KVCache.Snapshot.PrefixFeasible.tool_ready : ∀ i < s.count, (s.job i).ready ≤ a (i + 1)
+  KVCache.Snapshot.PrefixFeasible.bandwidth : ∀ i < s.count, ↑(s.cumulativeReads K (i + 1)) * s.pageTime ≤ a (i + 1)
+  KVCache.Snapshot.PrefixFeasible.capacity : ∀ i < s.count,
+      KVCache.capacityFits s.memory s.pageTime (s.releases a i) (s.cumulativeReservations K (i + 1)) (a (i + 1))
+constructor:
+  KVCache.Snapshot.PrefixFeasible.mk {s : KVCache.Snapshot} {K : ℕ} {a : ℕ → ℝ} (retained_le : K ≤ s.warm s.count)
+    (zero : a 0 = 0) (monotone : Monotone a) (tool_ready : ∀ i < s.count, (s.job i).ready ≤ a (i + 1))
+    (bandwidth : ∀ i < s.count, ↑(s.cumulativeReads K (i + 1)) * s.pageTime ≤ a (i + 1))
+    (capacity :
+      ∀ i < s.count,
+        KVCache.capacityFits s.memory s.pageTime (s.releases a i) (s.cumulativeReservations K (i + 1)) (a (i + 1))) :
+    s.PrefixFeasible K a
+def KVCache.Snapshot.ReservationFeasible : KVCache.Snapshot → ℕ → Prop :=
+fun s K => K ≤ s.warm s.count ∧ ∀ i < s.count, s.cumulativeReservations K (i + 1) ≤ s.memory + s.pages i
+structure KVCache.Snapshot.PhysicalPlan (s : KVCache.Snapshot) (K : ℕ) (a : ℕ → ℝ)
+  (timeline : KVCache.Retention.Timeline ℝ) (keep slotOf : ℕ → ℕ) : Prop
+number of parameters: 6
+fields:
+  KVCache.Snapshot.PhysicalPlan.keep_total : KVCache.Retention.prefixSum keep s.count = K
+  KVCache.Snapshot.PhysicalPlan.keep_legal : ∀ i < s.count, keep i ≤ (s.job i).resident
+  KVCache.Snapshot.PhysicalPlan.zero : a 0 = 0
+  KVCache.Snapshot.PhysicalPlan.monotone : Monotone a
+  KVCache.Snapshot.PhysicalPlan.tool_ready : ∀ i < s.count, (s.job i).ready ≤ a (i + 1)
+  KVCache.Snapshot.PhysicalPlan.recover : ∀ (i : ℕ), timeline.recover i = a (i + 1)
+  KVCache.Snapshot.PhysicalPlan.release : ∀ (i : ℕ), timeline.release i = a (i + 1) + (s.job i).hold
+  KVCache.Snapshot.PhysicalPlan.starts_nonneg : ∀ j < timeline.readCount, 0 ≤ timeline.start j
+  KVCache.Snapshot.PhysicalPlan.duration : ∀ j < timeline.readCount, timeline.finish j = timeline.start j + s.pageTime
+  KVCache.Snapshot.PhysicalPlan.serial : ∀ (j : ℕ),
+      j + 1 < timeline.readCount → timeline.finish j ≤ timeline.start (j + 1)
+  KVCache.Snapshot.PhysicalPlan.assigned : KVCache.Retention.FeasibleAssignment timeline (fun i => (s.job i).pages) keep
+      s.count s.memory slotOf
+constructor:
+  KVCache.Snapshot.PhysicalPlan.mk {s : KVCache.Snapshot} {K : ℕ} {a : ℕ → ℝ} {timeline : KVCache.Retention.Timeline ℝ}
+    {keep slotOf : ℕ → ℕ} (keep_total : KVCache.Retention.prefixSum keep s.count = K)
+    (keep_legal : ∀ i < s.count, keep i ≤ (s.job i).resident) (zero : a 0 = 0) (monotone : Monotone a)
+    (tool_ready : ∀ i < s.count, (s.job i).ready ≤ a (i + 1)) (recover : ∀ (i : ℕ), timeline.recover i = a (i + 1))
+    (release : ∀ (i : ℕ), timeline.release i = a (i + 1) + (s.job i).hold)
+    (starts_nonneg : ∀ j < timeline.readCount, 0 ≤ timeline.start j)
+    (duration : ∀ j < timeline.readCount, timeline.finish j = timeline.start j + s.pageTime)
+    (serial : ∀ (j : ℕ), j + 1 < timeline.readCount → timeline.finish j ≤ timeline.start (j + 1))
+    (assigned : KVCache.Retention.FeasibleAssignment timeline (fun i => (s.job i).pages) keep s.count s.memory slotOf) :
+    s.PhysicalPlan K a timeline keep slotOf
+@KVCache.Retention.singleCutoff_reassign : ∀ {Time : Type} [inst : LE Time] [Std.IsPreorder Time]
+  (t : KVCache.Retention.Timeline Time) (need warm keep : ℕ → ℕ) (N M : ℕ) (slotOf : ℕ → ℕ),
+  (∀ i < N, keep i ≤ warm i) →
+    (∀ i < N, warm i ≤ need i) →
+      (∀ (i j : ℕ), i ≤ j → j < t.readCount → t.finish i ≤ t.finish j) →
+        (∀ (i j : ℕ), i ≤ j → j < N → t.recover i ≤ t.recover j) →
+          KVCache.Retention.FeasibleAssignment t need keep N M slotOf →
+            have K := KVCache.Retention.prefixSum keep N;
+            have kept := KVCache.Retention.greedyKeep warm K;
+            (∀ i < N, kept i ≤ warm i) ∧
+              KVCache.Retention.prefixSum kept N = K ∧
+                KVCache.Retention.FeasibleAssignment t need kept N M id ∧
+                  ∀ (i j : ℕ), 0 < kept i → kept i < warm i → 0 < kept j → kept j < warm j → i = j
+'KVCache.Retention.singleCutoff_reassign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KVCache.capacityFits_iff_capacityTime_le : ∀ {M z : ℕ} {δ t : ℝ} {events : List ℝ},
+  z ≤ M + events.length → 0 ≤ t → (KVCache.capacityFits M δ events z t ↔ KVCache.capacityTime M δ events z ≤ t)
+'KVCache.capacityFits_iff_capacityTime_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KVCache.earliestReadPlan_meets_deadlines : ∀ {ι : Type u_1} {M K : ℕ} {δ : ℝ} {events : List ℝ},
+  K ≤ M →
+    0 ≤ δ →
+      ∀ (q : ι → ℕ) (t : ι → ℝ),
+        (∀ (i : ι), 0 ≤ t i) →
+          (∀ (i : ι), ∃ start, KVCache.SerialReads M K (q i) δ events (t i) start) →
+            ∀ (i : ι), KVCache.SerialReads M K (q i) δ events (t i) (KVCache.earliestReadStart M K δ events)
+'KVCache.earliestReadPlan_meets_deadlines' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KVCache.Snapshot.prefixFeasible_cutoffTimeline_assignment : ∀ {s : KVCache.Snapshot} {K : ℕ} {a : ℕ → ℝ},
+  s.PrefixFeasible K a →
+    KVCache.Retention.FeasibleAssignment (s.cutoffTimeline K a) (fun i => (s.job i).pages)
+      (KVCache.Retention.greedyKeep (fun i => (s.job i).resident) K) s.count s.memory id
+'KVCache.Snapshot.prefixFeasible_cutoffTimeline_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KVCache.Snapshot.prefixFeasible_cutoffTimeline_physical : ∀ {s : KVCache.Snapshot} {K : ℕ} {a : ℕ → ℝ},
+  s.PrefixFeasible K a →
+    s.PhysicalPlan K a (s.cutoffTimeline K a) (KVCache.Retention.greedyKeep (fun i => (s.job i).resident) K) id
+'KVCache.Snapshot.prefixFeasible_cutoffTimeline_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+KVCache.Snapshot.prefixFeasible_iff_physicalPlan : ∀ (s : KVCache.Snapshot) (K : ℕ) (a : ℕ → ℝ),
+  s.PrefixFeasible K a ↔ ∃ timeline keep slotOf, s.PhysicalPlan K a timeline keep slotOf
+'KVCache.Snapshot.prefixFeasible_iff_physicalPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+KVCache.Snapshot.recoveryTime_le_of_prefixFeasible : ∀ (s : KVCache.Snapshot) {K : ℕ} {a : ℕ → ℝ},
+  s.PrefixFeasible K a → ∀ i ≤ s.count, s.recoveryTime K i ≤ a i
+'KVCache.Snapshot.recoveryTime_le_of_prefixFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+KVCache.Snapshot.prefixFeasible_optimistic_iff : ∀ (s : KVCache.Snapshot) (K : ℕ),
+  s.PrefixFeasible K s.optimisticTime ↔ s.lower s.optimisticTime s.count ≤ K ∧ K ≤ s.upper s.optimisticTime s.count
+'KVCache.Snapshot.prefixFeasible_optimistic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+KVCache.Snapshot.adjacent : ∀ (s : KVCache.Snapshot),
+  s.lower s.optimisticTime s.count ≤ s.upper s.optimisticTime s.count + 1
+'KVCache.Snapshot.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+KVCache.Snapshot.adjacent_aligned : ∀ (s : KVCache.Snapshot),
+  (∀ i < s.count, ∃ m, (s.job i).ready = ↑m * s.pageTime) →
+    (∀ i < s.count, ∃ m, (s.job i).hold = ↑m * s.pageTime) →
+      s.lower s.optimisticTime s.count ≤ s.upper s.optimisticTime s.count
+'KVCache.Snapshot.adjacent_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+KVCache.Snapshot.endpoint_attains_minimum : ∀ (s : KVCache.Snapshot),
+  have L := s.lower s.optimisticTime s.count;
+  have U := s.upper s.optimisticTime s.count;
+  ∃ E,
+    (if L ≤ U then E = U else E = U ∨ E = L) ∧
+      s.PrefixFeasible E (s.recoveryTime E) ∧
+        (U < L →
+            s.ReservationFeasible L →
+              s.prefixWait (s.recoveryTime L) s.count ≤ s.prefixWait (s.recoveryTime U) s.count → E = L) ∧
+          ∀ (K : ℕ) (a : ℕ → ℝ), s.PrefixFeasible K a → s.prefixWait (s.recoveryTime E) s.count ≤ s.prefixWait a s.count
+'KVCache.Snapshot.endpoint_attains_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+KVCache.Snapshot.endpoint_attains_physical_minimum : ∀ (s : KVCache.Snapshot),
+  have L := s.lower s.optimisticTime s.count;
+  have U := s.upper s.optimisticTime s.count;
+  ∃ E,
+    (if L ≤ U then E = U else E = U ∨ E = L) ∧
+      s.PhysicalPlan E (s.recoveryTime E) (s.cutoffTimeline E (s.recoveryTime E))
+          (KVCache.Retention.greedyKeep (fun i => (s.job i).resident) E) id ∧
+        (U < L →
+            s.ReservationFeasible L →
+              s.prefixWait (s.recoveryTime L) s.count ≤ s.prefixWait (s.recoveryTime U) s.count → E = L) ∧
+          ∀ (K : ℕ) (a : ℕ → ℝ) (timeline : KVCache.Retention.Timeline ℝ) (keep slotOf : ℕ → ℕ),
+            s.PhysicalPlan K a timeline keep slotOf → s.prefixWait (s.recoveryTime E) s.count ≤ s.prefixWait a s.count
+'KVCache.Snapshot.endpoint_attains_physical_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+KVCache.Snapshot.candidate_prefix_agrees : ∀ (s t : KVCache.Snapshot) (p : ℕ),
+  s.memory = t.memory →
+    s.pageTime = t.pageTime →
+      (∀ j < p, s.job j = t.job j) →
+        s.lower s.optimisticTime p = t.lower t.optimisticTime p ∧ s.capacityCeiling p = t.capacityCeiling p
+'KVCache.Snapshot.candidate_prefix_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+KVCache.Snapshot.candidate_dominance : ∀ (s : KVCache.Snapshot) (p : ℕ),
+  s.count = p + 1 →
+    have L := s.lower s.optimisticTime s.count;
+    have U := s.upper s.optimisticTime s.count;
+    have C := s.capacityCeiling p;
+    (L ≤ C ∧
+        s.PrefixFeasible U s.optimisticTime ∧
+          ∀ (K : ℕ) (a : ℕ → ℝ), s.PrefixFeasible K a → ∀ i ≤ s.count, s.optimisticTime i ≤ a i) ∨
+      L = C + 1 ∧
+        ∀ (K : ℕ) (a : ℕ → ℝ),
+          s.PrefixFeasible K a →
+            ∃ E, (E = C ∨ E = C + 1) ∧ s.PrefixFeasible E (s.recoveryTime E) ∧ ∀ i ≤ s.count, s.recoveryTime E i ≤ a i
+'KVCache.Snapshot.candidate_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+KVCache.Snapshot.zeroWait_iff : ∀ (s : KVCache.Snapshot),
+  (∃ K a, s.PrefixFeasible K a ∧ s.prefixWait a s.count = 0) ↔
+    s.lower s.optimisticTime s.count ≤ s.upper s.optimisticTime s.count ∧
+      ∀ i < s.count, s.optimisticTime (i + 1) = (s.job i).ready
+'KVCache.Snapshot.zeroWait_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+KVCache.Snapshot.zeroWait_physical_iff : ∀ (s : KVCache.Snapshot),
+  (∃ K a timeline keep slotOf, s.PhysicalPlan K a timeline keep slotOf ∧ s.prefixWait a s.count = 0) ↔
+    s.lower s.optimisticTime s.count ≤ s.upper s.optimisticTime s.count ∧
+      ∀ i < s.count, s.optimisticTime (i + 1) = (s.job i).ready
+'KVCache.Snapshot.zeroWait_physical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KVCache.zeroWait_readyOrder_iff : ∀ {N : ℕ} {Plan : Type} (feasible : Plan → Prop) (recover : Plan → Fin N → ℝ)
+  (ready : Fin N → ℝ) (order : Fin N → Fin N),
+  (∀ (i j : Fin N), ↑i ≤ ↑j → ready (order i) ≤ ready (order j)) →
+    ((∃ p, feasible p ∧ (∀ (i : Fin N), ready i ≤ recover p i) ∧ (List.ofFn fun i => recover p i - ready i).sum = 0) ↔
+      ∃ p,
+        feasible p ∧
+          (∀ (i : Fin N), ready i ≤ recover p i) ∧
+            (List.ofFn fun i => recover p i - ready i).sum = 0 ∧
+              ∀ (i j : Fin N), ↑i ≤ ↑j → recover p (order i) ≤ recover p (order j))
+'KVCache.zeroWait_readyOrder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Axiom reports verified: 17
+Source scan for proof placeholders and new axioms: no matches.

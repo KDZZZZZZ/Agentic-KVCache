@@ -1,0 +1,74 @@
+{
+  "l1_tokens": 32768,
+  "context_length": 32768,
+  "capacity": {
+    "debug": 160,
+    "placement": 68,
+    "pair": 98,
+    "loose": 1431,
+    "tight": 629
+  },
+  "service_us_by_bucket": [
+    13455148,
+    17727241,
+    30983096
+  ],
+  "page_us": 8796,
+  "batch": 16,
+  "matrix_seed": 407012,
+  "attention_backend": "torch_native",
+  "disable_overlap_schedule": true,
+  "timing_calibration": "Native L2 observations on the calibration pack and effective 16-page batch time per page from the target storage calibration. GPU row spans are a separate diagnostic.",
+  "use_model": "From first native output until matched prior-input host segments first enter native write-through eviction eligibility or lose their physical allocation. First-token absence/eligibility contributes zero. Missing/censored upper endpoints stay unknown.",
+  "calibration_run": "pilot_tight_cal_A",
+  "calibration_attempt": "attempt-005",
+  "calibration_bucket_counts": [
+    30,
+    27,
+    15
+  ],
+  "observed_host_tokens_at_pilot": 40320,
+  "observed_device_tokens_at_pilot": 32768,
+  "observed_page_bytes": 1835008,
+  "gpu_row_ownership_proxy_us_by_bucket": [
+    5957515,
+    7037646,
+    12048626
+  ],
+  "host_reclaim_intervals": [
+    {
+      "count": 30,
+      "states": {
+        "incomplete_matched_path": 4,
+        "interval_observed": 26
+      },
+      "median_lower_us": 12250356.0,
+      "median_upper_us": 13455148.0,
+      "planning_input": "median interval upper endpoint"
+    },
+    {
+      "count": 27,
+      "states": {
+        "incomplete_matched_path": 3,
+        "interval_observed": 24
+      },
+      "median_lower_us": 16057569,
+      "median_upper_us": 17727241,
+      "planning_input": "median interval upper endpoint"
+    },
+    {
+      "count": 15,
+      "states": {
+        "incomplete_matched_path": 2,
+        "interval_observed": 11,
+        "right_censored": 2
+      },
+      "median_lower_us": 20480947,
+      "median_upper_us": 30983096,
+      "planning_input": "median interval upper endpoint"
+    }
+  ],
+  "storage_calibration_source": "calibration.json",
+  "native_file_get_count": 2483,
+  "native_file_get_median_us": 9695.287
+}

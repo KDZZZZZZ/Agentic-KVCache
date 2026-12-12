@@ -1,0 +1,49 @@
+{
+  "dataset": "Copilot",
+  "unit": "projected 64-provider-token page",
+  "page_tokens": 64,
+  "baseline_page_us": 8796,
+  "anchor": "Qwen 64-token equivalent transfer-cost scenario",
+  "source": "https://github.com/Azure/AzurePublicDataset/releases/download/ghcp-coding-agent-2026",
+  "revision": "ghcp-coding-agent-2026",
+  "hashes": {
+    "date.2026-06-05.tar.gz": "ababba256966dc8bb005c98fbb4b72faea5301e17dcd949fd5b69e71b8239c50",
+    "date.2026-06-06.tar.gz": "9546e3fd156d379e2420b8a0ada496ff507cf74aab32b9fc97bd1b6b353fa182",
+    "date.2026-06-07.tar.gz": "8b6da125b486aea3eb37c752adf6be14d61dd1e6a584f5967bca7077fafe8c3c"
+  },
+  "rows": 69666,
+  "source_sessions": 69666,
+  "depth": 6,
+  "eligible_by_depth": {
+    "6": 11398
+  },
+  "mode": "idle_90",
+  "eligible_by_mode": {
+    "contained_full": 1,
+    "contained_90": 18,
+    "idle_full": 202,
+    "idle_90": 11398,
+    "batch_full": 2037,
+    "batch_90": 30286
+  },
+  "pages": "floor(0.9 * previous prompt / 64), checked against next cached volume",
+  "gap": "previous model end to next model start, one intervening ID-matched tool start between model starts, gap and batch each <=60s",
+  "use": "next model duration",
+  "basis": "new",
+  "split_seed": "kv-lab/copilot/v1",
+  "eligible": 11398,
+  "split_counts": {
+    "cal": 1024,
+    "test1": 1024,
+    "test2": 1024
+  },
+  "unused_eligible": 8326,
+  "calibration": "cal-only median use by pages <=96, <=192, >192, pooled cal median fallback",
+  "u_hat_by_bucket": {
+    "0": 2098002,
+    "1": 2657784,
+    "2": 3990549
+  },
+  "sessions_shared_between_splits": 0,
+  "file_sha256": "732a0c1e20373a0c7c74c62aa3ed962c13e316b19d1c59e70b8e75e0d42638f8"
+}

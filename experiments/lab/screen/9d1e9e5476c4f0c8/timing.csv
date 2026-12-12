@@ -1,0 +1,4 @@
+data,n,cap_x,turn,method,repeat,ms,F_us,keep_mismatch,delay_nonzero
+copilot,128,0.5,6,Chain-Read,1,121.8315,8652466199,0,0
+copilot,128,0.5,6,Chain-Read,2,122.66,8652466199,0,0
+copilot,128,0.5,6,Chain-Read,3,105.3995,8652466199,0,0

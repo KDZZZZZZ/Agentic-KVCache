@@ -1,0 +1,5 @@
+pack,control,wins,ties,losses,median_delta_us,min_delta_us,max_delta_us,median_relative_pct,median_read_delta
+test1,v1,5,0,1,-484906.5,-1610692,29003,-6.908824291885633,0.0
+test1,CacheWise,3,0,3,-44684.0,-445336,514661,-0.6935267128919635,0.0
+test2,v1,6,0,0,-261494.5,-343467,-203138,-11.491375912915208,-16.0
+test2,CacheWise,0,0,6,78981.5,6217,186870,4.131772585685173,-16.0

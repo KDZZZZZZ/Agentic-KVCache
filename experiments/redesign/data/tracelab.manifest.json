@@ -1,0 +1,46 @@
+{
+  "dataset": "TraceLab",
+  "unit": "projected 64-provider-token page",
+  "page_tokens": 64,
+  "baseline_page_us": 8796,
+  "anchor": "Qwen 64-token equivalent transfer-cost scenario",
+  "source": "https://github.com/uw-syfi/TraceLab/releases/download/v0.0.1/syfi_coding_trace.jsonl.gz",
+  "revision": "v0.0.1",
+  "hashes": {
+    "syfi_coding_trace.jsonl.gz": "9d265eae69a31cae203848bea936f018148eed7ca8bf56050c5abe96da0b4e6b"
+  },
+  "rows": 357161,
+  "source_sessions": 4265,
+  "depth": 6,
+  "eligible_by_depth": {
+    "6": 1190
+  },
+  "qualified_transitions": 131573,
+  "excluded_old_ids": 0,
+  "pages": "previous input tokens // 64; next provider prefix count confirms sufficient reported volume; token identity unavailable",
+  "gap": "single previous tool call emitted-to-result; exact call ID matched at next round; no intervening user message",
+  "use": "tool result to last visible assistant text or tool-call event in the next round, service-duration proxy",
+  "developer_counts": {
+    "cal": 7,
+    "test1": 10,
+    "test2": 9
+  },
+  "basis": "new",
+  "split_seed": "kv-replay/redesign/2026-12-11/v1",
+  "eligible": 1190,
+  "split_counts": {
+    "cal": 64,
+    "test1": 64,
+    "test2": 64
+  },
+  "unused_eligible": 998,
+  "calibration": "cal-only median holding proxy by previous pages <=96, <=192, >192; empty bin uses pooled cal median",
+  "u_hat_by_bucket": {
+    "0": 4858500,
+    "1": 4858500,
+    "2": 4858500
+  },
+  "old_session_overlap": 0,
+  "sessions_shared_between_splits": 0,
+  "file_sha256": "9a83d0233b0e474a79bb741bf760de8072bb6159fa5f46d7eebfe6b5d8cda3e1"
+}

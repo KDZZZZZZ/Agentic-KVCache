@@ -1,0 +1,44 @@
+[
+  {
+    "partition": "date.2026-06-01.tar.gz",
+    "source_sessions": 55870,
+    "verified_test_ids": 1024,
+    "uncapped": 9749,
+    "gap_capped_only": 9106,
+    "batch_capped_only": 9342,
+    "both_capped": 9092,
+    "first_uncapped_with_long_gap": 1173,
+    "uncapped_transitions": 58494,
+    "long_transitions": 1557,
+    "total_gap_us": 546657462344,
+    "long_gap_us": 260266034915
+  },
+  {
+    "partition": "date.2026-06-02.tar.gz",
+    "source_sessions": 60145,
+    "uncapped": 10041,
+    "batch_capped_only": 9586,
+    "gap_capped_only": 9353,
+    "both_capped": 9340,
+    "first_uncapped_with_long_gap": 1242,
+    "uncapped_transitions": 60246,
+    "long_transitions": 1657,
+    "total_gap_us": 540621607753,
+    "long_gap_us": 245526009878,
+    "verified_test_ids": 1024
+  },
+  {
+    "partition": "date.2026-06-03.tar.gz",
+    "source_sessions": 60202,
+    "uncapped": 10322,
+    "gap_capped_only": 9575,
+    "batch_capped_only": 9825,
+    "both_capped": 9559,
+    "first_uncapped_with_long_gap": 1312,
+    "uncapped_transitions": 61932,
+    "long_transitions": 1774,
+    "total_gap_us": 549634054713,
+    "long_gap_us": 241942013130,
+    "verified_test_ids": 1024
+  }
+]

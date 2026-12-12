@@ -1,0 +1,87 @@
+{
+  "spec": {
+    "method": "Chain-Read",
+    "planner": {
+      "experiments/kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+      "experiments/kv-replay/kv_experiments/paper_policies.py": "db7fe4535bf2ed2457d7d9174b5970323960c2fd455c6c652c92aec35d7e6f7c",
+      "experiments/kv-replay/kv_experiments/policies.py": "dff406b0d3fcc4e08b821421b30b537ac7dfd7f19cbeabeb5de9e26829071663",
+      "experiments/kv-replay/kv_experiments/simulator.py": "4602da32a4b8e01c27347acf8068be8edc601fa81df316212e778c60ce011706",
+      "experiments/lab/engine.py": "87d7890e43b6df4168bbaebe38e35ffb9dbf1e74cf3ba91cf3f520b125bd78eb",
+      "experiments/lab/planners/Chain-Read.py": "7281869d47b4ca7761ce3c14aca9b0dd1a2f134758324db563c4c06f72d26da2",
+      "experiments/prefix-study/prefix_solver.py": "d8941556a447982752ef345fa4da0f205f60da492a916d923ef8e49ac565c7c5",
+      "experiments/redesign/cpu/run.py": "a122b88658e6ba50f6aa269a856428646c09d8873731e13154af07a0c325690f",
+      "experiments/time-domain/certified/relocate.py": "112587860ff0cf3e2741bdd8cad776ccfab49b98c547d75e16119c1fd872ef4f",
+      "experiments/time-domain/read-order/chain_read.py": "de6de8322920663d21469ec2a41208d7a10c27060ae206304aaa9b2c2e050b30",
+      "experiments/time-domain/read-order/read_order.py": "a739b5403c8ddda5ff39df342968b9ecccf904cb945e49e332617f50b558e425",
+      "experiments/time-domain/time_solver.py": "319569d949a826f9b9a931129780ba47d774fd468109c1ac51d51651b2e517ae"
+    },
+    "baseline": {
+      "protocol.json": "59865a2fee51dcefcc2523b2c77ac850dcb1aa667cc4723be9e371b3ca5d0e49",
+      "timing.csv": "a6efc8d216e0a2bb1bbcd240b4ce820e267975d3c89a4d9ed5fee886076f5db4",
+      "calibration.csv": "d7d425f4489bd441f5c99731e7dd9144ceaa2a6137f59a9eba48bea037476ce0"
+    },
+    "inputs": {
+      "copilot": "732a0c1e20373a0c7c74c62aa3ed962c13e316b19d1c59e70b8e75e0d42638f8",
+      "freeinference_xl": "da8cbeef5d61db732df11df5977ea11052d79a78439566177ff7a3364c76b74f",
+      "tracelab_xl": "09c83c6c90336f8fc26aa7e00b96f3192145fe66873eff30a1a23112c79b1f75"
+    },
+    "fresh900": "4649f14d754e4dd81aaaba270c18e59447bd8a2bd83b862035ff4b92697e4126",
+    "code": {
+      "quick_eval.py": "a36d53ae893a67866b71577a119bb40426c32310a2aefe9d44b64a9fa797e533",
+      "screen_static.py": "7665137d8920d7ca2b5eded92a88edd5a753ada7035f258463ec6cd8ba90e761",
+      "select_main.py": "2ccf25d20e6221db9c9e6a15858a5f3570cca48835fb8e445bdfbc6685ac7f55",
+      "validation.py": "3cf7fabc06fbfde90a14fd158e82adb622756f6ea5e9a26afed9430e9d1fd1f5"
+    },
+    "protocol": "cal-3x2x3-paired-v1",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD"
+  },
+  "result": {
+    "static": {
+      "cases": 900,
+      "hits": 805,
+      "total_F": 149285,
+      "keep_mismatch": 0,
+      "delay_nonzero": 0,
+      "median_ms": 115.6267,
+      "F128_us": 8652466199,
+      "keep_mismatch128": 0
+    },
+    "macro_ratio": 0.8735196629439838,
+    "all": [
+      {
+        "data": "ALL",
+        "control": "Ours",
+        "conditions": 18,
+        "J_us": 3368559113,
+        "reference_us": 3328886905,
+        "saved_us": -39672208,
+        "reduction_pct": -1.1917559572363956,
+        "wins": 3,
+        "ties": 13,
+        "losses": 2,
+        "worst_extra_us": 36537000
+      },
+      {
+        "data": "ALL",
+        "control": "MDD-Base",
+        "conditions": 18,
+        "J_us": 3368559113,
+        "reference_us": 3886001334,
+        "saved_us": 517442221,
+        "reduction_pct": 13.315544090855425,
+        "wins": 12,
+        "ties": 5,
+        "losses": 1,
+        "worst_extra_us": 2496500
+      }
+    ]
+  },
+  "files": {
+    "closed.csv": "033b656ffbe6aeeff3df4ac994933fc65e02c27c4b5ad6a28668c2487178e836",
+    "fresh.csv": "1b8111eeb3323f364f6d90ea65267d83e74deca0a8c5d7a27635f2456262953b",
+    "summary.csv": "c0461289d9474d771bf06be28c20ea932bc8ad5f90bf4f4fb1e6d965f22646cb",
+    "timing.csv": "e1b5d4105887899bf73026abcadd507e87e2294ab1a6b1383485e6eb7ddd68c0"
+  },
+  "checksum": "da6303d8ce9f743b2f72c0600ba80c832dc324d764e2bea2684cba2356e325c0"
+}

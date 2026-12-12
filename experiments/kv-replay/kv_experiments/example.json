@@ -1,0 +1,9 @@
+{
+  "capacity_pages": 10,
+  "page_read_time": 1,
+  "jobs": [
+    {"id": "A", "pages": 4, "resident_pages": 0, "need_time": 4, "use_time": 10},
+    {"id": "B", "pages": 4, "resident_pages": 0, "need_time": 5, "use_time": 1},
+    {"id": "H", "pages": 10, "resident_pages": 10, "need_time": 22, "use_time": 1}
+  ]
+}

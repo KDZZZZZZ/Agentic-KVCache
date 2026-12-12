@@ -1,0 +1,3 @@
+# Checksums in the calibration lock and the replay manifests cover exact bytes.
+* -text
+*.gz binary

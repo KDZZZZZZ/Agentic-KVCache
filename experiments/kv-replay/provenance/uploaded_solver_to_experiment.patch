@@ -1,0 +1,30 @@
+--- a/page.py
++++ b/page.py
+@@ -233,11 +233,15 @@
+     zero = fixed(jobs,M,by_w,delta)
+     if zero.cost == 0:
+         return zero
++    return fixed(jobs,M,tuple(order_steps(jobs,M,delta)),delta)
++
++def order_steps(jobs,M,delta=1):
++    """Generate the nonzero-path candidate order, one greedy decision per step."""
++    N = len(jobs)
+     pending = [True]*N
+     indices = _indices(jobs,delta)
+     by_size = indices[1]
+     state = 0,0,0,[]
+-    order = []
+     for _ in range(N):
+         rows = list(_candidates(jobs,pending,by_size,M,delta,state))
+         def ready(row):
+@@ -261,9 +265,8 @@
+             if best is None or score < best[0]:
+                 best = score,i,after
+         _,i,state = best
+-        order.append(i)
+         pending[i] = False
+-    return fixed(jobs,M,order,delta)
++        yield i
+ 
+ def lower_bound(jobs,M,delta=1):
+     """A valid lower bound on free-order total extra wait; O(N log N)."""

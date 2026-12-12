@@ -1,0 +1,25 @@
+{
+  "cases": {
+    "random180": 180,
+    "stress288": 288,
+    "archive1000": 1000
+  },
+  "seed": 20261211,
+  "python": "3.12.3",
+  "leaf_bounds_checked": 141678,
+  "plans": 17616,
+  "generator": "check_policy.random_case, first 90 each for n=5 and n=6",
+  "sha256": {
+    "time-domain/evaluate.py": "6024431f75ccc7471fe3b86c9173ee5e1eceff83276883c7efe566e4fbfb1504",
+    "time-domain/time_solver.py": "319569d949a826f9b9a931129780ba47d774fd468109c1ac51d51651b2e517ae",
+    "time-domain/timetable.py": "ff588a71e13ab84d1b9d93d64987acd685d201047a7063df07e607ed960ede87",
+    "prefix-study/prefix_solver.py": "d3a78dffd770765f7b1b8a6c8947b5dfc944ba5eaa951eae22b857e774da7bbd",
+    "prefix-study/check_policy.py": "35655e467057b5341d66c86d7246a9c3b704a67d3291009aeb5832f4edd844b4",
+    "kv-replay/kv_experiments/page.py": "a1f23f8e4eb903a9c055cbd7ca35466fb00b43d6511a5c104a9ac561c474009f",
+    "kv-replay/kv_experiments/benchmark.py": "db8f2b94301566b26c271c0e6af8c5574111ddce62638d1cb7976fb7f6cd7ec2",
+    "kv-replay/kv_experiments/oracle.py": "cd39bb2da48f6bd5568d127ce2a3c5ba7f6860140bf77501b9bcad9117a153f4",
+    "redesign/cpu/results/synthetic/runs.csv": "385db4ae1e38e8a734f49215790cc002ae3c712e0dd782ec6d375b16b04f47db",
+    "kv-replay/kv_experiments/results/e1.csv": "d6d5f7e5af3fe59fb16cf4c41357b5b2e0510a91d236255f79ec73af8578a7ec",
+    "redesign/cpu/scheduling_variants.py": "977ae1f13f52bf6254051ebe0ef55b21988681f41cf7dde8c1f4961588fd2760"
+  }
+}
