@@ -1,5 +1,7 @@
 # 增量实验入口
 
+[统一 KV 执行层](unified/README.md) 提供五策略共用的调度器、可选 Rust 选序、SGLang 固定版本适配和逐快照复核。新版单波实验与原有 P1、P2、P3b 分开报告。
+
 先读[正式结果](RESULTS.md)、[交互对照表](overview/index.html)、[实验设计](DESIGN.md)、[旧数据核查](AUDIT.md)和[论文修订建议](../../paper/修订建议.md#r07)。本目录与旧实验并存。下列命令从仓库根目录运行，沿用原 Python 环境。本轮验证使用 Python 3.12。只需要查计划时保留 `--dry-run`。
 
 ## 当前矩阵与新增算法

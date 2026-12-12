@@ -20,7 +20,8 @@
     "experiments/lab/unified/audit/invariants.py": "9f6c096b6ac579b28668eb8821b1c22f0f7668e0870759c50ce2d292d6dcf607",
     "experiments/lab/unified/audit/metrics.py": "80ab941ae588fd3a0c7d7cd736cb43fa6ac733f87fe852404a3e6a3e7db32df6",
     "experiments/lab/unified/audit/parity.py": "fbbb62195f82a7608e9a3a50249ccdb29305571acf5031e0cf78e701a10a43f8",
-    "experiments/lab/unified/run.py": "ac0a86a3cf1dfdbcce1ab70da184ab824e9aa25c43f143330aecaaf3d87b94f1"
+    "experiments/lab/unified/audit/verify.py": "13a8ea612e7d191f54bd129b48dd019543afb8eef3bf50b217d0216a0902c2dd",
+    "experiments/lab/unified/run.py": "6cdfc4f8000747da16555155c4675b5a1745a09963eafdc097ee44500b2eaba0"
   },
   "runs": {
     "007d1ba72a0b4a71ef6c3d6cb7b3d0dd57234c6762261c02db2f21ffa477c946": {

@@ -93,6 +93,10 @@ def main():
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--pilot", action="store_true")
     args = p.parse_args()
+    # A physical server runs from its own attempt directory.
+    args.policies = [k + ":" + str(Path(f).resolve(strict=True))
+                     if sep and k in ("p1", "snapshot") else name
+                     for name in args.policies for k, sep, f in [name.partition(":")]]
     for values in (args.packs, args.sizes, args.policies):
         if len(set(values)) != len(values):
             p.error("duplicate matrix axis")

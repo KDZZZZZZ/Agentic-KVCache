@@ -4,6 +4,7 @@
 
 | 目标 | 取用入口 | 能得到什么 |
 |---|---|---|
+| 核查统一执行与实机差距 | [统一执行层 v1](experiments/lab/unified/README.md) · [逐组数据](experiments/lab/unified/results/summary.csv) | 复用 Native/A、TripleKV-Oracle、CacheWise、MDD-Base 与 Ours。Copilot 三包三规模单波，Ours 对 MDD 的 P1 累计等待少 9.50%，约束 CPU 就绪少 0.48%，准入多 0.21%。15 组真实主存与文件测试仅验证正确性，GPU 待测。 |
 | 初筛新增算法 | [低成本测评](experiments/lab/screen/README.md) · `python -B experiments/lab/quick_eval.py 注册名` | 仅用 CPU 跑 fresh900、三来源 18 个校准闭环和 128 请求计时。已有版本复用缓存。 |
 | 复现正式主结果 | [`Ours` 与正式协议](experiments/lab/RESULTS.md) | 正等待时与返回序择优。正式选型已锁定，线上执行还要对齐重规划和读序保护。 |
 | 只给定一个顺序，或判断零等待 | [`page.fixed`](experiments/kv-replay/kv_experiments/page.py) | 任意给定序的最优裁尾、恢复时刻和等待。传返回序可精确判定自由序零等待。 |
