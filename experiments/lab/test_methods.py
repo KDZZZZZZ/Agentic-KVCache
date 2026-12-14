@@ -8,6 +8,7 @@ import methods
 import collect
 import page
 import simulator
+from prefix_solver import exact_order
 
 
 def cases():
@@ -62,6 +63,26 @@ class MethodTests(unittest.TestCase):
             self.assertEqual(guarded, min((ours, mdd, edd), key=lambda p: p.cost))
             winners.add(ours.cost > mdd.cost)
         self.assertEqual(winners, {False, True})
+
+    def test_return_guard_repairs_single_slot_example(self):
+        jobs = [(1, 0, 1, 6), (1, 0, 2, 1)] + [(1, 0, 10 + 2 * j, 1) for j in range(4)]
+        free = page.fixed(jobs, 1, exact_order(jobs, 1))
+        self.assertEqual(free.cost, 7)
+        ours = methods.decide("Ours", jobs, 1, 1)
+        self.assertEqual(ours, methods.decide("EDD-Exact", jobs, 1, 1))
+        self.assertEqual(page.fixed(jobs, 1, ours.order).cost, 6)
+
+    def test_return_guard_misses_hot_job_with_two_slots(self):
+        # Both the greedy order and EDD put B first, forcing a reread of A.
+        for m in (1, 2, 4, 20, 100):
+            with self.subTest(m=m):
+                jobs = [(2, 2, 1, 2), (1, 0, 0, 1)] + [(1, 0, 5 + j, 1) for j in range(m)]
+                ours = methods.decide("Ours", jobs, 2, 1)
+                self.assertEqual(ours.order, (1, 0, *range(2, m + 2)))
+                self.assertEqual(ours.order, exact_order(jobs, 2))
+                self.assertEqual(ours.keep[0], 1)
+                self.assertEqual(page.fixed(jobs, 2, ours.order).cost, m + 3)
+                self.assertEqual(page.fixed(jobs, 2, range(len(jobs))).cost, 4)
 
     def test_sources(self):
         self.assertEqual(len(methods.NAMES), len(set(methods.NAMES)))

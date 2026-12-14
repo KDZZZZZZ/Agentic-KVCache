@@ -1,0 +1,118 @@
+--- a/experiments/kv-replay/kv_experiments/closed_loop.py
++++ b/experiments/kv-replay/kv_experiments/closed_loop.py
+@@ -12,7 +12,7 @@
+ from simulator import warm
+ 
+ 
+-def read_head(eligible, due, now, n, hot, priority, capacity, pending, protect, order, refusals):
++def read_head(eligible, due, now, n, hot, priority):
+     """Preserve the planned order within each urgency class.
+ 
+     A speculative head delays each waiting demand by its remaining read time.
+@@ -20,31 +20,22 @@
+     Compare these two local costs, retaining the plan on an exact tie.
+     """
+     first = eligible[0]
+-    if priority == "plan" or due[first] <= now or (priority == "adaptive" and refusals):
++    if priority == "plan" or due[first] <= now:
+         return first
+     waiting = [i for i in eligible if due[i] <= now]
+     if not waiting:
+         return first
+     head = waiting[0]
+-    if priority == "demand":
++    if priority == "demand" or len(waiting) * (n[first] - hot[first]) > n[head] - hot[head]:
+         return head
+-    need = n[head] - hot[head]
+-    # Stay with the plan under pressure. The quarter-capacity limit is a
+-    # conservative heuristic, not a bound on the resulting closed-loop cost.
+-    if (len(waiting) * (n[first] - hot[first]) <= need
+-            or 4 * sum(n[v] - hot[v] for v in pending) > capacity):
+-        return first
+-    surplus = capacity - sum(hot) + sum(
+-        hot[v] - protect[v] for v in order[order.index(head) + 1:] if v in pending
+-    )
+-    return head if surplus >= need else first
++    return first
+ 
+ 
+ class HoldHistory:
+-    """Raise an estimate only for persistent underestimation during a stall.
++    """Robust multiplicative correction with one prior per session.
+ 
+     Past observations are normalized by their own calibration. Active uses
+-    contribute only elapsed-time lower bounds. Do not rescale the whole cohort.
++    contribute only elapsed-time lower bounds to the cohort correction.
+     """
+ 
+     def __init__(self, count):
+@@ -60,15 +51,16 @@
+         history.append((now - start) / estimate)
+         del history[:-3]
+ 
+-    def correct(self, now, pending, jobs, unlocked):
+-        if not any(now - start >= 2 * estimate for start, estimate in self.started.values()):
+-            return jobs
++    def correct(self, now, pending, jobs):
++        # A single long-running request must not inflate the entire cohort.
++        evidence = [h[-1] for h in self.samples if h]
++        evidence.extend((now - start) / estimate for start, estimate in self.started.values())
++        cohort = max(1.0, median_low(evidence)) if evidence else 1.0
+         corrected = []
+         for i, (size, hot, due, estimate) in zip(pending, jobs):
+             history = self.samples[i]
+-            if size > unlocked and due == 0 and len(history) >= 2 and median_low(history) >= 2:
+-                estimate = round(estimate * min(4, median_low(history)))
+-            corrected.append((size, hot, due, estimate))
++            factor = (cohort + sum(history)) / (1 + len(history))
++            corrected.append((size, hot, due, round(estimate * min(4.0, max(0.5, factor)))))
+         return corrected
+ 
+ 
+@@ -105,8 +97,7 @@
+         if take:
+             drops[v] = take
+             budget -= take
+-    # Partial swaps would leave residual read debt for i that is not in clock.
+-    return drops if sum(drops.values()) == missing else {}
++    return drops
+ 
+ 
+ def simulate(traces, capacity, delta, policy, batch=1, mode="soft", initial=None,
+@@ -144,7 +135,7 @@
+     gate = [0] * len(ids)
+     hinted = [False] * len(ids)
+     order: list[int] = []
+-    lane: tuple[int, int, int] | None = None
++    lane = None
+     now = 0
+     dirty = True
+     closed = any(len(seq) > 1 for seq in traces)
+@@ -239,7 +230,7 @@
+             planning_cap = max(max(j[0] for j in jobs), sum(j[1] for j in jobs), capacity - active)
+             started = perf_counter_ns()
+             if history:
+-                updated = history.correct(now, pending, jobs, capacity - active)
++                updated = history.correct(now, pending, jobs)
+                 corrected += sum(a != b for a, b in zip(jobs, updated))
+                 jobs = updated
+             p = decide(policy, jobs, planning_cap, delta)
+@@ -268,8 +259,7 @@
+             future.extend(gate[i] for i in pending if gate[i] > now and hot[i] < n[i])
+             if eligible:
+                 start = perf_counter_ns()
+-                i = read_head(eligible, due, now, n, hot, demand_priority,
+-                              capacity, waiting, protect, order, refusals)
++                i = read_head(eligible, due, now, n, hot, demand_priority)
+                 feedback_ns += perf_counter_ns() - start
+                 need = n[i] - hot[i]
+                 free = capacity - sum(hot)
+@@ -325,7 +315,7 @@
+         reserved = sum(hot) + (lane[2] if lane else 0)
+         assert reserved <= capacity
+         peak = max(peak, reserved)
+-        now = int(min(future))
++        now = min(future)
+     assert len(waits) == sum(map(len, traces))
+     ordered = sorted(waits)
+     total = len(waits)

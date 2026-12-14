@@ -1,0 +1,35 @@
+{
+  "version": "P3-v1",
+  "date": "2026-12-13",
+  "snapshots": {
+    "a": "905d0c0c1252",
+    "b": "9a97a406bf6c"
+  },
+  "pack": "test1",
+  "tier": "tight",
+  "sizes": [
+    64,
+    128,
+    256
+  ],
+  "policies": [
+    "Ours",
+    "MDD",
+    "CacheWise",
+    "TripleKV",
+    "Native"
+  ],
+  "turns": 6,
+  "repeat": 0,
+  "max_running": 16,
+  "admission": "ready",
+  "reclaim": "lru",
+  "release": {
+    "bytes": 1264493,
+    "sha256": "20fa8adf7a7176606f8a4e8b53f188e27d18ed9a233fbe085faacd8df0c33a30"
+  },
+  "evidence": {
+    "bytes": 150581528,
+    "sha256": "8d82346c71be4a43a74a480767383cfc0e3ca52777a265a9278d3ae665b34be2"
+  }
+}

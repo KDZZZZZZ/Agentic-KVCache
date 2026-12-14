@@ -39,6 +39,7 @@ def verify(jobs, cap, d):
         strict=0,
         endpoint_strict=0,
         exact_old=0,
+        exact_merged=0,
         exact_new=0,
         gap_old=0,
         gap_merged=0,
@@ -79,6 +80,7 @@ def verify(jobs, cap, d):
         counts["strict"] += new > old
         counts["crossing"] += state.L > state.C
         counts["exact_old"] += old == opt
+        counts["exact_merged"] += merged == opt
         counts["exact_new"] += new == opt
         counts["gap_old"] += opt - old
         counts["gap_new"] += opt - new
@@ -106,7 +108,7 @@ if __name__ == "__main__":
     folder = Path(__file__).parent / "results"
     folder.mkdir(exist_ok=True)
     with (folder / "endpoints.csv").open("w", newline="", encoding="utf8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(results[0]))
+        writer = csv.DictWriter(f, fieldnames=list(results[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(results)
     print({k: sum(row[k] for row in results) for k in list(results[0])[2:]})

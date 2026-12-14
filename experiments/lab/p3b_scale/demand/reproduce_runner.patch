@@ -1,0 +1,45 @@
+--- a/runner.py
++++ b/runner.py
+@@ -70,7 +70,6 @@
+     parser.add_argument("--policies", nargs="+")
+     parser.add_argument("--plugin", type=Path, action="append", default=[])
+     parser.add_argument("--profile", type=Path)
+-    parser.add_argument("--demand", action="store_true", help="Order uncommitted storage reads in HiCache")
+     parser.add_argument("--repeat", type=int, default=1)
+     parser.add_argument("--dry-run", action="store_true")
+     parser.add_argument("--source", type=Path)
+@@ -86,14 +85,6 @@
+         parser.error("Invalid or repeated policy")
+     if cal and (set(policies) != {"A"} or args.profile or args.plugin):
+         parser.error("The calibration pack is reserved for the native probe")
+-    if args.demand:
+-        if cal or args.source or args.plugin or not set(policies) <= set(backend.PRIMARY):
+-            parser.error("Demand replay requires the pinned runtime and one of the four reference strategies")
+-        from p3b_scale.demand import install
+-        root = HERE / "runs/demand"
+-        args.profile = args.profile or HERE / "calibration/short8.json"
+-        source = install.build()
+-        print("Demand runtime", source, flush=True)
+     for path in args.plugin:
+         if path.stem in (*methods.NAMES, *backend.ALIASES, *policies):
+             parser.error("Invalid plugin name")
+@@ -143,8 +134,7 @@
+                       context=opts.context_length, batch=opts.batch, engine_args=opts.engine_args,
+                       model=str(args.model), model_sha256=weights, versions=versions,
+                       cache_state=opts.cache_state, storage_root=str(opts.storage_root),
+-                      initial="ready", dispatch="calibration" if cal else ("demand-v1" if args.demand else "batch-v3"),
+-                      repeat=args.repeat,
++                      initial="ready", dispatch="calibration" if cal else "batch-v3", repeat=args.repeat,
+                       calibration=lab.sha(args.profile) if args.profile else "legacy",
+                       bundle_sha256=scale.sha(payload), input_sha256=lab.sha(scale.DATA), source=runtime)
+         key = lab.digest(design)[:12]
+@@ -154,9 +144,6 @@
+                 raise OSError("Insufficient space in the HiCache file pool")
+             scale.freeze(opts.frozen / (pack + ".json.gz"), payload)
+         for policy, extension in policies.items():
+-            if args.demand:
+-                os.environ.update(KV_P3B_POLICY=policy, KV_P3B_PAGE_US=str(config["page_us"]),
+-                                  KV_P3B_USE_US=str(config["service_us_by_bucket"][0]))
+             sources = lab.sources(policy, extension)
+             if policy == "TripleKV-Oracle":
+                 sources["triple.py"] = lab.sha(HERE / "triple.py")

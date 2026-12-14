@@ -98,7 +98,7 @@ class Engine:
         payload['target']=self.target(sid,ids)
         action=dict(action_id='one',action_version='1.0',action_type='sglang.'+kind,payload=payload)
         r=await self.control('submit',envelope=dict(protocol_version='0.1',message_id=msg,actions=[action]))
-        deadline=clock()+10_000_000
+        deadline=clock()+getattr(self, 'action_timeout_us', 10_000_000)
         while True:
             outcome=r['results'][0];update=outcome['update']
             if update.get('quiescent') and update['status'] not in ('received','queued','accepted','running','cancelling'):

@@ -89,6 +89,8 @@ def archived():
 
 
 def frozen_result(spec, records):
+    if "prediction" in spec:
+        return None  # The archived refresh ran with the original time inputs.
     cfg, case, name = spec["execution"], spec["case"], spec["method"]
     if (
         cfg["turn"]

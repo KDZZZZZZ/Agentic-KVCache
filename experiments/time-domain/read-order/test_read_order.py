@@ -16,7 +16,7 @@ def page_optima(jobs, capacity, delta):
     free. Moving it earlier only advances its completion and eventual release.
     No restriction on the next page, including reads of later finishers.
     """
-    optima = {}
+    optima: dict[tuple, int | Fraction] = {}
 
     def visit(now, loaded, releases, order, cost):
         if all(count == -1 for count in loaded):
@@ -91,13 +91,14 @@ class ReadOrderTests(unittest.TestCase):
         cases = 0
         for case in range(120):
             capacity = free = rng.randint(1, 4)
-            delta = rng.randint(1, 5)
+            delta: int | Fraction = rng.randint(1, 5)
             jobs = []
             for _ in range(3):
                 size = rng.randint(1, min(capacity, 3))
                 hot = rng.randint(0, min(size, free))
                 free -= hot
-                due, hold = rng.randrange(15), rng.randrange(8)
+                due: int | Fraction = rng.randrange(15)
+                hold: int | Fraction = rng.randrange(8)
                 if case % 3 == 0:
                     due, hold = Fraction(due, 3), Fraction(hold, 5)
                 jobs.append((size, hot, due, hold))

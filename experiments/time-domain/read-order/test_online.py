@@ -6,6 +6,16 @@ from fractions import Fraction
 from unittest.mock import patch
 
 import lazy_prefix as lazy
+from check_endpoints import old_bound, verify
+from endpoint_suffix import (
+    PrefixEvaluator,
+    _indices,
+    front,
+    lower,
+    merged_bound,
+    path,
+    track_bound,
+)
 from fast_candidate import repair as head
 from keep_candidate import repair as keep
 from online_cut import solve
@@ -19,7 +29,8 @@ def snapshots(count):
     yield ((2, 2, 0, 0), (2, 0, 0, 0), (2, 0, 0, 0)), 2, 1
     for t in range(count):
         cap = spare = rng.randint(1, 17)
-        scale = [1, Fraction(2, 3), Fraction(1, 5)][t % 3]
+        scales: tuple[int | Fraction, ...] = (1, Fraction(2, 3), Fraction(1, 5))
+        scale = scales[t % 3]
         d = rng.randint(1, 6) * scale
         jobs = []
         for _ in range(rng.randrange(1, 12)):
@@ -47,7 +58,7 @@ class TestOnline(unittest.TestCase):
         for args in snapshots(750):
             jobs, cap, d = args
             base = lazy.solve(*args)
-            plans = [f(*args, base) for f in (keep, head, pair)]
+            plans = [f(jobs, cap, d, base) for f in (keep, head, pair)]
             for j, p in enumerate(plans):
                 self.assertLessEqual(p.cost, base.cost)
                 self.assertGreaterEqual(p.K, base.K)
@@ -70,6 +81,83 @@ class TestOnline(unittest.TestCase):
         for args in [((), 0, 1), (((1, 2, 0, 0),), 2, 1), ((), 1, 0)]:
             with self.assertRaises(ValueError):
                 solve(*args)
+
+    def test_second_track_is_necessary(self):
+        jobs = [(3, 2, 132, 2), (1, 0, 72, 3), (9, 4, 136, 14), (8, 0, 64, 2)]
+        state = PrefixEvaluator(jobs, 9, 8)
+        for i in (3, 1, 0):
+            state.commit(i)
+        indices, due, hot = _indices(jobs, 8)
+        self.assertEqual(state.C, 0)
+        self.assertEqual(old_bound(state, indices), 26)
+        self.assertEqual(merged_bound(state, indices, due, hot), 26)
+        self.assertEqual(track_bound(state, 0, state._tracks[0], indices, due), 32)
+        self.assertEqual(lower(state, indices, due, hot), 28)
+        self.assertEqual(page.fixed(jobs, 9, (3, 1, 0, 2), 8).cost, 28)
+        self.assertGreater(verify(jobs, 9, 8)["second_wins"], 0)
+
+    def test_tighter_scores_can_win_or_lose(self):
+        cases = [
+            (
+                [
+                    (1, 0, 28, 8),
+                    (1, 0, 16, 5),
+                    (1, 1, 24, 13),
+                    (1, 0, 8, 6),
+                    (1, 1, 34, 30),
+                    (1, 0, 29, 3),
+                ],
+                2,
+                8,
+                (35, 34, 34),
+            ),
+            (
+                [
+                    (1, 0, 5, 2),
+                    (1, 0, 3, 1),
+                    (2, 1, 10, 9),
+                    (3, 2, 9, 4),
+                    (2, 0, 7, 6),
+                    (2, 0, 26, 11),
+                ],
+                3,
+                3,
+                (57, 59, 57),
+            ),
+        ]
+        for jobs, cap, d, expect in cases:
+            args = jobs, cap, d
+            self.assertEqual(
+                (
+                    path(*args, bound=merged_bound).cost,
+                    path(*args).cost,
+                    page.exact(*args).cost,
+                ),
+                expect,
+            )
+
+    def test_online_path_guards(self):
+        changed = 0
+        for args in snapshots(420):
+            jobs, m, d = args
+            seed = lazy.solve(*args)
+            proposal = front(*args)
+            for p in (path(*args), path(*args, bound=merged_bound), proposal):
+                self.assertEqual(p, page.fixed(jobs, m, p.order, d))
+                self.assertTrue(p == seed or p.cost < seed.cost)
+            p = proposal
+            if p == seed:
+                continue
+            changed += 1
+            self.assertGreaterEqual(p.K, seed.K)
+            self.assertTrue(
+                all(x <= y for x, y in zip(sorted(p.starts), sorted(seed.starts)))
+            )
+            self.assertLess(
+                page.replay(jobs, m, p.order, p.keep, d)[0],
+                page.replay(jobs, m, seed.order, seed.keep, d)[0],
+            )
+        self.assertGreater(changed, 0)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,12 @@
+--- a/closed_loop.py
++++ b/closed_loop.py
+@@ -278,8 +278,7 @@
+                 victims = [v for v in reversed(order)
+                            if v in waiting and v != i and hot[v] > protect[v] and v not in earlier]
+                 victims.sort(key=lambda v: (touched[v], v))
+-                # A single completed page can change the adaptive pressure test.
+-                if batch == 1 and free > 1 and demand_priority != "adaptive":
++                if batch == 1 and free > 1:
+                     until = min(future, default=inf)
+                     k = min(need, free, max(1, (until - now) // delta) if until < inf else need)
+                 shortfall = k - free - sum(hot[v] - protect[v] for v in victims)

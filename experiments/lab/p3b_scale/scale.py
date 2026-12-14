@@ -198,7 +198,7 @@ def main():
                       batch=a.batch, engine_args=a.engine_args, model=str(a.model_path),
                       model_sha256=model_files, versions=versions,
                       cache_state=a.cache_state, storage_root=str(a.storage_root),
-                      initial="poll" if args.poll else "ready",
+                      initial="poll" if args.poll else "ready", dispatch="overlap-v1",
                       bundle_sha256=sha(payload), input_sha256=sha(DATA.read_bytes()),
                       source=json.loads(runtime.read_text()) if runtime.is_file() or not args.dry_run else None)
         key = sha(json.dumps(design, sort_keys=True).encode())[:12]

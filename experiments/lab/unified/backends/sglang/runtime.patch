@@ -1,0 +1,94 @@
+--- a/python/sglang/srt/managers/scheduler.py
++++ b/python/sglang/srt/managers/scheduler.py
+@@ -2816,4 +2816,10 @@
+         self.kv_control_service = create_scheduler_service(self.tree_cache)
+
++        import os
++        self.unified_kv = None
++        if os.environ.get("UNIFIED_KV_CONFIG"):
++            from unified.backends.sglang.owner import Owner
++            self.unified_kv = Owner(self, os.environ["UNIFIED_KV_CONFIG"])
++
+     def init_request_receiver(self) -> None:
+         receiver_factory = SchedulerRequestReceiver
+@@ -3918,4 +3924,6 @@
+
+     def _prefetch_kvcache(self, req: Req, storage_hit_end: Optional[int] = None):
++        if self.unified_kv is not None and self.unified_kv.managed(req):
++            return False
+         if (
+             self.enable_unified_cache_external_linker
+@@ -4495,4 +4503,6 @@
+             if self.chunked_req.extend_end > self.chunked_req.prefix_len:
+                 self.stash_chunked_request(self.chunked_req)
++        if self.unified_kv is not None:
++            self.unified_kv.tick()
+
+         # HiSparse has its own prefill-to-decode transition; skip last_batch merge.
+@@ -4920,4 +4930,8 @@
+         )
++        if self.unified_kv is not None and not bounded_active:
++            candidates = self.unified_kv.order(candidates)
+         for req in candidates:
++            if self.unified_kv is not None and not self.unified_kv.allow(req):
++                continue
+             if bounded_active and not self.policy.allows_admission(req):
+                 break
+@@ -5026,4 +5040,7 @@
+                 truncation_align_size=self.truncation_align_size,
+             )
++            if (self.unified_kv is not None and adder.can_run_list
++                    and req is adder.can_run_list[-1]):
++                self.unified_kv.admitted(req)
+
+             if self.enable_lora:
+--- a/python/sglang/srt/mem_cache/common.py
++++ b/python/sglang/srt/mem_cache/common.py
+@@ -437,4 +437,7 @@
+     )
+     tree_cache.on_release(req, checkpointed=checkpoint)
++    unified_kv = getattr(tree_cache, "unified_kv", None)
++    if unified_kv is not None:
++        unified_kv.released(req)
+
+     kv_storage_of(
+--- a/python/sglang/srt/mem_cache/unified_cache/components/full.py
++++ b/python/sglang/srt/mem_cache/unified_cache/components/full.py
+@@ -205,4 +205,9 @@
+         return 0 if is_leaf else 2
+
++    def _unified_kv_priority(self, node):
++        original = self.session_ref_eviction_strategy(node)
++        owner = getattr(self.tree_core, "unified_kv", None)
++        return owner.priority(node, original) if owner is not None else original
++
+     def _session_ref_eviction_strategy(self, node: UnifiedTreeNode):
+         ref = self.session_ref(node)
+@@ -214,5 +219,5 @@
+         self._evict_device_last_node = None
+         self._evict_device_heap = [
+-            (self.session_ref_eviction_strategy(n), n)
++            (self._unified_kv_priority(n), n)
+             for n in self.tree_core.evictable_device_leaves
+         ]
+@@ -235,5 +240,5 @@
+             heapq.heappush(
+                 self._evict_device_heap,
+-                (self.session_ref_eviction_strategy(lv.parent), lv.parent),
++                (self._unified_kv_priority(lv.parent), lv.parent),
+             )
+         self._evict_device_last_node = None
+@@ -255,5 +260,5 @@
+             heapq.heappush(
+                 self._host_eviction_heap,
+-                (self.session_ref_eviction_strategy(node), node),
++                (self._unified_kv_priority(node), node),
+             )
+
+@@ -283,5 +288,5 @@
+         if self._host_eviction_heap is None:
+             self._host_eviction_heap = [
+-                (self.session_ref_eviction_strategy(n), n)
++                (self._unified_kv_priority(n), n)
+                 for n in self.tree_core.evictable_host_leaves
+             ]

@@ -1,0 +1,66 @@
+--- a/active.py
++++ b/active.py
+@@ -57,17 +57,6 @@
+         self.next_pins: dict[str, Pin] = {}
+         self.pin_task: asyncio.Task | None = None
+         self.revision = 0
+-        self.hot_key = None
+-
+-    def settled(self, seen, jobs, busy, projection, free):
+-        # With all pages present, the return order has zero cost and the
+-        # right endpoint keeps every page. MDD-Base asks for no pins.
+-        # TripleKV's time-dependent priorities are recomputed every tick.
+-        if (self.plugin or self.name not in backend.PRIMARY or busy
+-                or any(n != hot or not due for n, hot, due, _ in jobs)):
+-            return None
+-        priorities = tuple(projection["priority"]) if projection else ()
+-        return (free, priorities, tuple((w.sid, w.due, g, host) for w, g, host in seen))
+ 
+     def arrive(self, sid):
+         super().arrive(sid)
+@@ -113,7 +102,6 @@
+         if self.name == "A":
+             return
+         if not jobs:
+-            self.hot_key = None
+             self.publish({}, busy)
+             return
+         if sum(j[1] for j in jobs) > self.e.capacity:
+@@ -121,18 +109,6 @@
+         sids = [w.sid for w, _, _ in seen]
+         start = clock()
+         projection = self.triple.decide(sids, jobs, free, now) if self.triple else None
+-        hot_key = self.settled(seen, jobs, busy, projection, free)
+-        if (hot_key is not None and hot_key == self.hot_key
+-                and (self.pin_task is None or self.pin_task.done())
+-                and self.held.keys() == self.wanted.keys()
+-                and all(self.valid(p) and self.wanted[s].end == p.end and
+-                        self.wanted[s].priority == p.priority for s, p in self.held.items())):
+-            if self.pin_task is not None:
+-                self.pin_task.result()
+-            self.emit("hot_reuse", plan_id=self.plan_id, jobs=jobs, session_ids=sids,
+-                      priority=list(hot_key[1]), free=free)
+-            return
+-        self.hot_key = None
+         fn, key = (backend.validated, self.plugin) if self.plugin else (backend.choose, self.name)
+         p = await asyncio.to_thread(fn, key, jobs, self.e.capacity, self.delta)
+         self.plan_id += 1
+@@ -145,7 +121,6 @@
+         # The coroutine starts submitting the read before the claim task is scheduled.
+         self.e.starts = {w.sid: g + j[1] for (w, g, _), j in zip(seen, jobs)}
+         await super().prefetch_one(p, projection, seen, jobs, now)
+-        self.hot_key = hot_key
+ 
+     async def protect(self, w, end, priority):
+         if end:
+--- a/runner.py
++++ b/runner.py
+@@ -134,7 +134,7 @@
+                       context=opts.context_length, batch=opts.batch, engine_args=opts.engine_args,
+                       model=str(args.model), model_sha256=weights, versions=versions,
+                       cache_state=opts.cache_state, storage_root=str(opts.storage_root),
+-                      initial="ready", dispatch="calibration" if cal else "batch-v3", repeat=args.repeat,
++                      initial="ready", dispatch="calibration" if cal else "batch-v2", repeat=args.repeat,
+                       calibration=lab.sha(args.profile) if args.profile else "legacy",
+                       bundle_sha256=scale.sha(payload), input_sha256=lab.sha(scale.DATA), source=runtime)
+         key = lab.digest(design)[:12]

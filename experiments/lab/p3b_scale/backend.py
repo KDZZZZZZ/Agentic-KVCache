@@ -95,6 +95,17 @@ class Controller(gpu.Controller):
         self.emit("plan", policy=self.name, duration_us=gpu.clock() - start, jobs=jobs,
                   session_ids=sids, order=p.order, keep=p.keep, delay=p.delay,
                   projection=projection, free=free)
+        # One read lane and one ordered claim lane. Drain both even on errors:
+        # a late acquisition must not race the next snapshot or final cleanup.
+        results = await asyncio.gather(
+            self.prefetch_one(p, projection, seen, jobs, now),
+            self.protect_all(p, projection, seen), return_exceptions=True)
+        for result in results:
+            if isinstance(result, BaseException):
+                raise result
+
+    async def protect_all(self, p, projection, seen):
+        page = self.e.page
         # The paper policy's stateful FIFO target supersedes its initial layout.
         for j in p.order:
             w, g, host = seen[j]
@@ -106,6 +117,9 @@ class Controller(gpu.Controller):
                 keep = 0
             end = (g + keep) * page if keep else 0
             await self.protect(w, end, 20 if projection else 0)
+
+    async def prefetch_one(self, p, projection, seen, jobs, now):
+        page = self.e.page
         for j in p.order:
             w, g, _ = seen[j]
             n, r, _, _ = jobs[j]
@@ -150,5 +164,7 @@ class Controller(gpu.Controller):
                                  revision=1, **options)
         if ok:
             self.claims[w.sid] = (w, end, claim, priority)
+            if self.pending.get(w.sid) is not w or w.due <= gpu.clock():
+                await self.unpin(w.sid)
         else:
             self.errors += 1

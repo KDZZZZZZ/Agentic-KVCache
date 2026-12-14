@@ -1,0 +1,41 @@
+--- a/active.py
++++ b/active.py
+@@ -263,18 +263,9 @@
+         self.engine = engine
+         self.starts: dict[str, int] = {}
+         self.ack: asyncio.Task | None = None
+-        self.uncertain = False
+ 
+     def __getattr__(self, name):
+         return getattr(self.engine, name)
+-
+-    def emit(self, event, **values):
+-        # Engine.action requests cancellation on timeout, but a cancellation
+-        # request alone does not establish that its transfer has stopped.
+-        if event == "control_timeout":
+-            self.uncertain = True
+-            self.controller.stop = True
+-        self.engine.emit(event, **values)
+ 
+     async def drain(self):
+         if self.ack is not None:
+@@ -290,18 +281,10 @@
+         self.ack = asyncio.create_task(self.engine.control(kind, **kwargs))
+ 
+     async def action(self, kind, sid, ids):
+-        if self.uncertain:
+-            raise RuntimeError("Cannot submit another read without a terminal outcome")
+         start = self.starts[sid]
+         self.controller.emit("read_intent", sid=sid, plan_id=self.controller.plan_id,
+                              start_page=start, count=len(ids) // self.page - start, end_token=len(ids))
+-        try:
+-            ok = await type(self.engine).action(self, kind, sid, ids)
+-        except Exception:
+-            self.uncertain = True
+-            self.controller.stop = True
+-            self.controller.emit("read_lane_closed", sid=sid)
+-            raise
++        ok = await type(self.engine).action(self, kind, sid, ids)
+         if ok:
+             self.controller.changed.set()
+         return ok

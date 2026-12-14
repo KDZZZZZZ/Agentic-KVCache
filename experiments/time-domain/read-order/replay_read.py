@@ -20,7 +20,8 @@ def run(repeats):
         reference = refs.pop((ref["dataset"], key))
         cap, d = int(ref["capacity_pages"]), int(ref["page_us"])
         assert (int(reference["capacity_pages"]), int(reference["page_us"])) == (cap, d)
-        stats, times = {}, {name: [] for name in methods}
+        stats: dict[str, dict] = {}
+        times: dict[str, list[float]] = {name: [] for name in methods}
 
         def decide(policy, jobs, capacity, delta):
             assert policy == "Ours"

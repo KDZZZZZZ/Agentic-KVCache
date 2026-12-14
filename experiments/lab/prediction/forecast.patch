@@ -1,0 +1,68 @@
+--- a/simulator.py
++++ b/simulator.py
+@@ -25,5 +25,5 @@
+ 
+ def simulate(traces,capacity,delta,policy,batch=1,mode='force',initial=None,actions=False,driver=None,params=None,profile='archive',
+-             *, refresh_on_return=None, respect_order=None, trace_plans=False, fit_prefetch=False):
++             *, refresh_on_return=None, respect_order=None, trace_plans=False, fit_prefetch=False, forecasts=None):
+     """Paired controls for uncovered returns and read priority.
+ 
+@@ -54,4 +54,8 @@
+     assert len(hot)==len(n) and sum(hot)<=capacity and all(0<=r<=x for r,x in zip(hot,n))
+     due=[seq[0].gap for seq in traces]; ends=[inf]*len(n); done=[False]*len(n)
++    # Forecasts are indexed by suspension. Actual gaps and use times drive the clock.
++    if policy == 'A':
++        forecasts = None  # demand-only baseline
++    predicted = [f[0][0] for f in forecasts] if forecasts is not None else due
+     protect=[0]*len(n);priority=[0]*len(n);expiry=[inf]*len(n); touched=[i-len(n) for i in ids]
+     gate=[0]*len(n); hinted=[False]*len(n);order=[];lane=None; now=0; dirty=True
+@@ -114,4 +118,6 @@
+                         hot[i]=min(n[i],hot[i]+free)
+                         due[i]=now+nxt.gap
++                        if forecasts is not None:
++                            predicted[i] = now + forecasts[i][turn[i]][0]
+                         record('tool_wait',i,deadline=due[i],resident=hot[i])
+                     changed=True
+@@ -129,6 +135,13 @@
+                     record('refresh',arrivals[0],arrivals=arrivals)
+             last_check=now
++        view = due
++        if forecasts is not None and (paper or (dirty and lane is None)):
++            # A passed forecast is not evidence of a real arrival. Preserve the
++            # observed demand flag even when the prediction has already expired.
++            view = [d if d <= now else max(now + 1, predicted[i]) for i, d in enumerate(due)]
+         if dirty and lane is None and pending:
+-            jobs=[(n[i],hot[i],max(0,due[i]-now),traces[i][turn[i]].estimate) for i in pending]
++            jobs=[(n[i],hot[i],max(0,view[i]-now),
++                   forecasts[i][turn[i]][1] if forecasts is not None else traces[i][turn[i]].estimate)
++                  for i in pending]
+             # Other active uses physically lock pages. If one waiting prefix is too
+             # large for current free capacity, plan optimistically for its release.
+@@ -157,5 +170,5 @@
+             if any(due[i]<=now and hot[i]==n[i] for i in pending):
+                 continue
+-        if paper:paper.observe(pending,n,hot,due,now,gate)
++        if paper:paper.observe(pending,n,hot,view,now,gate)
+         future=[t for i,t in enumerate(ends) if not done[i] and now<t<inf]
+         future.extend(expiry[i] for i in pending if now<expiry[i]<inf)
+@@ -174,5 +187,5 @@
+                           (hot[i]<n[i] or (paired and policy=='TripleKV-Oracle' and i not in paper.admitted)))
+             if eligible:
+-                i=paper.select(eligible,due,gate,now) if paper else eligible[0]
++                i=paper.select(eligible,view,gate,now) if paper else eligible[0]
+                 need=n[i]-hot[i]
+                 free=capacity-sum(hot)
+@@ -218,5 +231,5 @@
+                             if paired and shortfall<=0:break
+                 if paper:
+-                    drops,accept=paper.evictions(i,max(0,k-free),victims,n,hot,protect,due,now,touched,k)
++                    drops,accept=paper.evictions(i,max(0,k-free),victims,n,hot,protect,view,now,touched,k)
+                 else:
+                     drops={};left=max(0,k-free);accept=True
+@@ -231,5 +244,5 @@
+                         record('evict',v,pages=drop)
+                     if driver is not None:driver.start(i,hot[i],k)
+-                    if paper:paper.read_started(i,now,due[i])
++                    if paper:paper.read_started(i,now,view[i])
+                     lane=(now+k*delta if driver is None else inf,i,k);reads+=k
+                     peak=max(peak,sum(hot)+k)

@@ -31,7 +31,8 @@ def chain_tails(rest, job, capacity, delta, early, later):
     )
     # For a suffix starting at k, records are the strict running maxima of
     # later[h] - offset[h]. Store them rightmost first, hence in descending value.
-    indices, negatives = [], []
+    indices: list[int] = []
+    negatives: list = []
     area = [0] * (m + 1)
     total = 0
     for k in range(m - 1, -1, -1):

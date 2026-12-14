@@ -10,11 +10,15 @@ from collections import defaultdict
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import methods  # noqa: E402
-import simulator  # noqa: E402
+import engine as lab  # noqa: E402
 from gpu_replay import extent  # noqa: E402
+
+sys.path.insert(0, str(HERE.parents[1]))
+from check_algorithm_index import plugins  # noqa: E402
 
 sys.path.insert(0, str(HERE.parents[1] / "redesign/gpu"))
 from summarize import describe, rows  # noqa: E402
+sys.path.pop(0)  # Keep the CPU lab's run.py ahead of the unrelated GPU run.py.
 
 
 def verify(ok, message):
@@ -24,6 +28,47 @@ def verify(ok, message):
 
 def fingerprint(data):
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+
+
+def replay_planner(row):
+    """Resolve only lab implementations, never arbitrary paths from run metadata."""
+    name, recorded = row["policy"], row["planner_sha256"]
+    extension = None
+    if name not in methods.NAMES:
+        extension = plugins().get(name)
+        if not extension or recorded.get(lab.relative(extension)) != lab.sha(extension):
+            return None
+    try:
+        current = lab.sources(name, extension)
+        if name == "TripleKV-Oracle":
+            current["triple.py"] = lab.sha(HERE / "triple.py")
+        if name == "CacheWise" and "demand_order" in row:
+            for path in (HERE / "demand/extend.py", HERE / "demand/cachewise.py", methods.ARCHIVE / "gpu_paper.py"):
+                current[lab.relative(path)] = lab.sha(path)
+    except (FileNotFoundError, ModuleNotFoundError):
+        return None  # A dependency of a historical planner may no longer exist.
+    if recorded != current:
+        return None
+    if extension:
+        return lab.plugin(extension, recorded[lab.relative(extension)]).decide
+    return lambda jobs, capacity, delta: methods.decide(name, list(jobs), capacity, delta)
+
+
+def check_plans(row, plans, capacity, delta, *, visible=False):
+    if row["policy"] == "A":
+        return "native", 0
+    decide = replay_planner(row)
+    if not decide:
+        return "unverified", 0
+    for plan in plans:
+        cap = capacity
+        if visible:
+            cap = max(max(j[0] for j in plan["jobs"]), sum(j[1] for j in plan["jobs"]) + plan["free"])
+            verify(0 <= plan["free"] and cap == plan["planning_cap"] <= capacity, "Planning capacity drift")
+        p1 = decide(tuple(map(tuple, plan["jobs"])), cap, delta)
+        verify(all(list(getattr(p1, key)) == plan[key] for key in ("order", "keep", "delay")),
+               f"P1 decision diverged from the logged plan for {row['policy']}")
+    return ("verified" if plans else "no-plans"), len(plans)
 
 
 def inspect(path):
@@ -84,16 +129,11 @@ def inspect(path):
     if row["policy"] == "A":
         verify(not plans and not events["action_submit"], "Unexpected native override")
     for plan in plans:
-        verify(sorted(plan["order"]) == list(range(len(plan["jobs"]))) and
-               len(plan["keep"]) == len(plan["jobs"]) == len(plan["session_ids"]) and
+        verify(plan["policy"] == row["policy"] and sorted(plan["order"]) == list(range(len(plan["jobs"]))) and
+               len(plan["keep"]) == len(plan["jobs"]) == len(plan["session_ids"]) == len(plan["delay"]) and
+               all(type(d) is int and d >= 0 for d in plan["delay"]) and
                all(0 <= k <= job[1] <= job[0] for k, job in zip(plan["keep"], plan["jobs"])),
                "Invalid plan")
-        if row["policy"] in ("MDD-Base", "MDD-Exact", "TripleKV-Oracle", "Ours"):
-            verify(row["policy"] in methods.NAMES, "Missing P1 policy")
-            p1 = simulator.decide(row["policy"], [tuple(j) for j in plan["jobs"]],
-                                  stats["host_pool_tokens"] // 64, design["config"]["page_us"])
-            verify(all(list(getattr(p1, key)) == plan[key] for key in ("order", "keep", "delay")),
-                   "P1 decision diverged from the logged plan")
         if row["policy"] == "TripleKV-Oracle":
             projection = plan["projection"]
             verify(len(projection["priority"]) == len(plan["jobs"]), "Missing TripleKV state")
@@ -116,8 +156,10 @@ def inspect(path):
                and prep["logical_bytes"] == design["pages"] * discovery["pool"]["page_bytes"]
                and prep["at_us"] <= warm["at_us"] <= anchor and not events["warm_timeout"],
                "Timed before mandatory L3 preparation completed")
-    stats.update(design_key=key, initial=initial, n_pages=design["pages"], storage_files=prep["files"],
-                 p1_checked=len(plans) if row["policy"] in ("MDD-Base", "MDD-Exact", "TripleKV-Oracle", "Ours") else 0,
+    checked, count = check_plans(row, plans, stats["host_pool_tokens"] // 64, design["config"]["page_us"],
+                                 visible=design.get("dispatch") in ("demand-v3", "demand-v4"))
+    stats.update(design_key=key, initial=initial, dispatch=design.get("dispatch", "serial"),
+                 n_pages=design["pages"], storage_files=prep["files"], p1_status=checked, p1_checked=count,
                  peak_client_inflight=peak,
                  warm_jobs=warm_jobs, warm_missing=warm_missing,
                  first_snapshot_us=first_us, first_pending=first.get("pending"),
@@ -154,6 +196,55 @@ def output(name, data):
         w.writerows(data)
 
 
+def compare(subject, control):
+    trial, outputs = subject
+    ref, expected = control
+    verify(trial["design_key"] == ref["design_key"] and trial["dispatch"] == ref["dispatch"]
+           and trial["initial"] == ref["initial"], "Design mismatch")
+    verify(outputs.keys() == expected.keys(), "Session mismatch")
+    pair = dict(design_key=trial["design_key"], initial=trial["initial"], dispatch=trial["dispatch"],
+                pack=trial["pack"], n=trial["concurrency"], policy=trial["policy"], control=ref["policy"],
+                same_warm=trial["warm_sha256"] == ref["warm_sha256"],
+                same_lengths=trial["token_lengths_sha256"] == ref["token_lengths_sha256"],
+                same_lcp=trial["prior_lcp_sha256"] == ref["prior_lcp_sha256"],
+                same_pools=all(trial[k] == ref[k] for k in ("gpu_pool_tokens", "host_pool_tokens")),
+                same_file_count=trial["storage_files"] == ref["storage_files"],
+                outputs_differ=sum(outputs[k] != expected[k] for k in outputs))
+    timings = ("sum_return_first_us", "sum_return_end_us", "sum_jct_us", "wave_us", "timed_gets")
+    for metric in timings:
+        pair[metric + "_gain_pct"] = 100 * (1 - trial[metric] / ref[metric]) if ref[metric] else None
+    for metric in (*timings, "run_id", "p1_status", "p1_checked", "first_prefetch_us", "pins_before_prefetch",
+                   "due_by_first_prefetch", "completed_pins", "completed_prefetches", "completed_demotes",
+                   "control_errors", "noncompleted_actions", "unavailable_residency_responses"):
+        pair[metric] = trial[metric]
+        pair["ref_" + metric] = ref[metric]
+    return pair
+
+
+def comparisons(group):
+    ours, candidates = [], []
+    for name, trial in group.items():
+        if name != "Ours" and "Ours" in group:
+            ours.append(compare(group["Ours"], trial))
+        if name not in ("A", "TripleKV-Oracle", "MDD-Base", "Ours"):
+            for ref in ("Ours", "MDD-Base"):
+                if ref in group:
+                    candidates.append(compare(trial, group[ref]))
+    return ours, candidates
+
+
+def attempt_error(path, status):
+    if status.get("error") or status["status"] == "finished":
+        return status.get("error", "")
+    # asyncio.TimeoutError may have an empty string representation.
+    for event in rows(path.with_name("client.jsonl")):
+        if event["event"] == "warm_timeout":
+            last = event.get("last") or {}
+            return (f"warm_timeout after {event['timeout_s']} s: "
+                    f"{last.get('files')}/{event['expected_files']} files, no measured wave")
+    return ""
+
+
 def main():
     completed: dict[str, dict] = defaultdict(dict)
     attempts = []
@@ -163,7 +254,7 @@ def main():
     for path in sorted((HERE / "runs").glob("*/attempt-*/status.json")):
         status = json.loads(path.read_text())
         attempts.append(dict(run=path.parents[1].name, attempt=path.parent.name,
-                             status=status["status"], error=status.get("error", "")))
+                             status=status["status"], error=attempt_error(path, status)))
         if status["status"] != "finished":
             continue
         stats, hashes = inspect(path)
@@ -177,28 +268,15 @@ def main():
         output("attempts.csv", attempts)
     if completed:
         output("summary.csv", [stats for g in completed.values() for stats, _ in g.values()])
-    pairs = []
-    for key, group in completed.items():
-        if "Ours" not in group:
-            continue
-        ours, oh = group["Ours"]
-        for name, (ctrl, ch) in group.items():
-            if name == "Ours":
-                continue
-            verify(oh.keys() == ch.keys(), "Session mismatch")
-            pair = dict(design_key=key, initial=ours["initial"], pack=ours["pack"], n=ours["concurrency"], control=name,
-                        same_warm=ours["warm_sha256"] == ctrl["warm_sha256"],
-                        same_lengths=ours["token_lengths_sha256"] == ctrl["token_lengths_sha256"],
-                        same_lcp=ours["prior_lcp_sha256"] == ctrl["prior_lcp_sha256"],
-                        same_pools=all(ours[k] == ctrl[k] for k in ("gpu_pool_tokens", "host_pool_tokens")),
-                        same_file_count=ours["storage_files"] == ctrl["storage_files"],
-                        outputs_differ=sum(oh[k] != ch[k] for k in oh))
-            for metric in ("sum_return_first_us", "sum_return_end_us", "sum_jct_us", "timed_gets"):
-                pair[metric + "_gain_pct"] = 100 * (1 - ours[metric] / ctrl[metric]) if ctrl[metric] else None
-            pairs.append(pair)
-            print(pair)
+    pairs, candidates = [], []
+    for group in completed.values():
+        base, extra = comparisons(group)
+        pairs.extend(base)
+        candidates.extend(extra)
     if pairs:
         output("pairs.csv", pairs)
+    if candidates:
+        output("candidate_pairs.csv", candidates)
 
 
 if __name__ == "__main__":

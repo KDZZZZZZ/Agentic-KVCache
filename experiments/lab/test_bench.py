@@ -14,6 +14,13 @@ def grid(*args):
 
 
 class BenchTests(unittest.TestCase):
+    def test_perturbed_prediction_does_not_reuse_an_oracle_run(self):
+        prior = matrix.archived()
+        tasks, _ = grid("--legacy-grid", "--methods", "Ours")
+        spec, _, _ = next(iter(tasks.values()))
+        self.assertIsNotNone(matrix.frozen_result(spec, prior))
+        self.assertIsNone(matrix.frozen_result(dict(spec, prediction={"gap_pct": 25}), prior))
+
     def test_archive_grid_and_controls(self):
         prior = matrix.archived()
         for options, count in [(("core",), 1586), (("E", "MDD-Exact", "Ours", "--matched"), 366)]:
